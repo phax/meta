@@ -928,7 +928,7 @@ public enum EProject implements IProject
                           EProjectType.MAVEN_POM,
                           EHasPages.FALSE,
                           EHasWiki.FALSE,
-                          "0.11.2",
+                          "0.11.3",
                           EJDK.JDK17),
   PEPPOL_VIDA_BOM (PEPPOL_VIDA_PARENT_POM, "peppol-vida-bom", EProjectType.MAVEN_POM),
   PEPPOL_VIDA_TESTFILES (PEPPOL_VIDA_PARENT_POM, "peppol-vida-testfiles", EProjectType.JAVA_LIBRARY),
