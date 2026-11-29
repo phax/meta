@@ -899,19 +899,19 @@ Current list of all released projects (as of 2026-11-29):
  * [ph-scuba/ph-scuba-phive](https://github.com/phax/ph-scuba) - Version 1.2.0 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.scuba/ph-scuba-phive)](https://img.shields.io/maven-central/v/com.helger.scuba/ph-scuba-phive) 
- * [ph-telemetry](https://github.com/phax/ph-telemetry) - Version 1.1.2 - JDK 17
+ * [ph-telemetry](https://github.com/phax/ph-telemetry) - Version 1.1.3 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.telemetry/ph-telemetry-parent-pom)](https://img.shields.io/maven-central/v/com.helger.telemetry/ph-telemetry-parent-pom) 
- * [ph-telemetry/ph-telemetry](https://github.com/phax/ph-telemetry) - Version 1.1.2 - JDK 17
+ * [ph-telemetry/ph-telemetry](https://github.com/phax/ph-telemetry) - Version 1.1.3 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.telemetry/ph-telemetry)](https://img.shields.io/maven-central/v/com.helger.telemetry/ph-telemetry) 
- * [ph-telemetry/ph-telemetry-bom](https://github.com/phax/ph-telemetry) - Version 1.1.2 - JDK 17
+ * [ph-telemetry/ph-telemetry-bom](https://github.com/phax/ph-telemetry) - Version 1.1.3 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.telemetry/ph-telemetry-bom)](https://img.shields.io/maven-central/v/com.helger.telemetry/ph-telemetry-bom) 
- * [ph-telemetry/ph-telemetry-jfr](https://github.com/phax/ph-telemetry) - Version 1.1.2 - JDK 17
+ * [ph-telemetry/ph-telemetry-jfr](https://github.com/phax/ph-telemetry) - Version 1.1.3 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.telemetry/ph-telemetry-jfr)](https://img.shields.io/maven-central/v/com.helger.telemetry/ph-telemetry-jfr) 
- * [ph-telemetry/ph-telemetry-otel](https://github.com/phax/ph-telemetry) - Version 1.1.2 - JDK 17
+ * [ph-telemetry/ph-telemetry-otel](https://github.com/phax/ph-telemetry) - Version 1.1.3 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.telemetry/ph-telemetry-otel)](https://img.shields.io/maven-central/v/com.helger.telemetry/ph-telemetry-otel) 
  * [ph-totp](https://github.com/phax/ph-totp) - Version 2.1.2 - JDK 17
@@ -1406,7 +1406,7 @@ Current list of all released projects (as of 2026-11-29):
  * [phlox/phlox-ubl](https://github.com/phax/phlox) - Version 0.6.1 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phlox/phlox-ubl)](https://img.shields.io/maven-central/v/com.helger.phlox/phlox-ubl) 
- * [phorm](https://github.com/phax/phorm) - Version 2.2.17 - JDK 17
+ * [phorm](https://github.com/phax/phorm) - Version 2.2.18 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/phorm)](https://img.shields.io/maven-central/v/com.helger/phorm) 
  * [phorm-client](https://github.com/phax/phorm-client) - Version 1.0.0 - JDK 17
