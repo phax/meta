@@ -52,7 +52,7 @@ public enum EExternalDependency
 
   AWS_LAMBDA_CORE ("com.amazonaws", "aws-lambda-java-core", "1.4.1", EJDK.JDK8),
 
-  AWS_S3 ("software.amazon.awssdk", "s3", "2.59.10", EJDK.JDK8),
+  AWS_S3 ("software.amazon.awssdk", "s3", "2.59.11", EJDK.JDK8),
   AWS_APACHE5_CLIENT ("software.amazon.awssdk", "apache5-client", AWS_S3),
   AWS_AUTH ("software.amazon.awssdk", "auth", AWS_S3),
   AWS_CLOUDFRONT ("software.amazon.awssdk", "cloudfront", AWS_S3),
@@ -250,7 +250,7 @@ public enum EExternalDependency
   JUNIT6_VINTAGE_ENGINE ("org.junit.vintage", "junit-vintage-engine", JUNIT6),
   JUNIT6_PLATFORM_LAUNCHER ("org.junit.platform", "junit-platform-launcher", JUNIT6),
 
-  LITTLEPROXY ("io.github.littleproxy", "littleproxy", "2.10.0", EJDK.JDK11),
+  LITTLEPROXY ("io.github.littleproxy", "littleproxy", "2.11.0", EJDK.JDK11),
 
   LOGBACK1 ("ch.qos.logback", "logback-classic", "1.6.8", EJDK.JDK11),
 
@@ -418,8 +418,8 @@ public enum EExternalDependency
   PARENT_POM_32 ("org.apache.maven.plugins", "maven-war-plugin", "3.5.1", EJDK.JDK8),
   PARENT_POM_33 ("org.codehaus.mojo", "clirr-maven-plugin", "2.9", EJDK.JDK8),
   PARENT_POM_34 ("com.github.spotbugs", "spotbugs-maven-plugin", "4.10.5.0", EJDK.JDK8),
-  PARENT_POM_35 ("org.codehaus.mojo", "jdepend-maven-plugin", "2.2.1", EJDK.JDK8),
-  PARENT_POM_36 ("org.codehaus.mojo", "taglist-maven-plugin", "3.3.0", EJDK.JDK8),
+  PARENT_POM_35 ("org.codehaus.mojo", "jdepend-maven-plugin", "2.3.0", EJDK.JDK8),
+  PARENT_POM_36 ("org.codehaus.mojo", "taglist-maven-plugin", "3.3.1", EJDK.JDK8),
   PARENT_POM_37 ("org.sonatype.central", "central-publishing-maven-plugin", "0.12.0", EJDK.JDK8),
   JACOCO ("org.jacoco", "jacoco-maven-plugin", "0.8.16", EJDK.JDK8),
   JAXB4_MAVEN_PLUGIN ("org.jvnet.jaxb", "jaxb-maven-plugin", "4.0.16", EJDK.JDK11),
