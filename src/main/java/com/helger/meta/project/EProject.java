@@ -673,7 +673,7 @@ public enum EProject implements IProject
                        EProjectType.MAVEN_POM,
                        EHasPages.FALSE,
                        EHasWiki.FALSE,
-                       "0.5.0",
+                       "0.5.1",
                        EJDK.JDK21),
   PHOXTROT_BOM (PHOXTROT_PARENT_POM, "phoxtrot-bom", EProjectType.MAVEN_POM),
   PHOXTROT_CLI (PHOXTROT_PARENT_POM, "phoxtrot-cli", EProjectType.JAVA_APPLICATION),
