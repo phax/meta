@@ -811,7 +811,7 @@ public enum EProject implements IProject
                              EProjectType.MAVEN_POM,
                              EHasPages.FALSE,
                              EHasWiki.FALSE,
-                             "13.4.0",
+                             "13.4.1",
                              EJDK.JDK17),
   PEPPOL_COMMONS_BOM (PEPPOL_COMMONS_PARENT_POM, "peppol-commons-bom", EProjectType.MAVEN_POM),
   EDELIVERY_COMMONS (PEPPOL_COMMONS_PARENT_POM, "edelivery-commons", EProjectType.JAVA_LIBRARY),
