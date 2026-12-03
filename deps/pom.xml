@@ -64,32 +64,32 @@
     <dependency>
       <groupId>software.amazon.awssdk</groupId>
       <artifactId>s3</artifactId>
-      <version>2.59.14</version>
+      <version>2.59.16</version>
     </dependency>
     <dependency>
       <groupId>software.amazon.awssdk</groupId>
       <artifactId>apache5-client</artifactId>
-      <version>2.59.14</version>
+      <version>2.59.16</version>
     </dependency>
     <dependency>
       <groupId>software.amazon.awssdk</groupId>
       <artifactId>auth</artifactId>
-      <version>2.59.14</version>
+      <version>2.59.16</version>
     </dependency>
     <dependency>
       <groupId>software.amazon.awssdk</groupId>
       <artifactId>cloudfront</artifactId>
-      <version>2.59.14</version>
+      <version>2.59.16</version>
     </dependency>
     <dependency>
       <groupId>software.amazon.awssdk</groupId>
       <artifactId>regions</artifactId>
-      <version>2.59.14</version>
+      <version>2.59.16</version>
     </dependency>
     <dependency>
       <groupId>software.amazon.awssdk</groupId>
       <artifactId>s3-transfer-manager</artifactId>
-      <version>2.59.14</version>
+      <version>2.59.16</version>
     </dependency>
     <dependency>
       <groupId>org.apache.xmlgraphics</groupId>
@@ -344,7 +344,7 @@
     <dependency>
       <groupId>com.google.javascript</groupId>
       <artifactId>closure-compiler</artifactId>
-      <version>v20261129</version>
+      <version>v20261201</version>
     </dependency>
     <dependency>
       <groupId>com.google.protobuf</groupId>
@@ -589,7 +589,7 @@
     <dependency>
       <groupId>com.github.mwiede</groupId>
       <artifactId>jsch</artifactId>
-      <version>2.28.8</version>
+      <version>2.28.9</version>
     </dependency>
     <dependency>
       <groupId>org.jspecify</groupId>
@@ -828,12 +828,12 @@
     <dependency>
       <groupId>io.sentry</groupId>
       <artifactId>sentry</artifactId>
-      <version>8.66.0</version>
+      <version>8.67.0</version>
     </dependency>
     <dependency>
       <groupId>io.sentry</groupId>
       <artifactId>sentry-logback</artifactId>
-      <version>8.66.0</version>
+      <version>8.67.0</version>
     </dependency>
     <dependency>
       <groupId>org.odftoolkit</groupId>
