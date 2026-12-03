@@ -695,7 +695,7 @@ public enum EProject implements IProject
                             EProjectType.MAVEN_POM,
                             EHasPages.TRUE,
                             EHasWiki.TRUE,
-                            "11.0.0",
+                            "11.1.0",
                             EJDK.JDK21, // Branch "v10"
                             ProjectTail.builder ().lastPublishedVersion ("10.3.6").minJDK (EJDK.JDK17).build ()),
   PH_SCHEMATRON_BOM (PH_SCHEMATRON_PARENT_POM, "ph-schematron-bom", EProjectType.MAVEN_POM),
