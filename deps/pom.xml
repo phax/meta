@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.helger</groupId>
   <artifactId>external-dependencies</artifactId>
-  <version>1.0.0-20261204</version>
+  <version>1.0.0-20261205</version>
   <dependencies>
     <!--External dependencies:-->
     <dependency>
@@ -2380,39 +2380,39 @@
     <dependency>
       <groupId>com.helger.phoxtrot</groupId>
       <artifactId>phoxtrot-parent-pom</artifactId>
-      <version>0.5.1</version>
+      <version>0.5.2</version>
       <type>pom</type>
     </dependency>
     <dependency>
       <groupId>com.helger.phoxtrot</groupId>
       <artifactId>phoxtrot-bom</artifactId>
-      <version>0.5.1</version>
+      <version>0.5.2</version>
       <type>pom</type>
     </dependency>
     <dependency>
       <groupId>com.helger.phoxtrot</groupId>
       <artifactId>phoxtrot-cli</artifactId>
-      <version>0.5.1</version>
+      <version>0.5.2</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phoxtrot</groupId>
       <artifactId>phoxtrot-xdm</artifactId>
-      <version>0.5.1</version>
+      <version>0.5.2</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phoxtrot</groupId>
       <artifactId>phoxtrot-xpath</artifactId>
-      <version>0.5.1</version>
+      <version>0.5.2</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phoxtrot</groupId>
       <artifactId>phoxtrot-xslt</artifactId>
-      <version>0.5.1</version>
+      <version>0.5.2</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phoxtrot</groupId>
       <artifactId>phoxtrot-xsd</artifactId>
-      <version>0.5.1</version>
+      <version>0.5.2</version>
     </dependency>
     <dependency>
       <groupId>com.helger.schematron</groupId>
@@ -3018,11 +3018,6 @@
     </dependency>
     <dependency>
       <groupId>com.helger.phive.rules</groupId>
-      <artifactId>phive-rules-brazil</artifactId>
-      <version>5.0.8</version>
-    </dependency>
-    <dependency>
-      <groupId>com.helger.phive.rules</groupId>
       <artifactId>phive-rules-cii</artifactId>
       <version>5.0.8</version>
     </dependency>
@@ -3086,6 +3081,11 @@
     <dependency>
       <groupId>com.helger.phive.rules</groupId>
       <artifactId>phive-rules-all</artifactId>
+      <version>4.7.4</version>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.phive.rules</groupId>
+      <artifactId>phive-rules-brazil</artifactId>
       <version>4.7.4</version>
     </dependency>
     <dependency>
@@ -3239,11 +3239,6 @@
       <groupId>com.helger.phive.rules</groupId>
       <artifactId>phive-rules-peppol-legacy</artifactId>
       <version>4.6.2</version>
-    </dependency>
-    <dependency>
-      <groupId>com.helger.phive</groupId>
-      <artifactId>phive-binary</artifactId>
-      <version>0.3.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger</groupId>
