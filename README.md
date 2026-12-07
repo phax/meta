@@ -1196,10 +1196,10 @@ Current list of all released projects (as of 2026-12-07):
  * [phase4/phase4-test](https://github.com/phax/phase4) - Version 4.9.3 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phase4/phase4-test)](https://img.shields.io/maven-central/v/com.helger.phase4/phase4-test) 
- * [phive](https://github.com/phax/phive) - Version 13.0.1 - JDK 21
+ * [phive](https://github.com/phax/phive) - Version 13.0.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive/phive-parent-pom)](https://img.shields.io/maven-central/v/com.helger.phive/phive-parent-pom) 
- * [phive-rules](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-parent-pom)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-parent-pom) 
  * [phive-rules-foundations](https://github.com/phax/phive-rules-foundations) - Version 6.0.0 - JDK 21
@@ -1256,118 +1256,121 @@ Current list of all released projects (as of 2026-12-07):
  * [phive-rules-shared](https://github.com/phax/phive-rules-shared) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-shared)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-shared) 
- * [phive-rules/phive-rules-all](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-all](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-all)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-all) 
- * [phive-rules/phive-rules-bom](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-bom](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-bom)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-bom) 
- * [phive-rules/phive-rules-brazil](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-brazil](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-brazil)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-brazil) 
- * [phive-rules/phive-rules-cius-dk](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-cius-dk](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-cius-dk)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-cius-dk) 
- * [phive-rules/phive-rules-cius-pt](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-cius-pt](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-cius-pt)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-cius-pt) 
- * [phive-rules/phive-rules-cius-ro](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-cius-ro](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-cius-ro)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-cius-ro) 
- * [phive-rules/phive-rules-ehf](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-ehf](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-ehf)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-ehf) 
- * [phive-rules/phive-rules-en16931](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-en16931](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-en16931)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-en16931) 
- * [phive-rules/phive-rules-energieefactuur](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-energieefactuur](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-energieefactuur)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-energieefactuur) 
- * [phive-rules/phive-rules-eracun](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-eracun](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-eracun)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-eracun) 
- * [phive-rules/phive-rules-france](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-france](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-france)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-france) 
- * [phive-rules/phive-rules-isdoc](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-isdoc](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-isdoc)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-isdoc) 
- * [phive-rules/phive-rules-oioubl](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-oioubl](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-oioubl)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-oioubl) 
- * [phive-rules/phive-rules-peppol](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-peppol](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-peppol)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-peppol) 
- * [phive-rules/phive-rules-peppol-italy](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-peppol-italy](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-peppol-italy)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-peppol-italy) 
- * [phive-rules/phive-rules-peppol-logistics](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-peppol-logistics](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-peppol-logistics)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-peppol-logistics) 
- * [phive-rules/phive-rules-peppol-pint](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-peppol-pint](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-peppol-pint)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-peppol-pint) 
- * [phive-rules/phive-rules-peppol-taxdata](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-peppol-taxdata](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-peppol-taxdata)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-peppol-taxdata) 
- * [phive-rules/phive-rules-serbia](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-serbia](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-serbia)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-serbia) 
- * [phive-rules/phive-rules-setu](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-setu](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-setu)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-setu) 
- * [phive-rules/phive-rules-simplerinvoicing](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-simplerinvoicing](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-simplerinvoicing)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-simplerinvoicing) 
- * [phive-rules/phive-rules-singapore](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-singapore](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-singapore)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-singapore) 
- * [phive-rules/phive-rules-svefaktura](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-svefaktura](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-svefaktura)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-svefaktura) 
- * [phive-rules/phive-rules-turkey](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-turkey](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-turkey)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-turkey) 
- * [phive-rules/phive-rules-ublbe](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-ublbe](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-ublbe)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-ublbe) 
- * [phive-rules/phive-rules-xrechnung](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-xrechnung](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-xrechnung)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-xrechnung) 
- * [phive-rules/phive-rules-zatca](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-zatca](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-zatca)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-zatca) 
- * [phive-rules/phive-rules-zugferd](https://github.com/phax/phive-rules) - Version 5.1.0 - JDK 21
+ * [phive-rules/phive-rules-zugferd](https://github.com/phax/phive-rules) - Version 5.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-zugferd)](https://img.shields.io/maven-central/v/com.helger.phive.rules/phive-rules-zugferd) 
- * [phive/phive-api](https://github.com/phax/phive) - Version 13.0.1 - JDK 21
+ * [phive/phive-api](https://github.com/phax/phive) - Version 13.0.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive/phive-api)](https://img.shields.io/maven-central/v/com.helger.phive/phive-api) 
- * [phive/phive-bom](https://github.com/phax/phive) - Version 13.0.1 - JDK 21
+ * [phive/phive-binary](https://github.com/phax/phive) - Version 13.0.2 - JDK 21
+
+   [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive/phive-binary)](https://img.shields.io/maven-central/v/com.helger.phive/phive-binary) 
+ * [phive/phive-bom](https://github.com/phax/phive) - Version 13.0.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive/phive-bom)](https://img.shields.io/maven-central/v/com.helger.phive/phive-bom) 
- * [phive/phive-result](https://github.com/phax/phive) - Version 13.0.1 - JDK 21
+ * [phive/phive-result](https://github.com/phax/phive) - Version 13.0.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive/phive-result)](https://img.shields.io/maven-central/v/com.helger.phive/phive-result) 
- * [phive/phive-result-html](https://github.com/phax/phive) - Version 13.0.1 - JDK 21
+ * [phive/phive-result-html](https://github.com/phax/phive) - Version 13.0.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive/phive-result-html)](https://img.shields.io/maven-central/v/com.helger.phive/phive-result-html) 
- * [phive/phive-result-pdf](https://github.com/phax/phive) - Version 13.0.1 - JDK 21
+ * [phive/phive-result-pdf](https://github.com/phax/phive) - Version 13.0.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive/phive-result-pdf)](https://img.shields.io/maven-central/v/com.helger.phive/phive-result-pdf) 
- * [phive/phive-ves-engine](https://github.com/phax/phive) - Version 13.0.1 - JDK 21
+ * [phive/phive-ves-engine](https://github.com/phax/phive) - Version 13.0.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive/phive-ves-engine)](https://img.shields.io/maven-central/v/com.helger.phive/phive-ves-engine) 
- * [phive/phive-ves-model](https://github.com/phax/phive) - Version 13.0.1 - JDK 21
+ * [phive/phive-ves-model](https://github.com/phax/phive) - Version 13.0.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive/phive-ves-model)](https://img.shields.io/maven-central/v/com.helger.phive/phive-ves-model) 
- * [phive/phive-ves-repo](https://github.com/phax/phive) - Version 13.0.1 - JDK 21
+ * [phive/phive-ves-repo](https://github.com/phax/phive) - Version 13.0.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive/phive-ves-repo)](https://img.shields.io/maven-central/v/com.helger.phive/phive-ves-repo) 
- * [phive/phive-xml](https://github.com/phax/phive) - Version 13.0.1 - JDK 21
+ * [phive/phive-xml](https://github.com/phax/phive) - Version 13.0.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive/phive-xml)](https://img.shields.io/maven-central/v/com.helger.phive/phive-xml) 
- * [phive/phive-xml-source](https://github.com/phax/phive) - Version 13.0.1 - JDK 21
+ * [phive/phive-xml-source](https://github.com/phax/phive) - Version 13.0.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phive/phive-xml-source)](https://img.shields.io/maven-central/v/com.helger.phive/phive-xml-source) 
  * [phlox](https://github.com/phax/phlox) - Version 0.6.1 - JDK 17
@@ -1568,8 +1571,6 @@ Current list of all unreleased projects:
  * [meta](https://github.com/phax/meta) - JDK 17
 
  * [peppol-practical](https://github.com/phax/peppol-practical) - JDK 17
-
- * [phive/phive-binary](https://github.com/phax/phive) - JDK 21
 
  * [phoss-directory/phoss-directory-bom](https://github.com/phax/phoss-directory) - JDK 25
 
