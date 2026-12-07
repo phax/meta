@@ -2921,29 +2921,29 @@
     <dependency>
       <groupId>com.helger.peppol</groupId>
       <artifactId>peppol-sk-parent-pom</artifactId>
-      <version>1.0.0</version>
+      <version>1.1.0</version>
       <type>pom</type>
     </dependency>
     <dependency>
       <groupId>com.helger.peppol</groupId>
       <artifactId>peppol-sk-bom</artifactId>
-      <version>1.0.0</version>
+      <version>1.1.0</version>
       <type>pom</type>
     </dependency>
     <dependency>
       <groupId>com.helger.peppol</groupId>
       <artifactId>peppol-sk-testfiles</artifactId>
-      <version>1.0.0</version>
+      <version>1.1.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.peppol</groupId>
       <artifactId>peppol-sk-tdd-datatypes</artifactId>
-      <version>1.0.0</version>
+      <version>1.1.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.peppol</groupId>
       <artifactId>peppol-sk-tdd</artifactId>
-      <version>1.0.0</version>
+      <version>1.1.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.peppol</groupId>
@@ -3861,6 +3861,11 @@
       <groupId>com.helger.phlox</groupId>
       <artifactId>phlox-cli</artifactId>
       <version>0.6.1</version>
+    </dependency>
+    <dependency>
+      <groupId>com.helger</groupId>
+      <artifactId>xsd-images</artifactId>
+      <version>1.0.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.vefa</groupId>

@@ -1380,6 +1380,16 @@ public enum EProject implements IProject
   PHLOX_TEXT (PHLOX_PARENT_POM, "phlox-text", EProjectType.JAVA_LIBRARY),
   PHLOX_CLI (PHLOX_PARENT_POM, "phlox-cli", EProjectType.JAVA_APPLICATION),
 
+  XSD_IMAGES (null,
+              EProjectOwner.PROJECT_OWNER_PHAX,
+              "xsd-images",
+              "xsd-images",
+              EProjectType.JAVA_APPLICATION,
+              EHasPages.FALSE,
+              EHasWiki.FALSE,
+              "1.0.0",
+              EJDK.JDK21),
+
   // PHOSS_AP_PRO (null,
   // EProjectOwner.PROJECT_OWNER_HELGER_IT,
   // "phoss-peppol-ap-pro",
