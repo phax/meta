@@ -2599,59 +2599,64 @@
     <dependency>
       <groupId>com.helger.phive</groupId>
       <artifactId>phive-parent-pom</artifactId>
-      <version>13.0.1</version>
+      <version>13.0.2</version>
       <type>pom</type>
     </dependency>
     <dependency>
       <groupId>com.helger.phive</groupId>
       <artifactId>phive-bom</artifactId>
-      <version>13.0.1</version>
+      <version>13.0.2</version>
       <type>pom</type>
     </dependency>
     <dependency>
       <groupId>com.helger.phive</groupId>
       <artifactId>phive-api</artifactId>
-      <version>13.0.1</version>
+      <version>13.0.2</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phive</groupId>
       <artifactId>phive-ves-model</artifactId>
-      <version>13.0.1</version>
+      <version>13.0.2</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phive</groupId>
       <artifactId>phive-ves-repo</artifactId>
-      <version>13.0.1</version>
+      <version>13.0.2</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phive</groupId>
       <artifactId>phive-xml-source</artifactId>
-      <version>13.0.1</version>
+      <version>13.0.2</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phive</groupId>
       <artifactId>phive-xml</artifactId>
-      <version>13.0.1</version>
+      <version>13.0.2</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phive</groupId>
       <artifactId>phive-ves-engine</artifactId>
-      <version>13.0.1</version>
+      <version>13.0.2</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phive</groupId>
       <artifactId>phive-result</artifactId>
-      <version>13.0.1</version>
+      <version>13.0.2</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phive</groupId>
       <artifactId>phive-result-html</artifactId>
-      <version>13.0.1</version>
+      <version>13.0.2</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phive</groupId>
       <artifactId>phive-result-pdf</artifactId>
-      <version>13.0.1</version>
+      <version>13.0.2</version>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.phive</groupId>
+      <artifactId>phive-binary</artifactId>
+      <version>13.0.2</version>
     </dependency>
     <dependency>
       <groupId>com.helger.scuba</groupId>
