@@ -1051,7 +1051,7 @@ public enum EProject implements IProject
          EProjectType.JAVA_WEB_APPLICATION,
          EHasPages.FALSE,
          EHasWiki.FALSE,
-         "3.1.0",
+         "3.1.1",
          EJDK.JDK21),
   PHORM_CLIENT (null,
                 EProjectOwner.PROJECT_OWNER_PHAX,
