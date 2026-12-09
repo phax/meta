@@ -1565,6 +1565,15 @@ Current list of all released projects (as of 2026-12-09):
  * [xsd-images](https://github.com/phax/xsd-images) - Version 1.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/xsd-images)](https://img.shields.io/maven-central/v/com.helger/xsd-images) 
+ * [zugferd-to-peppol-bis](https://github.com/phax/zugferd-to-peppol-bis) - Version 1.0.1 - JDK 17
+
+   [![Maven Central](https://img.shields.io/maven-central/v/com.helger.zugferd2peppol/zugferd-to-peppol-bis-parent-pom)](https://img.shields.io/maven-central/v/com.helger.zugferd2peppol/zugferd-to-peppol-bis-parent-pom) 
+ * [zugferd-to-peppol-bis/zugferd-to-peppol-bis-cli](https://github.com/phax/zugferd-to-peppol-bis) - Version 1.0.1 - JDK 17
+
+   [![Maven Central](https://img.shields.io/maven-central/v/com.helger.zugferd2peppol/zugferd-to-peppol-bis-cli)](https://img.shields.io/maven-central/v/com.helger.zugferd2peppol/zugferd-to-peppol-bis-cli) 
+ * [zugferd-to-peppol-bis/zugferd-to-peppol-bis-lib](https://github.com/phax/zugferd-to-peppol-bis) - Version 1.0.1 - JDK 17
+
+   [![Maven Central](https://img.shields.io/maven-central/v/com.helger.zugferd2peppol/zugferd-to-peppol-bis-lib)](https://img.shields.io/maven-central/v/com.helger.zugferd2peppol/zugferd-to-peppol-bis-lib) 
 
 Current list of all unreleased projects:
 

@@ -1044,6 +1044,19 @@ public enum EProject implements IProject
   KALTBLUT_VERAPDF (KALTBLUT_PARENT_POM, "kaltblut-verapdf", EProjectType.JAVA_LIBRARY),
   KALTBLUT_CLI (KALTBLUT_PARENT_POM, "kaltblut-cli", EProjectType.JAVA_APPLICATION),
 
+  @HasNoBOM
+  ZUGFERD_TO_PEPPOL_BIS_PARENT_POM (null,
+                                    EProjectOwner.PROJECT_OWNER_PHAX,
+                                    "zugferd-to-peppol-bis-parent-pom",
+                                    "zugferd-to-peppol-bis",
+                                    EProjectType.MAVEN_POM,
+                                    EHasPages.FALSE,
+                                    EHasWiki.FALSE,
+                                    "1.0.1",
+                                    EJDK.JDK17),
+  ZUGFERD_TO_PEPPOL_BIS_LIB (ZUGFERD_TO_PEPPOL_BIS_PARENT_POM, "zugferd-to-peppol-bis-lib", EProjectType.JAVA_LIBRARY),
+  ZUGFERD_TO_PEPPOL_BIS_CLI (ZUGFERD_TO_PEPPOL_BIS_PARENT_POM, "zugferd-to-peppol-bis-cli", EProjectType.JAVA_APPLICATION),
+
   PHORM (null,
          EProjectOwner.PROJECT_OWNER_PHAX,
          "phorm",

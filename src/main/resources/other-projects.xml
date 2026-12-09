@@ -41,11 +41,6 @@
     <project projectname="silvaconnect-network-tools" projecttype="java-application" />
   </project>
 
-  <project projectname="zugferd-to-peppol-bis-parent-pom" dir="zugferd-to-peppol-bis" projecttype="maven-pom" minjdk="17">
-    <project projectname="zugferd-to-peppol-bis-lib" projecttype="java-library" />
-    <project projectname="zugferd-to-peppol-bis-cli" projecttype="java-application" />
-  </project>
-
 <!-- 
   <project projectname="peppol-analytics" projecttype="java-application" minjdk="11" />
 -->
