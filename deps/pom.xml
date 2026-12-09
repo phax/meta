@@ -2661,34 +2661,34 @@
     <dependency>
       <groupId>com.helger.scuba</groupId>
       <artifactId>ph-scuba-parent-pom</artifactId>
-      <version>1.2.0</version>
+      <version>2.0.0</version>
       <type>pom</type>
     </dependency>
     <dependency>
       <groupId>com.helger.scuba</groupId>
       <artifactId>ph-scuba-bom</artifactId>
-      <version>1.2.0</version>
+      <version>2.0.0</version>
       <type>pom</type>
     </dependency>
     <dependency>
       <groupId>com.helger.scuba</groupId>
       <artifactId>ph-scuba-api</artifactId>
-      <version>1.2.0</version>
+      <version>2.0.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.scuba</groupId>
       <artifactId>ph-scuba-cli</artifactId>
-      <version>1.2.0</version>
+      <version>2.0.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.scuba</groupId>
       <artifactId>ph-scuba-core</artifactId>
-      <version>1.2.0</version>
+      <version>2.0.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.scuba</groupId>
       <artifactId>ph-scuba-phive</artifactId>
-      <version>1.2.0</version>
+      <version>2.0.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.peppol</groupId>
