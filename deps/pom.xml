@@ -3334,7 +3334,7 @@
     <dependency>
       <groupId>com.helger</groupId>
       <artifactId>phorm</artifactId>
-      <version>3.1.1</version>
+      <version>3.1.2</version>
       <type>war</type>
     </dependency>
     <dependency>
@@ -3840,64 +3840,64 @@
     <dependency>
       <groupId>com.helger.phlox</groupId>
       <artifactId>phlox-parent-pom</artifactId>
-      <version>0.6.1</version>
+      <version>0.7.0</version>
       <type>pom</type>
     </dependency>
     <dependency>
       <groupId>com.helger.phlox</groupId>
       <artifactId>phlox-bom</artifactId>
-      <version>0.6.1</version>
+      <version>0.7.0</version>
       <type>pom</type>
     </dependency>
     <dependency>
       <groupId>com.helger.phlox</groupId>
       <artifactId>phlox-api</artifactId>
-      <version>0.6.1</version>
+      <version>0.7.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phlox</groupId>
       <artifactId>phlox-testfiles</artifactId>
-      <version>0.6.1</version>
+      <version>0.7.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phlox</groupId>
       <artifactId>phlox-ubl</artifactId>
-      <version>0.6.1</version>
+      <version>0.7.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phlox</groupId>
       <artifactId>phlox-cii</artifactId>
-      <version>0.6.1</version>
+      <version>0.7.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phlox</groupId>
       <artifactId>phlox-template</artifactId>
-      <version>0.6.1</version>
+      <version>0.7.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phlox</groupId>
       <artifactId>phlox-theme</artifactId>
-      <version>0.6.1</version>
+      <version>0.7.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phlox</groupId>
       <artifactId>phlox-html</artifactId>
-      <version>0.6.1</version>
+      <version>0.7.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phlox</groupId>
       <artifactId>phlox-pdf</artifactId>
-      <version>0.6.1</version>
+      <version>0.7.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phlox</groupId>
       <artifactId>phlox-text</artifactId>
-      <version>0.6.1</version>
+      <version>0.7.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phlox</groupId>
       <artifactId>phlox-cli</artifactId>
-      <version>0.6.1</version>
+      <version>0.7.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger</groupId>
