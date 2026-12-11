@@ -43,9 +43,10 @@ public enum EProject implements IProject
                  EHasPages.FALSE,
                  EHasWiki.FALSE,
                  "3.2.0",
-                 EJDK.JDK17, // Branch "v2.x"
-                 ProjectTail.builder ().lastPublishedVersion ("2.1.4").minJDK (EJDK.JDK11).build (), // Branch
-                                                                                                     // "v1.x"
+                 EJDK.JDK17,
+                 // Branch "v2.x"
+                 ProjectTail.builder ().lastPublishedVersion ("2.1.4").minJDK (EJDK.JDK11).build (),
+                 // Branch "v1.x"
                  ProjectTail.builder ().lastPublishedVersion ("1.12.0").minJDK (EJDK.JDK8).build ()),
   PH_FORBIDDEN_APIS (null,
                      EProjectOwner.PROJECT_OWNER_PHAX,
@@ -675,7 +676,7 @@ public enum EProject implements IProject
                        EProjectType.MAVEN_POM,
                        EHasPages.FALSE,
                        EHasWiki.FALSE,
-                       "0.6.0",
+                       "0.6.1",
                        EJDK.JDK21),
   PHOXTROT_BOM (PHOXTROT_PARENT_POM, "phoxtrot-bom", EProjectType.MAVEN_POM),
   PHOXTROT_CLI (PHOXTROT_PARENT_POM, "phoxtrot-cli", EProjectType.JAVA_APPLICATION),
@@ -725,6 +726,21 @@ public enum EProject implements IProject
   PH_SCHEMATRON_BENCHMARKS (PH_SCHEMATRON_PARENT_POM, "ph-schematron-benchmarks", EProjectType.JAVA_LIBRARY),
   @IsExcludedFromBOM
   PH_SCHEMATRON_IT (PH_SCHEMATRON_PARENT_POM, "ph-schematron-it", EProjectType.JAVA_LIBRARY),
+
+  SCHOTSPOT_PARENT_POM (null,
+                        EProjectOwner.PROJECT_OWNER_PHAX,
+                        "schotspot-parent-pom",
+                        "schotspot",
+                        EProjectType.MAVEN_POM,
+                        EHasPages.FALSE,
+                        EHasWiki.FALSE,
+                        null,
+                        EJDK.JDK21),
+  SCHOTSPOT_BOM (SCHOTSPOT_PARENT_POM, "schotspot-bom", EProjectType.MAVEN_POM),
+  SCHOTSPOT_RESULT (SCHOTSPOT_PARENT_POM, "schotspot-result", EProjectType.JAVA_LIBRARY),
+  SCHOTSPOT_CORE (SCHOTSPOT_PARENT_POM, "schotspot-core", EProjectType.JAVA_LIBRARY),
+  @IsIncludedInBOM
+  SCHOTSPOT_CLI (SCHOTSPOT_PARENT_POM, "schotspot-cli", EProjectType.JAVA_APPLICATION),
 
   PHASE2_PARENT_POM (null,
                      EProjectOwner.PROJECT_OWNER_PHAX,
@@ -1295,8 +1311,10 @@ public enum EProject implements IProject
                                  EProjectType.JAVA_LIBRARY,
                                  EHasPages.FALSE,
                                  EHasWiki.FALSE,
-                                 "3.1.0",
-                                 EJDK.JDK17),
+                                 "4.0.0",
+                                 EJDK.JDK21,
+                                 // Branch 3.x
+                                 ProjectTail.builder ().lastPublishedVersion ("3.1.0").minJDK (EJDK.JDK17).build ()),
   ERECHNUNG_WS_CLIENT (null,
                        EProjectOwner.PROJECT_OWNER_PHAX,
                        "webservice-client",

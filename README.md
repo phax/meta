@@ -8,7 +8,7 @@ Current list of all released projects (as of 2026-12-11):
  * [ebinterface-ubl-mapping](https://github.com/austriapro/ebinterface-ubl-mapping) - Version 6.1.3 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/at.austriapro/ebinterface-ubl-mapping)](https://img.shields.io/maven-central/v/at.austriapro/ebinterface-ubl-mapping) 
- * [ebinterface-xrechnung-mapping](https://github.com/austriapro/ebinterface-xrechnung-mapping) - Version 3.1.0 - JDK 17
+ * [ebinterface-xrechnung-mapping](https://github.com/austriapro/ebinterface-xrechnung-mapping) - Version 4.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/at.austriapro/ebinterface-xrechnung-mapping)](https://img.shields.io/maven-central/v/at.austriapro/ebinterface-xrechnung-mapping) 
  * [ParserGeneratorCC](https://github.com/phax/ParserGeneratorCC) - Version 3.0.0 - JDK 17
@@ -1523,34 +1523,34 @@ Current list of all released projects (as of 2026-12-11):
  * [phoss-smp/phoss-smp-webapp-xml](https://github.com/phax/phoss-smp) - Version 8.8.0 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/phoss-smp-webapp-xml)](https://img.shields.io/maven-central/v/com.helger/phoss-smp-webapp-xml) 
- * [phoxtrot](https://github.com/phax/phoxtrot) - Version 0.6.0 - JDK 21
+ * [phoxtrot](https://github.com/phax/phoxtrot) - Version 0.6.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-parent-pom)](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-parent-pom) 
- * [phoxtrot/phoxtrot-bom](https://github.com/phax/phoxtrot) - Version 0.6.0 - JDK 21
+ * [phoxtrot/phoxtrot-bom](https://github.com/phax/phoxtrot) - Version 0.6.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-bom)](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-bom) 
- * [phoxtrot/phoxtrot-cli](https://github.com/phax/phoxtrot) - Version 0.6.0 - JDK 21
+ * [phoxtrot/phoxtrot-cli](https://github.com/phax/phoxtrot) - Version 0.6.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-cli)](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-cli) 
- * [phoxtrot/phoxtrot-xdm](https://github.com/phax/phoxtrot) - Version 0.6.0 - JDK 21
+ * [phoxtrot/phoxtrot-xdm](https://github.com/phax/phoxtrot) - Version 0.6.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xdm)](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xdm) 
- * [phoxtrot/phoxtrot-xpath](https://github.com/phax/phoxtrot) - Version 0.6.0 - JDK 21
+ * [phoxtrot/phoxtrot-xpath](https://github.com/phax/phoxtrot) - Version 0.6.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xpath)](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xpath) 
- * [phoxtrot/phoxtrot-xpath-conformance](https://github.com/phax/phoxtrot) - Version 0.6.0 - JDK 21
+ * [phoxtrot/phoxtrot-xpath-conformance](https://github.com/phax/phoxtrot) - Version 0.6.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xpath-conformance)](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xpath-conformance) 
- * [phoxtrot/phoxtrot-xsd](https://github.com/phax/phoxtrot) - Version 0.6.0 - JDK 21
+ * [phoxtrot/phoxtrot-xsd](https://github.com/phax/phoxtrot) - Version 0.6.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xsd)](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xsd) 
- * [phoxtrot/phoxtrot-xsd-conformance](https://github.com/phax/phoxtrot) - Version 0.6.0 - JDK 21
+ * [phoxtrot/phoxtrot-xsd-conformance](https://github.com/phax/phoxtrot) - Version 0.6.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xsd-conformance)](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xsd-conformance) 
- * [phoxtrot/phoxtrot-xslt](https://github.com/phax/phoxtrot) - Version 0.6.0 - JDK 21
+ * [phoxtrot/phoxtrot-xslt](https://github.com/phax/phoxtrot) - Version 0.6.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xslt)](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xslt) 
- * [phoxtrot/phoxtrot-xslt-conformance](https://github.com/phax/phoxtrot) - Version 0.6.0 - JDK 21
+ * [phoxtrot/phoxtrot-xslt-conformance](https://github.com/phax/phoxtrot) - Version 0.6.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xslt-conformance)](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xslt-conformance) 
  * [smp-query-webapp](https://github.com/Helger-IT/smp-query-webapp) - Version 1.0.2 - JDK 17
@@ -1594,6 +1594,16 @@ Current list of all unreleased projects:
  * [peppol-practical](https://github.com/phax/peppol-practical) - JDK 17
 
  * [phoss-directory/phoss-directory-bom](https://github.com/phax/phoss-directory) - JDK 25
+
+ * [schotspot](https://github.com/phax/schotspot) - JDK 21
+
+ * [schotspot/schotspot-bom](https://github.com/phax/schotspot) - JDK 21
+
+ * [schotspot/schotspot-cli](https://github.com/phax/schotspot) - JDK 21
+
+ * [schotspot/schotspot-core](https://github.com/phax/schotspot) - JDK 21
+
+ * [schotspot/schotspot-result](https://github.com/phax/schotspot) - JDK 21
 
 
 All deprecated projects:
