@@ -44,7 +44,8 @@ public enum EProject implements IProject
                  EHasWiki.FALSE,
                  "3.2.0",
                  EJDK.JDK17, // Branch "v2.x"
-                 ProjectTail.builder ().lastPublishedVersion ("2.1.4").minJDK (EJDK.JDK11).build (), // Branch "v1.x"
+                 ProjectTail.builder ().lastPublishedVersion ("2.1.4").minJDK (EJDK.JDK11).build (), // Branch
+                                                                                                     // "v1.x"
                  ProjectTail.builder ().lastPublishedVersion ("1.12.0").minJDK (EJDK.JDK8).build ()),
   PH_FORBIDDEN_APIS (null,
                      EProjectOwner.PROJECT_OWNER_PHAX,
@@ -75,7 +76,8 @@ public enum EProject implements IProject
                          EHasWiki.TRUE,
                          "12.9.1",
                          EJDK.JDK17, // Branch "v11"
-                         ProjectTail.builder ().lastPublishedVersion ("11.2.7").minJDK (EJDK.JDK11).build (), // Branch "10.x"
+                         ProjectTail.builder ().lastPublishedVersion ("11.2.7").minJDK (EJDK.JDK11).build (), // Branch
+                                                                                                              // "10.x"
                          ProjectTail.builder ()
                                     .lastPublishedVersion ("10.2.5")
                                     .minJDK (EJDK.JDK8)
@@ -733,7 +735,8 @@ public enum EProject implements IProject
                      EHasWiki.TRUE,
                      "6.3.2",
                      EJDK.JDK17, // Branch "v5.1"
-                     ProjectTail.builder ().lastPublishedVersion ("5.1.10").minJDK (EJDK.JDK11).build (), // Branch "5.0.x"
+                     ProjectTail.builder ().lastPublishedVersion ("5.1.10").minJDK (EJDK.JDK11).build (), // Branch
+                                                                                                          // "5.0.x"
                      ProjectTail.builder ()
                                 .lastPublishedVersion ("5.0.8")
                                 .minJDK (EJDK.JDK11)
@@ -971,7 +974,7 @@ public enum EProject implements IProject
                           EProjectType.MAVEN_POM,
                           EHasPages.FALSE,
                           EHasWiki.FALSE,
-                          "5.1.2",
+                          "5.1.3",
                           EJDK.JDK21),
   PHIVE_RULES_BOM (PHIVE_RULES_PARENT_POM, "phive-rules-bom", EProjectType.MAVEN_POM),
   PHIVE_RULES_ALL (PHIVE_RULES_PARENT_POM, "phive-rules-all", EProjectType.JAVA_LIBRARY),
