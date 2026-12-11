@@ -3,7 +3,7 @@
 A meta project for easy management of my other projects :)
 This project is not meant to be released but only helps me internally to get all of them aligned.
 
-Current list of all released projects (as of 2026-12-09):
+Current list of all released projects (as of 2026-12-11):
 
  * [ebinterface-ubl-mapping](https://github.com/austriapro/ebinterface-ubl-mapping) - Version 6.1.3 - JDK 17
 
@@ -14,16 +14,19 @@ Current list of all released projects (as of 2026-12-09):
  * [ParserGeneratorCC](https://github.com/phax/ParserGeneratorCC) - Version 3.0.0 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/parser-generator-cc)](https://img.shields.io/maven-central/v/com.helger/parser-generator-cc) 
- * [ddd](https://github.com/phax/ddd) - Version 0.9.4 - JDK 17
+ * [ddd](https://github.com/phax/ddd) - Version 1.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ddd-parent-pom)](https://img.shields.io/maven-central/v/com.helger/ddd-parent-pom) 
- * [ddd/ddd](https://github.com/phax/ddd) - Version 0.9.4 - JDK 17
+ * [ddd/ddd](https://github.com/phax/ddd) - Version 1.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ddd)](https://img.shields.io/maven-central/v/com.helger/ddd) 
- * [ddd/ddd-bom](https://github.com/phax/ddd) - Version 0.9.4 - JDK 17
+ * [ddd/ddd-bom](https://github.com/phax/ddd) - Version 1.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ddd-bom)](https://img.shields.io/maven-central/v/com.helger/ddd-bom) 
- * [ddd/ddd-model](https://github.com/phax/ddd) - Version 0.9.4 - JDK 17
+ * [ddd/ddd-custom](https://github.com/phax/ddd) - Version 1.0.0 - JDK 21
+
+   [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ddd-custom)](https://img.shields.io/maven-central/v/com.helger/ddd-custom) 
+ * [ddd/ddd-model](https://github.com/phax/ddd) - Version 1.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ddd-model)](https://img.shields.io/maven-central/v/com.helger/ddd-model) 
  * [en16931-basics](https://github.com/phax/en16931-basics) - Version 1.1.0 - JDK 17
