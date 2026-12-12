@@ -75,10 +75,11 @@ public enum EProject implements IProject
                          EProjectType.MAVEN_POM,
                          EHasPages.FALSE,
                          EHasWiki.TRUE,
-                         "12.9.1",
-                         EJDK.JDK17, // Branch "v11"
-                         ProjectTail.builder ().lastPublishedVersion ("11.2.7").minJDK (EJDK.JDK11).build (), // Branch
-                                                                                                              // "10.x"
+                         "12.9.2",
+                         EJDK.JDK17,
+                         // Branch "v11"
+                         ProjectTail.builder ().lastPublishedVersion ("11.2.7").minJDK (EJDK.JDK11).build (),
+                         // Branch "10.x"
                          ProjectTail.builder ()
                                     .lastPublishedVersion ("10.2.5")
                                     .minJDK (EJDK.JDK8)
@@ -376,7 +377,7 @@ public enum EProject implements IProject
                   EProjectType.JAVA_LIBRARY,
                   EHasPages.FALSE,
                   EHasWiki.TRUE,
-                  "8.1.1",
+                  "8.1.2",
                   EJDK.JDK17),
 
   PH_CII_PARENT_POM (null,
