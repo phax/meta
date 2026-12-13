@@ -113,7 +113,7 @@ public enum EExternalDependency
   ECLIPSE_EQUINOX_COMMON2 ("org.eclipse.platform", "org.eclipse.equinox.common", "3.21.100", EJDK.JDK11),
 
   FAILSAFE ("dev.failsafe", "failsafe", "3.3.2", EJDK.JDK11),
-  FELIX ("org.apache.felix", "org.apache.felix.framework", "8.0.0", EJDK.JDK8),
+  FELIX ("org.apache.felix", "org.apache.felix.framework", "8.1.0", EJDK.JDK8),
   FLAPDOODLE_MONGO ("de.flapdoodle.embed", "de.flapdoodle.embed.mongo", "5.0.0", EJDK.JDK8),
 
   FLYWAY13 ("org.flywaydb", "flyway-core", "13.14.0", EJDK.JDK17),
@@ -293,7 +293,7 @@ public enum EExternalDependency
   ORACLE_OJDBC8 ("com.oracle.database.jdbc", "ojdbc17", ORACLE_JDBC),
 
   @IsBOM
-  OTEL_BOM ("io.opentelemetry", "opentelemetry-bom", "1.68.0", EJDK.JDK17),
+  OTEL_BOM ("io.opentelemetry", "opentelemetry-bom", "1.69.0", EJDK.JDK17),
 
   @IsBOM
   OTEL_INSTRUMENTATION_BOM ("io.opentelemetry.instrumentation",
@@ -357,7 +357,7 @@ public enum EExternalDependency
 
   STAX_EX ("org.jvnet.staxex", "stax-ex", "2.1.0", EJDK.JDK8),
 
-  SPRINGDOC_OPENAPI ("org.springdoc", "springdoc-openapi-starter-webmvc-api", "3.2.1", EJDK.JDK17),
+  SPRINGDOC_OPENAPI ("org.springdoc", "springdoc-openapi-starter-webmvc-api", "3.3.0", EJDK.JDK17),
   SWAGGER_ANNOTATIONS ("io.swagger.core.v3", "swagger-annotations-jakarta", "2.2.56", EJDK.JDK17),
 
   TESTCONTAINERS_LOCALSTACK ("org.testcontainers", "localstack", "1.21.4", EJDK.JDK11),

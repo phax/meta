@@ -1102,7 +1102,7 @@ public enum EProject implements IProject
          EProjectType.JAVA_WEB_APPLICATION,
          EHasPages.FALSE,
          EHasWiki.FALSE,
-         "3.1.2",
+         "3.1.3",
          EJDK.JDK21),
   PHORM_CLIENT (null,
                 EProjectOwner.PROJECT_OWNER_PHAX,
@@ -1333,7 +1333,7 @@ public enum EProject implements IProject
                        EProjectType.MAVEN_POM,
                        EHasPages.FALSE,
                        EHasWiki.TRUE,
-                       "0.14.0",
+                       "0.15.0",
                        EJDK.JDK21),
   PHOSS_AP_BOM (PHOSS_AP_PARENT_POM, "phoss-ap-bom", EProjectType.MAVEN_POM),
   PHOSS_AP_API (PHOSS_AP_PARENT_POM, "phoss-ap-api", EProjectType.JAVA_LIBRARY),
@@ -1396,7 +1396,7 @@ public enum EProject implements IProject
                            EProjectType.JAVA_APPLICATION,
                            EHasPages.FALSE,
                            EHasWiki.FALSE,
-                           "0.9.0",
+                           "0.9.1",
                            EJDK.JDK17),
 
   @HasNoBOM
