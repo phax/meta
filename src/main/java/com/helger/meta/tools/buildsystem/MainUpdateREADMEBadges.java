@@ -69,42 +69,45 @@ public final class MainUpdateREADMEBadges extends AbstractProjectMain
     if (eModules == null)
       return null;
 
-    final IMicroElement eFirstModule = eModules.getFirstChildElement ("module");
-    if (eFirstModule == null)
-      return null;
-
-    final String sFirstModuleName = eFirstModule.getTextContentTrimmed ();
-    if (sFirstModuleName == null || sFirstModuleName.isEmpty ())
-      return null;
-
-    // Read the submodule's pom.xml
-    final File fModulePOM = new File (new File (aProject.getBaseDir (), sFirstModuleName), "pom.xml");
-    final IMicroDocument aModuleDoc = MicroReader.readMicroXML (fModulePOM);
-    if (aModuleDoc == null)
-      return null;
-
-    final IMicroElement eRoot = aModuleDoc.getDocumentElement ();
-
-    // Resolve groupId: direct child first, then from parent
-    String sGroupID = null;
-    IMicroElement eGroupID = eRoot.getFirstChildElement ("groupId");
-    if (eGroupID == null)
+    for (final IMicroElement eModule : eModules.getAllChildElements ("module"))
     {
-      final IMicroElement eParent = eRoot.getFirstChildElement ("parent");
-      if (eParent != null)
-        eGroupID = eParent.getFirstChildElement ("groupId");
+      final String sFirstModuleName = eModule.getTextContentTrimmed ();
+      if (sFirstModuleName == null || sFirstModuleName.isEmpty ())
+        continue;
+
+      // Exclude boms
+      if (sFirstModuleName.endsWith ("-bom"))
+        continue;
+
+      // Read the submodule's pom.xml
+      final File fModulePOM = new File (new File (aProject.getBaseDir (), sFirstModuleName), "pom.xml");
+      final IMicroDocument aModuleDoc = MicroReader.readMicroXML (fModulePOM);
+      if (aModuleDoc == null)
+        return null;
+
+      final IMicroElement eRoot = aModuleDoc.getDocumentElement ();
+
+      // Resolve groupId: direct child first, then from parent
+      String sGroupID = null;
+      IMicroElement eGroupID = eRoot.getFirstChildElement ("groupId");
+      if (eGroupID == null)
+      {
+        final IMicroElement eParent = eRoot.getFirstChildElement ("parent");
+        if (eParent != null)
+          eGroupID = eParent.getFirstChildElement ("groupId");
+      }
+      if (eGroupID != null)
+        sGroupID = eGroupID.getTextContentTrimmed ();
+
+      // Resolve artifactId
+      String sArtifactID = null;
+      final IMicroElement eArtifactID = eRoot.getFirstChildElement ("artifactId");
+      if (eArtifactID != null)
+        sArtifactID = eArtifactID.getTextContentTrimmed ();
+
+      if (sGroupID != null && sArtifactID != null)
+        return new String [] { sGroupID, sArtifactID };
     }
-    if (eGroupID != null)
-      sGroupID = eGroupID.getTextContentTrimmed ();
-
-    // Resolve artifactId
-    String sArtifactID = null;
-    final IMicroElement eArtifactID = eRoot.getFirstChildElement ("artifactId");
-    if (eArtifactID != null)
-      sArtifactID = eArtifactID.getTextContentTrimmed ();
-
-    if (sGroupID != null && sArtifactID != null)
-      return new String [] { sGroupID, sArtifactID };
 
     return null;
   }
