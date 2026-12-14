@@ -3,12 +3,12 @@
 A meta project for easy management of my other projects :)
 This project is not meant to be released but only helps me internally to get all of them aligned.
 
-Current list of all released projects (as of 2026-12-13):
+Current list of all released projects (as of 2026-12-14):
 
- * [ebinterface-ubl-mapping](https://github.com/austriapro/ebinterface-ubl-mapping) - Version 6.1.3 - JDK 17
+ * [ebinterface-ubl-mapping](https://github.com/austriapro/ebinterface-ubl-mapping) - Version 6.1.4 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/at.austriapro/ebinterface-ubl-mapping)](https://img.shields.io/maven-central/v/at.austriapro/ebinterface-ubl-mapping) 
- * [ebinterface-xrechnung-mapping](https://github.com/austriapro/ebinterface-xrechnung-mapping) - Version 4.0.0 - JDK 21
+ * [ebinterface-xrechnung-mapping](https://github.com/austriapro/ebinterface-xrechnung-mapping) - Version 4.0.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/at.austriapro/ebinterface-xrechnung-mapping)](https://img.shields.io/maven-central/v/at.austriapro/ebinterface-xrechnung-mapping) 
  * [ParserGeneratorCC](https://github.com/phax/ParserGeneratorCC) - Version 3.0.0 - JDK 17
@@ -530,7 +530,7 @@ Current list of all released projects (as of 2026-12-13):
  * [ph-diver/ph-diver-repo-s3](https://github.com/phax/ph-diver) - Version 4.5.0 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.diver/ph-diver-repo-s3)](https://img.shields.io/maven-central/v/com.helger.diver/ph-diver-repo-s3) 
- * [ph-ebinterface](https://github.com/phax/ph-ebinterface) - Version 8.1.2 - JDK 17
+ * [ph-ebinterface](https://github.com/phax/ph-ebinterface) - Version 8.2.0 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ph-ebinterface)](https://img.shields.io/maven-central/v/com.helger/ph-ebinterface) 
  * [ph-fatturapa](https://github.com/phax/ph-fatturapa) - Version 3.1.2 - JDK 17
@@ -794,18 +794,21 @@ Current list of all released projects (as of 2026-12-13):
  * [ph-parent-pom](https://github.com/phax/ph-parent-pom) - Version 3.2.0 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/parent-pom)](https://img.shields.io/maven-central/v/com.helger/parent-pom) 
- * [ph-pdf-layout](https://github.com/phax/ph-pdf-layout) - Version 8.4.5 - JDK 17
+ * [ph-pdf-layout](https://github.com/phax/ph-pdf-layout) - Version 8.5.0 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ph-pdf-layout-parent-pom)](https://img.shields.io/maven-central/v/com.helger/ph-pdf-layout-parent-pom) 
- * [ph-pdf-layout/ph-pdf-layout](https://github.com/phax/ph-pdf-layout) - Version 8.4.5 - JDK 17
+ * [ph-pdf-layout/ph-pdf-layout](https://github.com/phax/ph-pdf-layout) - Version 8.5.0 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ph-pdf-layout)](https://img.shields.io/maven-central/v/com.helger/ph-pdf-layout) 
- * [ph-pdf-layout/ph-pdf-layout-bom](https://github.com/phax/ph-pdf-layout) - Version 8.4.5 - JDK 17
+ * [ph-pdf-layout/ph-pdf-layout-bom](https://github.com/phax/ph-pdf-layout) - Version 8.5.0 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ph-pdf-layout-bom)](https://img.shields.io/maven-central/v/com.helger/ph-pdf-layout-bom) 
- * [ph-pdf-layout/ph-pdf-layout-richtext](https://github.com/phax/ph-pdf-layout) - Version 8.4.5 - JDK 17
+ * [ph-pdf-layout/ph-pdf-layout-richtext](https://github.com/phax/ph-pdf-layout) - Version 8.5.0 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ph-pdf-layout-richtext)](https://img.shields.io/maven-central/v/com.helger/ph-pdf-layout-richtext) 
+ * [ph-pdf-layout/ph-pdf-layout-script](https://github.com/phax/ph-pdf-layout) - Version 8.5.0 - JDK 17
+
+   [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ph-pdf-layout-script)](https://img.shields.io/maven-central/v/com.helger/ph-pdf-layout-script) 
  * [ph-poi](https://github.com/phax/ph-poi) - Version 7.2.0 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ph-poi)](https://img.shields.io/maven-central/v/com.helger/ph-poi) 
@@ -899,22 +902,22 @@ Current list of all released projects (as of 2026-12-13):
  * [ph-schematron/ph-schematron-xslt](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-xslt)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-xslt) 
- * [ph-scuba](https://github.com/phax/ph-scuba) - Version 2.0.0 - JDK 17
+ * [ph-scuba](https://github.com/phax/ph-scuba) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.scuba/ph-scuba-parent-pom)](https://img.shields.io/maven-central/v/com.helger.scuba/ph-scuba-parent-pom) 
- * [ph-scuba/ph-scuba-api](https://github.com/phax/ph-scuba) - Version 2.0.0 - JDK 17
+ * [ph-scuba/ph-scuba-api](https://github.com/phax/ph-scuba) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.scuba/ph-scuba-api)](https://img.shields.io/maven-central/v/com.helger.scuba/ph-scuba-api) 
- * [ph-scuba/ph-scuba-bom](https://github.com/phax/ph-scuba) - Version 2.0.0 - JDK 17
+ * [ph-scuba/ph-scuba-bom](https://github.com/phax/ph-scuba) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.scuba/ph-scuba-bom)](https://img.shields.io/maven-central/v/com.helger.scuba/ph-scuba-bom) 
- * [ph-scuba/ph-scuba-cli](https://github.com/phax/ph-scuba) - Version 2.0.0 - JDK 17
+ * [ph-scuba/ph-scuba-cli](https://github.com/phax/ph-scuba) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.scuba/ph-scuba-cli)](https://img.shields.io/maven-central/v/com.helger.scuba/ph-scuba-cli) 
- * [ph-scuba/ph-scuba-core](https://github.com/phax/ph-scuba) - Version 2.0.0 - JDK 17
+ * [ph-scuba/ph-scuba-core](https://github.com/phax/ph-scuba) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.scuba/ph-scuba-core)](https://img.shields.io/maven-central/v/com.helger.scuba/ph-scuba-core) 
- * [ph-scuba/ph-scuba-phive](https://github.com/phax/ph-scuba) - Version 2.0.0 - JDK 17
+ * [ph-scuba/ph-scuba-phive](https://github.com/phax/ph-scuba) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.scuba/ph-scuba-phive)](https://img.shields.io/maven-central/v/com.helger.scuba/ph-scuba-phive) 
  * [ph-telemetry](https://github.com/phax/ph-telemetry) - Version 1.1.3 - JDK 17
@@ -1553,6 +1556,21 @@ Current list of all released projects (as of 2026-12-13):
  * [phoxtrot/phoxtrot-xslt-conformance](https://github.com/phax/phoxtrot) - Version 0.6.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xslt-conformance)](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xslt-conformance) 
+ * [schotspot](https://github.com/phax/schotspot) - Version 0.1.0 - JDK 21
+
+   [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-parent-pom)](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-parent-pom) 
+ * [schotspot/schotspot-bom](https://github.com/phax/schotspot) - Version 0.1.0 - JDK 21
+
+   [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-bom)](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-bom) 
+ * [schotspot/schotspot-cli](https://github.com/phax/schotspot) - Version 0.1.0 - JDK 21
+
+   [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-cli)](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-cli) 
+ * [schotspot/schotspot-core](https://github.com/phax/schotspot) - Version 0.1.0 - JDK 21
+
+   [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-core)](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-core) 
+ * [schotspot/schotspot-result](https://github.com/phax/schotspot) - Version 0.1.0 - JDK 21
+
+   [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-result)](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-result) 
  * [smp-query-webapp](https://github.com/Helger-IT/smp-query-webapp) - Version 1.0.2 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/smp-query-webapp)](https://img.shields.io/maven-central/v/com.helger/smp-query-webapp) 
@@ -1594,16 +1612,6 @@ Current list of all unreleased projects:
  * [peppol-practical](https://github.com/phax/peppol-practical) - JDK 17
 
  * [phoss-directory/phoss-directory-bom](https://github.com/phax/phoss-directory) - JDK 25
-
- * [schotspot](https://github.com/phax/schotspot) - JDK 21
-
- * [schotspot/schotspot-bom](https://github.com/phax/schotspot) - JDK 21
-
- * [schotspot/schotspot-cli](https://github.com/phax/schotspot) - JDK 21
-
- * [schotspot/schotspot-core](https://github.com/phax/schotspot) - JDK 21
-
- * [schotspot/schotspot-result](https://github.com/phax/schotspot) - JDK 21
 
 
 All deprecated projects:
