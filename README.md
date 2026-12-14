@@ -119,13 +119,13 @@ Current list of all released projects (as of 2026-12-14):
  * [peppol-ap-support/peppol-reporting-support](https://github.com/phax/peppol-ap-support) - Version 2.5.0 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol/peppol-reporting-support)](https://img.shields.io/maven-central/v/com.helger.peppol/peppol-reporting-support) 
- * [peppol-bis-to-zugferd](https://github.com/phax/peppol-bis-to-zugferd) - Version 1.0.0 - JDK 17
+ * [peppol-bis-to-zugferd](https://github.com/phax/peppol-bis-to-zugferd) - Version 1.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol2zugferd/peppol-bis-to-zugferd-parent-pom)](https://img.shields.io/maven-central/v/com.helger.peppol2zugferd/peppol-bis-to-zugferd-parent-pom) 
- * [peppol-bis-to-zugferd/peppol-bis-to-zugferd-cli](https://github.com/phax/peppol-bis-to-zugferd) - Version 1.0.0 - JDK 17
+ * [peppol-bis-to-zugferd/peppol-bis-to-zugferd-cli](https://github.com/phax/peppol-bis-to-zugferd) - Version 1.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol2zugferd/peppol-bis-to-zugferd-cli)](https://img.shields.io/maven-central/v/com.helger.peppol2zugferd/peppol-bis-to-zugferd-cli) 
- * [peppol-bis-to-zugferd/peppol-bis-to-zugferd-lib](https://github.com/phax/peppol-bis-to-zugferd) - Version 1.0.0 - JDK 17
+ * [peppol-bis-to-zugferd/peppol-bis-to-zugferd-lib](https://github.com/phax/peppol-bis-to-zugferd) - Version 1.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol2zugferd/peppol-bis-to-zugferd-lib)](https://img.shields.io/maven-central/v/com.helger.peppol2zugferd/peppol-bis-to-zugferd-lib) 
  * [peppol-commons](https://github.com/phax/peppol-commons) - Version 13.4.1 - JDK 17
@@ -335,7 +335,7 @@ Current list of all released projects (as of 2026-12-14):
  * [peppol-vida/peppol-vida-testfiles](https://github.com/phax/peppol-vida) - Version 0.11.3 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol/peppol-vida-testfiles)](https://img.shields.io/maven-central/v/com.helger.peppol/peppol-vida-testfiles) 
- * [ph-asic](https://github.com/phax/ph-asic) - Version 4.1.0 - JDK 17
+ * [ph-asic](https://github.com/phax/ph-asic) - Version 4.1.1 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ph-asic)](https://img.shields.io/maven-central/v/com.helger/ph-asic) 
  * [ph-buildinfo-maven-plugin](https://github.com/phax/ph-buildinfo-maven-plugin) - Version 5.0.2 - JDK 17
@@ -812,13 +812,13 @@ Current list of all released projects (as of 2026-12-14):
  * [ph-poi](https://github.com/phax/ph-poi) - Version 7.2.0 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ph-poi)](https://img.shields.io/maven-central/v/com.helger/ph-poi) 
- * [ph-redact](https://github.com/phax/ph-redact) - Version 1.1.0 - JDK 17
+ * [ph-redact](https://github.com/phax/ph-redact) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ph-redact-parent-pom)](https://img.shields.io/maven-central/v/com.helger/ph-redact-parent-pom) 
- * [ph-redact/ph-redact](https://github.com/phax/ph-redact) - Version 1.1.0 - JDK 17
+ * [ph-redact/ph-redact](https://github.com/phax/ph-redact) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ph-redact)](https://img.shields.io/maven-central/v/com.helger/ph-redact) 
- * [ph-redact/ph-redact-cli](https://github.com/phax/ph-redact) - Version 1.1.0 - JDK 17
+ * [ph-redact/ph-redact-cli](https://github.com/phax/ph-redact) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ph-redact-cli)](https://img.shields.io/maven-central/v/com.helger/ph-redact-cli) 
  * [ph-regrep](https://github.com/phax/ph-regrep) - Version 4.1.0 - JDK 17
@@ -1571,37 +1571,37 @@ Current list of all released projects (as of 2026-12-14):
  * [schotspot/schotspot-result](https://github.com/phax/schotspot) - Version 0.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-result)](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-result) 
- * [smp-query-webapp](https://github.com/Helger-IT/smp-query-webapp) - Version 1.0.2 - JDK 17
+ * [smp-query-webapp](https://github.com/Helger-IT/smp-query-webapp) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/smp-query-webapp)](https://img.shields.io/maven-central/v/com.helger/smp-query-webapp) 
- * [vefa-validator](https://github.com/phax/vefa-validator) - Version 2.4.5 - JDK 17
+ * [vefa-validator](https://github.com/phax/vefa-validator) - Version 2.4.5 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.vefa/validator-parent)](https://img.shields.io/maven-central/v/com.helger.vefa/validator-parent) 
- * [vefa-validator/validator-api](https://github.com/phax/vefa-validator) - Version 2.4.5 - JDK 17
+ * [vefa-validator/validator-api](https://github.com/phax/vefa-validator) - Version 2.4.5 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.vefa/validator-api)](https://img.shields.io/maven-central/v/com.helger.vefa/validator-api) 
- * [vefa-validator/validator-build](https://github.com/phax/vefa-validator) - Version 2.4.5 - JDK 17
+ * [vefa-validator/validator-build](https://github.com/phax/vefa-validator) - Version 2.4.5 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.vefa/validator-build)](https://img.shields.io/maven-central/v/com.helger.vefa/validator-build) 
- * [vefa-validator/validator-core](https://github.com/phax/vefa-validator) - Version 2.4.5 - JDK 17
+ * [vefa-validator/validator-core](https://github.com/phax/vefa-validator) - Version 2.4.5 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.vefa/validator-core)](https://img.shields.io/maven-central/v/com.helger.vefa/validator-core) 
- * [vefa-validator/validator-dist](https://github.com/phax/vefa-validator) - Version 2.4.5 - JDK 17
+ * [vefa-validator/validator-dist](https://github.com/phax/vefa-validator) - Version 2.4.5 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.vefa/validator-dist)](https://img.shields.io/maven-central/v/com.helger.vefa/validator-dist) 
- * [vefa-validator/validator-tester](https://github.com/phax/vefa-validator) - Version 2.4.5 - JDK 17
+ * [vefa-validator/validator-tester](https://github.com/phax/vefa-validator) - Version 2.4.5 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.vefa/validator-tester)](https://img.shields.io/maven-central/v/com.helger.vefa/validator-tester) 
  * [xsd-images](https://github.com/phax/xsd-images) - Version 1.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/xsd-images)](https://img.shields.io/maven-central/v/com.helger/xsd-images) 
- * [zugferd-to-peppol-bis](https://github.com/phax/zugferd-to-peppol-bis) - Version 1.0.1 - JDK 17
+ * [zugferd-to-peppol-bis](https://github.com/phax/zugferd-to-peppol-bis) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.zugferd2peppol/zugferd-to-peppol-bis-parent-pom)](https://img.shields.io/maven-central/v/com.helger.zugferd2peppol/zugferd-to-peppol-bis-parent-pom) 
- * [zugferd-to-peppol-bis/zugferd-to-peppol-bis-cli](https://github.com/phax/zugferd-to-peppol-bis) - Version 1.0.1 - JDK 17
+ * [zugferd-to-peppol-bis/zugferd-to-peppol-bis-cli](https://github.com/phax/zugferd-to-peppol-bis) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.zugferd2peppol/zugferd-to-peppol-bis-cli)](https://img.shields.io/maven-central/v/com.helger.zugferd2peppol/zugferd-to-peppol-bis-cli) 
- * [zugferd-to-peppol-bis/zugferd-to-peppol-bis-lib](https://github.com/phax/zugferd-to-peppol-bis) - Version 1.0.1 - JDK 17
+ * [zugferd-to-peppol-bis/zugferd-to-peppol-bis-lib](https://github.com/phax/zugferd-to-peppol-bis) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.zugferd2peppol/zugferd-to-peppol-bis-lib)](https://img.shields.io/maven-central/v/com.helger.zugferd2peppol/zugferd-to-peppol-bis-lib) 
 
@@ -1609,7 +1609,7 @@ Current list of all unreleased projects:
 
  * [meta](https://github.com/phax/meta) - JDK 17
 
- * [peppol-practical](https://github.com/phax/peppol-practical) - JDK 17
+ * [peppol-practical](https://github.com/phax/peppol-practical) - JDK 21
 
  * [phoss-directory/phoss-directory-bom](https://github.com/phax/phoss-directory) - JDK 25
 

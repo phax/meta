@@ -42,7 +42,7 @@ public enum EProjectForked implements IProject
                              EHasPages.FALSE,
                              EHasWiki.FALSE,
                              "2.4.5",
-                             EJDK.JDK17),
+                             EJDK.JDK21),
   VEFA_VALIDATOR_API (VEFA_VALIDATOR_PARENT_POM, "validator-api", EProjectType.JAVA_LIBRARY),
   VEFA_VALIDATOR_CORE (VEFA_VALIDATOR_PARENT_POM, "validator-core", EProjectType.JAVA_LIBRARY),
   VEFA_VALIDATOR_TESTER (VEFA_VALIDATOR_PARENT_POM, "validator-tester", EProjectType.JAVA_APPLICATION),

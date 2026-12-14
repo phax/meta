@@ -450,6 +450,44 @@ public final class MainUpdatePOMArtifactVersions extends AbstractProjectMain
     return null;
   }
 
+  private static void _warnJDKIncompatible (@NonNull final IProject aProject,
+                                            @NonNull final String sGroupID,
+                                            @NonNull final String sArtifactID,
+                                            @NonNull final String sCurVerStr,
+                                            @NonNull final String sNewVerStr,
+                                            @NonNull final EJDK eRequiredJDK)
+  {
+    _warn (aProject,
+           sGroupID +
+                     "::" +
+                     sArtifactID +
+                     ": cannot update from " +
+                     sCurVerStr +
+                     " to " +
+                     sNewVerStr +
+                     " because it requires " +
+                     eRequiredJDK.getDisplayName () +
+                     " but the project is on " +
+                     aProject.getMinimumJDKVersion ().getDisplayName ());
+  }
+
+  private static void _warnNewerMajor (@NonNull final IProject aProject,
+                                       @NonNull final String sGroupID,
+                                       @NonNull final String sArtifactID,
+                                       @NonNull final String sCurVerStr,
+                                       @NonNull final String sNewerMajorVerStr)
+  {
+    _warn (aProject,
+           sGroupID +
+                     "::" +
+                     sArtifactID +
+                     ": staying on " +
+                     sCurVerStr +
+                     ", but the newer major version " +
+                     sNewerMajorVerStr +
+                     " is available");
+  }
+
   private static void _collectDependencyUpdates (@NonNull final IProject aProject,
                                                  @NonNull final ICommonsList <PomLayer> aLayers,
                                                  @NonNull final ICommonsMap <String, String> aUnionRaw,
@@ -551,23 +589,66 @@ public final class MainUpdatePOMArtifactVersions extends AbstractProjectMain
           final ProjectTail aTail = _findTailOfMajor (aRef, aCurVer.getMajor ());
           if (aTail != null)
           {
+            // Inform about a newer, JDK compatible major line (tip or a newer tail train)
+            String sNewerMajorVerStr = null;
+            Version aNewerMajorVer = null;
+            final Version aTipVer = aRef.getLastPublishedVersion ();
+            if (aTipVer != null &&
+                aTipVer.getMajor () > aCurVer.getMajor () &&
+                !Shared.isSnapshotVersion (aRef.getLastPublishedVersionString ()) &&
+                aRef.getMinimumJDKVersion ().isCompatibleToRuntimeVersion (eProjectJDK))
+            {
+              sNewerMajorVerStr = aRef.getLastPublishedVersionString ();
+              aNewerMajorVer = aTipVer;
+            }
+            for (final ProjectTail aOtherTail : aRef.getAllTails ())
+              if (aOtherTail.getMajorVersion () > aCurVer.getMajor () &&
+                  aOtherTail.minimumJDKVersion ().isCompatibleToRuntimeVersion (eProjectJDK) &&
+                  (aNewerMajorVer == null || aNewerMajorVer.isLT (aOtherTail.getLastPublishedVersion ())))
+              {
+                sNewerMajorVerStr = aOtherTail.lastPublishedVersionString ();
+                aNewerMajorVer = aOtherTail.getLastPublishedVersion ();
+              }
+            if (sNewerMajorVerStr != null)
+              _warnNewerMajor (aProject, sGroupID, sArtifactID, sCurVerStr, sNewerMajorVerStr);
+
+            final boolean bTailIsNewer = bCurIsSnapshot ? aCurVer.isLE (aTail.getLastPublishedVersion ())
+                                                        : aCurVer.isLT (aTail.getLastPublishedVersion ());
             if (!aTail.minimumJDKVersion ().isCompatibleToRuntimeVersion (eProjectJDK))
+            {
+              if (bTailIsNewer)
+                _warnJDKIncompatible (aProject,
+                                      sGroupID,
+                                      sArtifactID,
+                                      sCurVerStr,
+                                      aTail.lastPublishedVersionString (),
+                                      aTail.minimumJDKVersion ());
               continue;
-            if (bCurIsSnapshot ? aCurVer.isLE (aTail.getLastPublishedVersion ())
-                               : aCurVer.isLT (aTail.getLastPublishedVersion ()))
+            }
+            if (bTailIsNewer)
               sNewVerStr = aTail.lastPublishedVersionString ();
           }
           else
           {
-            // Avoid bumping to a version requiring a newer JDK than this project supports
-            if (!aRef.getMinimumJDKVersion ().isCompatibleToRuntimeVersion (eProjectJDK))
-              continue;
             final String sLastPublished = aRef.getLastPublishedVersionString ();
             if (Shared.isSnapshotVersion (sLastPublished))
               continue;
             // For a SNAPSHOT the equal base version means the release is out
-            if (bCurIsSnapshot ? aCurVer.isLE (aRef.getLastPublishedVersion ())
-                               : aCurVer.isLT (aRef.getLastPublishedVersion ()))
+            final boolean bRefIsNewer = bCurIsSnapshot ? aCurVer.isLE (aRef.getLastPublishedVersion ())
+                                                       : aCurVer.isLT (aRef.getLastPublishedVersion ());
+            // Avoid bumping to a version requiring a newer JDK than this project supports
+            if (!aRef.getMinimumJDKVersion ().isCompatibleToRuntimeVersion (eProjectJDK))
+            {
+              if (bRefIsNewer)
+                _warnJDKIncompatible (aProject,
+                                      sGroupID,
+                                      sArtifactID,
+                                      sCurVerStr,
+                                      sLastPublished,
+                                      aRef.getMinimumJDKVersion ());
+              continue;
+            }
+            if (bRefIsNewer)
               sNewVerStr = sLastPublished;
           }
         }
@@ -576,36 +657,55 @@ public final class MainUpdatePOMArtifactVersions extends AbstractProjectMain
           // A known external dependency
           final List <EExternalDependency> aAll = EExternalDependency.findAll (sGroupID, sArtifactID);
           final ICommonsList <EExternalDependency> aJdkOk = new CommonsArrayList <> ();
+          final ICommonsList <EExternalDependency> aJdkNotOk = new CommonsArrayList <> ();
           for (final EExternalDependency aDep : aAll)
             if (aDep.getMinimumJDKVersion ().isCompatibleToRuntimeVersion (eProjectJDK))
               aJdkOk.add (aDep);
+            else
+              aJdkNotOk.add (aDep);
+
+          // Only ever bump within the current major line
+          final EExternalDependency aSel = aJdkOk.isEmpty () ? null : _selectSameMajorLine (aJdkOk, aCurVer);
+
+          // Warn if a newer version of the current major line exists that requires a newer JDK
+          if (aJdkNotOk.isNotEmpty ())
+          {
+            final EExternalDependency aSelNotOk = _selectSameMajorLine (aJdkNotOk, aCurVer);
+            if (aSelNotOk != null)
+            {
+              final Version aNotOkVer = aSelNotOk.getLastPublishedVersion ();
+              final boolean bNotOkIsNewer;
+              if (aSel != null &&
+                  (bCurIsSnapshot ? aCurVer.isLE (aSel.getLastPublishedVersion ())
+                                  : aCurVer.isLT (aSel.getLastPublishedVersion ())))
+              {
+                // Compare against the version that will be applied
+                bNotOkIsNewer = aSel.getLastPublishedVersion ().isLT (aNotOkVer);
+              }
+              else
+                bNotOkIsNewer = bCurIsSnapshot ? aCurVer.isLE (aNotOkVer) : aCurVer.isLT (aNotOkVer);
+              if (bNotOkIsNewer)
+                _warnJDKIncompatible (aProject,
+                                      sGroupID,
+                                      sArtifactID,
+                                      sCurVerStr,
+                                      aSelNotOk.getLastPublishedVersionString (),
+                                      aSelNotOk.getMinimumJDKVersion ());
+            }
+          }
+
           if (aJdkOk.isEmpty ())
             continue;
 
-          // Only ever bump within the current major line
-          final EExternalDependency aSel = _selectSameMajorLine (aJdkOk, aCurVer);
-
-          // Inform about a newer major line being available (independent of any bump)
+          // Inform about the newest JDK compatible major line being available (independent of any
+          // bump)
           EExternalDependency aNewerMajor = null;
           for (final EExternalDependency aDep : aJdkOk)
             if (aDep.getLastPublishedVersion ().getMajor () > aCurVer.getMajor ())
-              if (aNewerMajor == null || aDep.getLastPublishedVersion ().isLT (aNewerMajor.getLastPublishedVersion ()))
+              if (aNewerMajor == null || aNewerMajor.getLastPublishedVersion ().isLT (aDep.getLastPublishedVersion ()))
                 aNewerMajor = aDep;
-
-          // Skip for now
-          if (false)
-            if (aNewerMajor != null)
-              _info (aProject,
-                     sGroupID +
-                               "::" +
-                               sArtifactID +
-                               ": staying on major line " +
-                               aCurVer.getMajor () +
-                               " (" +
-                               sCurVerStr +
-                               "), but newer major version " +
-                               aNewerMajor.getDisplayNameWithVersion () +
-                               " is available");
+          if (aNewerMajor != null)
+            _warnNewerMajor (aProject, sGroupID, sArtifactID, sCurVerStr, aNewerMajor.getLastPublishedVersionString ());
 
           if (aSel != null &&
               (bCurIsSnapshot ? aCurVer.isLE (aSel.getLastPublishedVersion ())

@@ -1722,7 +1722,7 @@
     <dependency>
       <groupId>com.helger</groupId>
       <artifactId>ph-asic</artifactId>
-      <version>4.1.0</version>
+      <version>4.1.1</version>
     </dependency>
     <dependency>
       <groupId>com.helger</groupId>
@@ -3850,7 +3850,7 @@
     <dependency>
       <groupId>com.helger</groupId>
       <artifactId>smp-query-webapp</artifactId>
-      <version>1.0.2</version>
+      <version>2.0.0</version>
       <type>war</type>
     </dependency>
     <dependency>
@@ -3861,18 +3861,18 @@
     <dependency>
       <groupId>com.helger</groupId>
       <artifactId>ph-redact-parent-pom</artifactId>
-      <version>1.1.0</version>
+      <version>2.0.0</version>
       <type>pom</type>
     </dependency>
     <dependency>
       <groupId>com.helger</groupId>
       <artifactId>ph-redact</artifactId>
-      <version>1.1.0</version>
+      <version>2.0.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger</groupId>
       <artifactId>ph-redact-cli</artifactId>
-      <version>1.1.0</version>
+      <version>2.0.0</version>
     </dependency>
     <dependency>
       <groupId>com.helger.phlox</groupId>
