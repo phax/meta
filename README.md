@@ -266,28 +266,28 @@ Current list of all released projects (as of 2026-12-14):
  * [peppol-reporting/peppol-reporting-testfiles](https://github.com/phax/peppol-reporting) - Version 5.0.0 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol/peppol-reporting-testfiles)](https://img.shields.io/maven-central/v/com.helger.peppol/peppol-reporting-testfiles) 
- * [peppol-shared-ui](https://github.com/phax/peppol-shared-ui) - Version 0.11.4 - JDK 17
+ * [peppol-shared-ui](https://github.com/phax/peppol-shared-ui) - Version 0.12.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol.ui/peppol-shared-ui-parent-pom)](https://img.shields.io/maven-central/v/com.helger.peppol.ui/peppol-shared-ui-parent-pom) 
- * [peppol-shared-ui/peppol-shared-api](https://github.com/phax/peppol-shared-ui) - Version 0.11.4 - JDK 17
+ * [peppol-shared-ui/peppol-shared-api](https://github.com/phax/peppol-shared-ui) - Version 0.12.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol.ui/peppol-shared-api)](https://img.shields.io/maven-central/v/com.helger.peppol.ui/peppol-shared-api) 
- * [peppol-shared-ui/peppol-shared-as4](https://github.com/phax/peppol-shared-ui) - Version 0.11.4 - JDK 17
+ * [peppol-shared-ui/peppol-shared-as4](https://github.com/phax/peppol-shared-ui) - Version 0.12.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol.ui/peppol-shared-as4)](https://img.shields.io/maven-central/v/com.helger.peppol.ui/peppol-shared-as4) 
- * [peppol-shared-ui/peppol-shared-ui](https://github.com/phax/peppol-shared-ui) - Version 0.11.4 - JDK 17
+ * [peppol-shared-ui/peppol-shared-ui](https://github.com/phax/peppol-shared-ui) - Version 0.12.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol.ui/peppol-shared-ui)](https://img.shields.io/maven-central/v/com.helger.peppol.ui/peppol-shared-ui) 
- * [peppol-shared-ui/peppol-shared-ui-bom](https://github.com/phax/peppol-shared-ui) - Version 0.11.4 - JDK 17
+ * [peppol-shared-ui/peppol-shared-ui-bom](https://github.com/phax/peppol-shared-ui) - Version 0.12.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol.ui/peppol-shared-ui-bom)](https://img.shields.io/maven-central/v/com.helger.peppol.ui/peppol-shared-ui-bom) 
- * [peppol-shared-ui/peppol-shared-validation](https://github.com/phax/peppol-shared-ui) - Version 0.11.4 - JDK 17
+ * [peppol-shared-ui/peppol-shared-validation](https://github.com/phax/peppol-shared-ui) - Version 0.12.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol.ui/peppol-shared-validation)](https://img.shields.io/maven-central/v/com.helger.peppol.ui/peppol-shared-validation) 
- * [peppol-shared-ui/peppol-ui](https://github.com/phax/peppol-shared-ui) - Version 0.11.4 - JDK 17
+ * [peppol-shared-ui/peppol-ui](https://github.com/phax/peppol-shared-ui) - Version 0.12.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol.ui/peppol-ui)](https://img.shields.io/maven-central/v/com.helger.peppol.ui/peppol-ui) 
- * [peppol-shared-ui/peppol-ui-types](https://github.com/phax/peppol-shared-ui) - Version 0.11.4 - JDK 17
+ * [peppol-shared-ui/peppol-ui-types](https://github.com/phax/peppol-shared-ui) - Version 0.12.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol.ui/peppol-ui-types)](https://img.shields.io/maven-central/v/com.helger.peppol.ui/peppol-ui-types) 
  * [peppol-sk](https://github.com/phax/peppol-sk) - Version 1.1.0 - JDK 17
@@ -1556,19 +1556,19 @@ Current list of all released projects (as of 2026-12-14):
  * [phoxtrot/phoxtrot-xslt-conformance](https://github.com/phax/phoxtrot) - Version 0.6.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xslt-conformance)](https://img.shields.io/maven-central/v/com.helger.phoxtrot/phoxtrot-xslt-conformance) 
- * [schotspot](https://github.com/phax/schotspot) - Version 0.1.0 - JDK 21
+ * [schotspot](https://github.com/phax/schotspot) - Version 0.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-parent-pom)](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-parent-pom) 
- * [schotspot/schotspot-bom](https://github.com/phax/schotspot) - Version 0.1.0 - JDK 21
+ * [schotspot/schotspot-bom](https://github.com/phax/schotspot) - Version 0.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-bom)](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-bom) 
- * [schotspot/schotspot-cli](https://github.com/phax/schotspot) - Version 0.1.0 - JDK 21
+ * [schotspot/schotspot-cli](https://github.com/phax/schotspot) - Version 0.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-cli)](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-cli) 
- * [schotspot/schotspot-core](https://github.com/phax/schotspot) - Version 0.1.0 - JDK 21
+ * [schotspot/schotspot-core](https://github.com/phax/schotspot) - Version 0.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-core)](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-core) 
- * [schotspot/schotspot-result](https://github.com/phax/schotspot) - Version 0.1.0 - JDK 21
+ * [schotspot/schotspot-result](https://github.com/phax/schotspot) - Version 0.1.1 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-result)](https://img.shields.io/maven-central/v/com.helger.schotspot/schotspot-result) 
  * [smp-query-webapp](https://github.com/Helger-IT/smp-query-webapp) - Version 1.0.2 - JDK 17

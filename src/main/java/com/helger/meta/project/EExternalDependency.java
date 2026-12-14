@@ -97,7 +97,7 @@ public enum EExternalDependency
   ECLIPSELINK_ASM ("org.eclipse.persistence", "org.eclipse.persistence.asm", "9.11.0", EJDK.JDK11),
 
   @VersionMaxExcl ("5.0.0")
-  ECLIPSELINK4_CORE("org.eclipse.persistence", "org.eclipse.persistence.core", "4.0.9", EJDK.JDK11),
+  ECLIPSELINK4_CORE ("org.eclipse.persistence", "org.eclipse.persistence.core", "4.0.9", EJDK.JDK11),
   ECLIPSELINK4_JPA ("org.eclipse.persistence", "org.eclipse.persistence.jpa", ECLIPSELINK4_CORE),
 
   ECLIPSELINK5_CORE ("org.eclipse.persistence", "org.eclipse.persistence.core", "5.0.2", EJDK.JDK17),
@@ -132,7 +132,7 @@ public enum EExternalDependency
   GMAVEN_PLUS ("org.codehaus.gmavenplus", "gmavenplus-plugin", "5.1.0", EJDK.JDK8),
 
   @VersionMaxExcl ("v20240317")
-  GOOGLE_CLOSURE_11("com.google.javascript", "closure-compiler", "v20240317", EJDK.JDK11),
+  GOOGLE_CLOSURE_11 ("com.google.javascript", "closure-compiler", "v20240317", EJDK.JDK11),
   GOOGLE_CLOSURE_21 ("com.google.javascript", "closure-compiler", "v20261209", EJDK.JDK21),
 
   GOOGLE_PROTOBUF ("com.google.protobuf", "protobuf-java", "4.37.0", EJDK.JDK8),
@@ -140,7 +140,7 @@ public enum EExternalDependency
   H2 ("com.h2database", "h2", "2.5.252", EJDK.JDK8),
 
   @VersionMaxExcl ("3.0.0")
-  HAMCREST_LIBRARY_2("org.hamcrest", "hamcrest-library", "2.2", EJDK.JDK8),
+  HAMCREST_LIBRARY_2 ("org.hamcrest", "hamcrest-library", "2.2", EJDK.JDK8),
   HAMCREST_LIBRARY_3 ("org.hamcrest", "hamcrest-library", "3.0", EJDK.JDK8),
 
   HTTP_CORE5 ("org.apache.httpcomponents.core5", "httpcore5", "5.5.1", EJDK.JDK8),
@@ -152,30 +152,30 @@ public enum EExternalDependency
   JACKSON_ANNOTATIONS ("com.fasterxml.jackson.core", "jackson-annotations", "2.23", EJDK.JDK17),
 
   @IsBOM
-  JACKSON3_BOM ("tools.jackson", "jackson-bom", "3.3.0", EJDK.JDK17),
+  JACKSON3_BOM ("tools.jackson", "jackson-bom", "3.3.1", EJDK.JDK17),
   JACKSON3_CORE ("tools.jackson.core", "jackson-core", JACKSON3_BOM),
   JACKSON3_DATABIND ("tools.jackson.core", "jackson-databind", JACKSON3_BOM),
   JACKSON3_MODULE_AFTERBURNER ("tools.jackson.module", "jackson-module-afterburner", JACKSON3_BOM),
   JACKSON3_DATAFORMAT_CBOR ("tools.jackson.dataformat", "jackson-dataformat-cbor", JACKSON3_BOM),
 
   @VersionMaxExcl ("3.0.0")
-  JAKARTA_ANNOTATION_API_2("jakarta.annotation", "jakarta.annotation-api", "2.1.1", EJDK.JDK11),
+  JAKARTA_ANNOTATION_API_2 ("jakarta.annotation", "jakarta.annotation-api", "2.1.1", EJDK.JDK11),
   // JakartaEE 11
   JAKARTA_ANNOTATION_API_3 ("jakarta.annotation", "jakarta.annotation-api", "3.0.0", EJDK.JDK11),
 
   @VersionMaxExcl ("3.2.0")
-  JAKARTA_PERSISTENCE("jakarta.persistence", "jakarta.persistence-api", "3.1.0", EJDK.JDK11),
+  JAKARTA_PERSISTENCE ("jakarta.persistence", "jakarta.persistence-api", "3.1.0", EJDK.JDK11),
   JAKARTA_PERSISTENCE_11 ("jakarta.persistence", "jakarta.persistence-api", "3.2.0", EJDK.JDK17),
 
   // JakartaEE 10
   @VersionMaxExcl ("6.1.0")
-  JAKARTA_SERVLET_API_6("jakarta.servlet", "jakarta.servlet-api", "6.0.0", EJDK.JDK17),
+  JAKARTA_SERVLET_API_6 ("jakarta.servlet", "jakarta.servlet-api", "6.0.0", EJDK.JDK17),
   // JakartaEE 11
   JAKARTA_SERVLET_API_61 ("jakarta.servlet", "jakarta.servlet-api", "6.1.0", EJDK.JDK21),
 
   // JakartaEE 10
   @VersionMaxExcl ("4.0.0")
-  JAKARTA_JSP_API_31("jakarta.servlet.jsp", "jakarta.servlet.jsp-api", "3.1.1", EJDK.JDK17),
+  JAKARTA_JSP_API_31 ("jakarta.servlet.jsp", "jakarta.servlet.jsp-api", "3.1.1", EJDK.JDK17),
   // JakartaEE 11
   JAKARTA_JSP_API_40 ("jakarta.servlet.jsp", "jakarta.servlet.jsp-api", "4.0.0", EJDK.JDK17),
 
@@ -203,7 +203,7 @@ public enum EExternalDependency
 
   @IsBOM
   @VersionMaxExcl ("4.0.0")
-  JERSEY3_BOM("org.glassfish.jersey", "jersey-bom", "3.1.11", EJDK.JDK11),
+  JERSEY3_BOM ("org.glassfish.jersey", "jersey-bom", "3.1.11", EJDK.JDK11),
   JERSEY3_SERVER ("org.glassfish.jersey.core", "jersey-server", JERSEY3_BOM),
   JERSEY3_COMMON ("org.glassfish.jersey.core", "jersey-common", JERSEY3_BOM),
   JERSEY3_CLIENT ("org.glassfish.jersey.core", "jersey-client", JERSEY3_BOM),
@@ -238,7 +238,7 @@ public enum EExternalDependency
   JSCH_FORK ("com.github.mwiede", "jsch", "2.28.9", EJDK.JDK11),
 
   @IsLegacy (replacedWith = "jakarta.servlet.jsp-api")
-  JAVAX_JSP_API("javax.servlet.jsp", "javax.servlet.jsp-api", "2.3.3", EJDK.JDK8),
+  JAVAX_JSP_API ("javax.servlet.jsp", "javax.servlet.jsp-api", "2.3.3", EJDK.JDK8),
   JSPECIFY ("org.jspecify", "jspecify", "1.0.1", EJDK.JDK11),
   // JSR305 ("com.google.code.findbugs", "jsr305", "3.0.2", EJDK.JDK8),
   JTB ("edu.ucla.cs.compilers", "jtb", "1.3.2", EJDK.JDK8),
@@ -263,7 +263,7 @@ public enum EExternalDependency
   LOG4J2_WEB ("org.apache.logging.log4j", "log4j-web", LOG4J2_BOM),
 
   @VersionMaxExcl ("10.0.0")
-  LUCENE9_CORE("org.apache.lucene", "lucene-core", "9.12.3", EJDK.JDK8),
+  LUCENE9_CORE ("org.apache.lucene", "lucene-core", "9.12.3", EJDK.JDK8),
   LUCENE9_BACKWARD_CODECS ("org.apache.lucene", "lucene-backward-codecs", LUCENE9_CORE),
   LUCENE9_DEMO ("org.apache.lucene", "lucene-demo", LUCENE9_CORE),
   LUCENE9_GROUPING ("org.apache.lucene", "lucene-grouping", LUCENE9_CORE),
@@ -309,13 +309,15 @@ public enum EExternalDependency
 
   PICOCLI ("info.picocli", "picocli", "4.7.7", EJDK.JDK8),
 
-  POI ("org.apache.poi", "poi", "6.0.0", EJDK.JDK8),
+  POI ("org.apache.poi", "poi", "6.0.1", EJDK.JDK8),
   POI_OOXML ("org.apache.poi", "poi-ooxml", POI),
   POI_SCRATCHPAD ("org.apache.poi", "poi-scratchpad", POI),
 
   POSTGRESQL ("org.postgresql", "postgresql", "42.7.15", EJDK.JDK8),
 
   QUARTZ ("org.quartz-scheduler", "quartz", "2.5.2", EJDK.JDK8),
+
+  @Deprecated (forRemoval = true)
   RATELIMITJ_INMEMORY ("es.moki.ratelimitj", "ratelimitj-inmemory", "0.7.0", EJDK.JDK8),
 
   SAXON_12 ("net.sf.saxon", "Saxon-HE", "13.1", EJDK.JDK11),
@@ -365,7 +367,7 @@ public enum EExternalDependency
   THREE_TEN_EXTRA ("org.threeten", "threeten-extra", "1.11.0", EJDK.JDK8),
 
   @IsLegacy (replacedWith = "jakarta.validation:jakarta.validation-api")
-  JAVAX_VALIDATION_API("javax.validation", "validation-api", "2.0.1.Final", EJDK.JDK8),
+  JAVAX_VALIDATION_API ("javax.validation", "validation-api", "2.0.1.Final", EJDK.JDK8),
   JAKARTA_VALIDATION_API ("jakarta.validation", "jakarta.validation-api", "3.1.1", EJDK.JDK8),
 
   WSS4J_4 ("org.apache.wss4j", "wss4j-ws-security-dom", "4.0.3", EJDK.JDK17),
@@ -412,9 +414,9 @@ public enum EExternalDependency
   PARENT_POM_26 ("org.apache.maven.plugins", "maven-shade-plugin", "3.6.2", EJDK.JDK8),
   PARENT_POM_27 ("org.apache.maven.plugins", "maven-site-plugin", "3.22.0", EJDK.JDK8),
   PARENT_POM_28 ("org.apache.maven.plugins", "maven-source-plugin", "3.4.0", EJDK.JDK8),
-  PARENT_POM_29 ("org.apache.maven.plugins", "maven-surefire-plugin", "3.6.1", EJDK.JDK8),
-  PARENT_POM_30 ("org.apache.maven.plugins", "maven-surefire-report-plugin", "3.6.1", EJDK.JDK8),
-  PARENT_POM_31 ("org.apache.maven.plugins", "maven-failsafe-plugin", "3.6.1", EJDK.JDK8),
+  PARENT_POM_29 ("org.apache.maven.plugins", "maven-surefire-plugin", "3.7.0", EJDK.JDK8),
+  PARENT_POM_30 ("org.apache.maven.plugins", "maven-surefire-report-plugin", "3.7.0", EJDK.JDK8),
+  PARENT_POM_31 ("org.apache.maven.plugins", "maven-failsafe-plugin", "3.7.0", EJDK.JDK8),
   PARENT_POM_32 ("org.apache.maven.plugins", "maven-war-plugin", "3.5.1", EJDK.JDK8),
   PARENT_POM_33 ("org.codehaus.mojo", "clirr-maven-plugin", "2.9", EJDK.JDK8),
   PARENT_POM_34 ("com.github.spotbugs", "spotbugs-maven-plugin", "4.10.5.0", EJDK.JDK8),
@@ -424,7 +426,7 @@ public enum EExternalDependency
   JACOCO ("org.jacoco", "jacoco-maven-plugin", "0.8.16", EJDK.JDK8),
   JAXB4_MAVEN_PLUGIN ("org.jvnet.jaxb", "jaxb-maven-plugin", "4.0.16", EJDK.JDK11),
   MAVEN_PLUGIN_PLUGIN ("org.apache.maven.plugins", "maven-plugin-plugin", "3.16.0", EJDK.JDK8),
-  OWASP_DEPENDENCY_CHECK ("org.owasp", "dependency-check-maven", "13.0.0", EJDK.JDK8),
+  OWASP_DEPENDENCY_CHECK ("org.owasp", "dependency-check-maven", "13.1.0", EJDK.JDK8),
   VERSIONS_MAVEN_PLUGIN ("org.codehaus.mojo", "versions-maven-plugin", "2.26.0", EJDK.JDK8);
 
   private final String m_sGroupID;
