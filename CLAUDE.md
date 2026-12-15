@@ -27,7 +27,7 @@ Uses Maven 3.x with parent POM `com.helger:parent-pom`. JUnit 4 for tests. JDK 2
 - **`EProjectDeprecated`** — Same structure for deprecated/legacy projects.
 - **`ProjectList`** — Aggregates `EProject`, `EProjectDeprecated`, and custom XML-defined projects into a unified lookup.
 - **`IProject`** / **`SimpleProject`** — Project interface and its implementation.
-- **`EExternalDependency`** — Registry of known external (non-helger) Maven dependencies and their versions.
+- **`EExternalDependency`** — Registry of known external (non-helger) Maven dependencies and their versions. Like `EProject`, an entry may declare `ProjectTail`s: older versions that still run on an older JDK than the latest version (e.g. Eclipse JDT 3.47.0 for Java 17, while 3.48.0 needs Java 25). Constants derived from another constant inherit its tails. `getLatestVersionStringForJDK` returns the tip or the newest compatible tail; `MainCheckPOMArtifactVersions` and `MainUpdatePOMArtifactVersions` use it, so projects on an older JDK are checked against, and bumped to, the tail.
 
 ### Tools: `com.helger.meta.tools`
 

@@ -19,6 +19,7 @@ package com.helger.meta.tools.buildsystem;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -77,7 +78,8 @@ import com.helger.xml.microdom.util.MicroRecursiveIterator;
  * For external dependencies that exist in multiple variants sharing the same groupId/artifactId
  * (e.g. different JDK levels or {@link com.helger.meta.project.VersionMaxExcl major lines}), the
  * variant of the currently used major line is picked, and an info is emitted if a newer major line
- * exists.
+ * exists. If the latest version of an external dependency requires a newer JDK than the project,
+ * the newest JDK compatible {@link EExternalDependency#getAllTails() tail train} is used instead.
  *
  * @author Philip Helger
  */
@@ -381,12 +383,15 @@ public final class MainUpdatePOMArtifactVersions extends AbstractProjectMain
    *        JDK compatible variants sharing groupId/artifactId. Never empty.
    * @param aCurVersion
    *        The version currently used in the pom.xml
+   * @param aVersionGetter
+   *        Determines the version of a variant to be considered (the tip or a JDK compatible tail).
    * @return The best matching variant of the current major line or <code>null</code> if none
    *         exists.
    */
   @Nullable
   private static EExternalDependency _selectSameMajorLine (@NonNull final ICommonsList <EExternalDependency> aCandidates,
-                                                           @NonNull final Version aCurVersion)
+                                                           @NonNull final Version aCurVersion,
+                                                           @NonNull final Function <EExternalDependency, Version> aVersionGetter)
   {
     final int nCurMajor = aCurVersion.getMajor ();
     EExternalDependency aBest = null;
@@ -394,7 +399,7 @@ public final class MainUpdatePOMArtifactVersions extends AbstractProjectMain
     for (final EExternalDependency aCand : aCandidates)
     {
       // Never cross a major boundary automatically
-      if (aCand.getLastPublishedVersion ().getMajor () != nCurMajor)
+      if (aVersionGetter.apply (aCand).getMajor () != nCurMajor)
         continue;
 
       final String sMax = aCand.getMaxVersionString ();
@@ -656,31 +661,38 @@ public final class MainUpdatePOMArtifactVersions extends AbstractProjectMain
         {
           // A known external dependency
           final List <EExternalDependency> aAll = EExternalDependency.findAll (sGroupID, sArtifactID);
+          // Usable with the project's JDK - either the tip or a tail train
           final ICommonsList <EExternalDependency> aJdkOk = new CommonsArrayList <> ();
+          // The tip requires a newer JDK than the project
           final ICommonsList <EExternalDependency> aJdkNotOk = new CommonsArrayList <> ();
           for (final EExternalDependency aDep : aAll)
-            if (aDep.getMinimumJDKVersion ().isCompatibleToRuntimeVersion (eProjectJDK))
+          {
+            if (aDep.getLatestVersionStringForJDK (eProjectJDK) != null)
               aJdkOk.add (aDep);
-            else
+            if (!aDep.getMinimumJDKVersion ().isCompatibleToRuntimeVersion (eProjectJDK))
               aJdkNotOk.add (aDep);
+          }
+          final Function <EExternalDependency, Version> aJdkOkVersionGetter = x -> x.getLatestVersionForJDK (eProjectJDK);
 
           // Only ever bump within the current major line
-          final EExternalDependency aSel = aJdkOk.isEmpty () ? null : _selectSameMajorLine (aJdkOk, aCurVer);
+          final EExternalDependency aSel = aJdkOk.isEmpty () ? null
+                                                             : _selectSameMajorLine (aJdkOk, aCurVer, aJdkOkVersionGetter);
+          final Version aSelVer = aSel == null ? null : aJdkOkVersionGetter.apply (aSel);
 
           // Warn if a newer version of the current major line exists that requires a newer JDK
           if (aJdkNotOk.isNotEmpty ())
           {
-            final EExternalDependency aSelNotOk = _selectSameMajorLine (aJdkNotOk, aCurVer);
+            final EExternalDependency aSelNotOk = _selectSameMajorLine (aJdkNotOk,
+                                                                        aCurVer,
+                                                                        EExternalDependency::getLastPublishedVersion);
             if (aSelNotOk != null)
             {
               final Version aNotOkVer = aSelNotOk.getLastPublishedVersion ();
               final boolean bNotOkIsNewer;
-              if (aSel != null &&
-                  (bCurIsSnapshot ? aCurVer.isLE (aSel.getLastPublishedVersion ())
-                                  : aCurVer.isLT (aSel.getLastPublishedVersion ())))
+              if (aSelVer != null && (bCurIsSnapshot ? aCurVer.isLE (aSelVer) : aCurVer.isLT (aSelVer)))
               {
                 // Compare against the version that will be applied
-                bNotOkIsNewer = aSel.getLastPublishedVersion ().isLT (aNotOkVer);
+                bNotOkIsNewer = aSelVer.isLT (aNotOkVer);
               }
               else
                 bNotOkIsNewer = bCurIsSnapshot ? aCurVer.isLE (aNotOkVer) : aCurVer.isLT (aNotOkVer);
@@ -700,17 +712,26 @@ public final class MainUpdatePOMArtifactVersions extends AbstractProjectMain
           // Inform about the newest JDK compatible major line being available (independent of any
           // bump)
           EExternalDependency aNewerMajor = null;
+          Version aNewerMajorVer = null;
           for (final EExternalDependency aDep : aJdkOk)
-            if (aDep.getLastPublishedVersion ().getMajor () > aCurVer.getMajor ())
-              if (aNewerMajor == null || aNewerMajor.getLastPublishedVersion ().isLT (aDep.getLastPublishedVersion ()))
+          {
+            final Version aDepVer = aJdkOkVersionGetter.apply (aDep);
+            if (aDepVer.getMajor () > aCurVer.getMajor ())
+              if (aNewerMajorVer == null || aNewerMajorVer.isLT (aDepVer))
+              {
                 aNewerMajor = aDep;
+                aNewerMajorVer = aDepVer;
+              }
+          }
           if (aNewerMajor != null)
-            _warnNewerMajor (aProject, sGroupID, sArtifactID, sCurVerStr, aNewerMajor.getLastPublishedVersionString ());
+            _warnNewerMajor (aProject,
+                             sGroupID,
+                             sArtifactID,
+                             sCurVerStr,
+                             aNewerMajor.getLatestVersionStringForJDK (eProjectJDK));
 
-          if (aSel != null &&
-              (bCurIsSnapshot ? aCurVer.isLE (aSel.getLastPublishedVersion ())
-                              : aCurVer.isLT (aSel.getLastPublishedVersion ())))
-            sNewVerStr = aSel.getLastPublishedVersionString ();
+          if (aSelVer != null && (bCurIsSnapshot ? aCurVer.isLE (aSelVer) : aCurVer.isLT (aSelVer)))
+            sNewVerStr = aSel.getLatestVersionStringForJDK (eProjectJDK);
         }
 
         if (sNewVerStr == null || sNewVerStr.equals (sCurVerStr))

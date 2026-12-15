@@ -33,11 +33,14 @@ import com.helger.base.version.Version;
  * is forked from a designated tip release, is baselined on a fixed JDK version for its whole life
  * time and receives critical bug fixes and security patches only.<br>
  * Tails are declared on the root project of a repository - which is the parent POM project in
- * nearly every case - and are inherited by all contained modules.
+ * nearly every case - and are inherited by all contained modules.<br>
+ * Tails are also used for {@link EExternalDependency external dependencies}: there a tail is the
+ * last known version of an older line that still works with an older JDK than the latest version.
  *
  * @author Philip Helger
  * @see Builder
  * @see IProject#getAllTails()
+ * @see EExternalDependency#getAllTails()
  */
 @Immutable
 public record ProjectTail (@NonNull @Nonempty String lastPublishedVersionString,

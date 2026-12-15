@@ -25,9 +25,12 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.lang.EnumHelper;
 import com.helger.base.version.Version;
+import com.helger.collection.commons.CommonsArrayList;
+import com.helger.collection.commons.ICommonsList;
 
 /**
  * Externally used dependencies in the latest applicable version per JDK.
@@ -91,7 +94,7 @@ public enum EExternalDependency
 
   DNSJAVA ("dnsjava", "dnsjava", "3.7.1", EJDK.JDK8),
   DOCLET ("org.umlgraph", "doclet", "5.1", EJDK.JDK8),
-  DOM4J ("org.dom4j", "dom4j", "2.2.0", EJDK.JDK8),
+  DOM4J ("org.dom4j", "dom4j", "2.2.0", EJDK.JDK11),
   EASYMOCK ("org.easymock", "easymock", "5.7.0", EJDK.JDK8),
 
   ECLIPSELINK_ASM ("org.eclipse.persistence", "org.eclipse.persistence.asm", "9.11.0", EJDK.JDK11),
@@ -103,17 +106,33 @@ public enum EExternalDependency
   ECLIPSELINK5_CORE ("org.eclipse.persistence", "org.eclipse.persistence.core", "5.0.2", EJDK.JDK17),
   ECLIPSELINK5_JPA ("org.eclipse.persistence", "org.eclipse.persistence.jpa", ECLIPSELINK5_CORE),
 
-  ECLIPSE_JDT_CORE_11 ("org.eclipse.jdt", "org.eclipse.jdt.core", "3.48.0", EJDK.JDK11),
+  ECLIPSE_JDT_CORE_11 ("org.eclipse.jdt",
+                       "org.eclipse.jdt.core",
+                       "3.48.0",
+                       EJDK.JDK25,
+                       ProjectTail.builder ()
+                                  .lastPublishedVersion ("3.47.0")
+                                  .minJDK (EJDK.JDK17)
+                                  .maintained (false)
+                                  .build ()),
 
-  ECLIPSE_CORE_CONTENTTYPE2 ("org.eclipse.platform", "org.eclipse.core.contenttype", "3.9.1000", EJDK.JDK11),
-  ECLIPSE_CORE_JOBS2 ("org.eclipse.platform", "org.eclipse.core.jobs", "3.15.900", EJDK.JDK11),
-  ECLIPSE_CORE_RESOURCES2 ("org.eclipse.platform", "org.eclipse.core.resources", "3.25.0", EJDK.JDK11),
-  ECLIPSE_CORE_RUNTIME2 ("org.eclipse.platform", "org.eclipse.core.runtime", "3.35.100", EJDK.JDK11),
-  ECLIPSE_CORE_TEXT ("org.eclipse.platform", "org.eclipse.text", "3.14.900", EJDK.JDK11),
-  ECLIPSE_EQUINOX_COMMON2 ("org.eclipse.platform", "org.eclipse.equinox.common", "3.21.100", EJDK.JDK11),
+  ECLIPSE_CORE_CONTENTTYPE2 ("org.eclipse.platform", "org.eclipse.core.contenttype", "3.9.1000", EJDK.JDK17),
+  ECLIPSE_CORE_JOBS2 ("org.eclipse.platform", "org.eclipse.core.jobs", "3.15.900", EJDK.JDK17),
+  ECLIPSE_CORE_RESOURCES2 ("org.eclipse.platform",
+                           "org.eclipse.core.resources",
+                           "3.25.0",
+                           EJDK.JDK25,
+                           ProjectTail.builder ()
+                                      .lastPublishedVersion ("3.24.100")
+                                      .minJDK (EJDK.JDK17)
+                                      .maintained (false)
+                                      .build ()),
+  ECLIPSE_CORE_RUNTIME2 ("org.eclipse.platform", "org.eclipse.core.runtime", "3.35.100", EJDK.JDK17),
+  ECLIPSE_CORE_TEXT ("org.eclipse.platform", "org.eclipse.text", "3.14.900", EJDK.JDK17),
+  ECLIPSE_EQUINOX_COMMON2 ("org.eclipse.platform", "org.eclipse.equinox.common", "3.21.100", EJDK.JDK17),
 
   FAILSAFE ("dev.failsafe", "failsafe", "3.3.2", EJDK.JDK11),
-  FELIX ("org.apache.felix", "org.apache.felix.framework", "8.1.0", EJDK.JDK8),
+  FELIX ("org.apache.felix", "org.apache.felix.framework", "8.1.0", EJDK.JDK11),
   FLAPDOODLE_MONGO ("de.flapdoodle.embed", "de.flapdoodle.embed.mongo", "5.0.0", EJDK.JDK8),
 
   FLYWAY13 ("org.flywaydb", "flyway-core", "13.14.0", EJDK.JDK17),
@@ -137,7 +156,7 @@ public enum EExternalDependency
 
   GOOGLE_PROTOBUF ("com.google.protobuf", "protobuf-java", "4.37.0", EJDK.JDK8),
 
-  H2 ("com.h2database", "h2", "2.5.252", EJDK.JDK8),
+  H2 ("com.h2database", "h2", "2.5.252", EJDK.JDK11),
 
   @VersionMaxExcl ("3.0.0")
   HAMCREST_LIBRARY_2 ("org.hamcrest", "hamcrest-library", "2.2", EJDK.JDK8),
@@ -263,7 +282,7 @@ public enum EExternalDependency
   LOG4J2_WEB ("org.apache.logging.log4j", "log4j-web", LOG4J2_BOM),
 
   @VersionMaxExcl ("10.0.0")
-  LUCENE9_CORE ("org.apache.lucene", "lucene-core", "9.12.3", EJDK.JDK8),
+  LUCENE9_CORE ("org.apache.lucene", "lucene-core", "9.12.3", EJDK.JDK11),
   LUCENE9_BACKWARD_CODECS ("org.apache.lucene", "lucene-backward-codecs", LUCENE9_CORE),
   LUCENE9_DEMO ("org.apache.lucene", "lucene-demo", LUCENE9_CORE),
   LUCENE9_GROUPING ("org.apache.lucene", "lucene-grouping", LUCENE9_CORE),
@@ -275,7 +294,7 @@ public enum EExternalDependency
   LUCENE10_GROUPING ("org.apache.lucene", "lucene-grouping", LUCENE10_CORE),
   LUCENE10_QUERYPARSER ("org.apache.lucene", "lucene-queryparser", LUCENE10_CORE),
 
-  MCP ("io.modelcontextprotocol.sdk", "mcp", "2.2.1", EJDK.JDK11),
+  MCP ("io.modelcontextprotocol.sdk", "mcp", "2.2.1", EJDK.JDK17),
 
   MONGO_DRIVER_REACTIVESTREAMS ("org.mongodb", "mongodb-driver-reactivestreams", "5.17.0", EJDK.JDK8),
   MONGO_DRIVER_SYNC ("org.mongodb", "mongodb-driver-sync", MONGO_DRIVER_REACTIVESTREAMS),
@@ -290,7 +309,7 @@ public enum EExternalDependency
 
   @IsBOM
   ORACLE_JDBC ("com.oracle.database.jdbc", "ojdbc-bom", "23.26.4.0.0", EJDK.JDK8),
-  ORACLE_OJDBC8 ("com.oracle.database.jdbc", "ojdbc17", ORACLE_JDBC),
+  ORACLE_OJDBC17 ("com.oracle.database.jdbc", "ojdbc17", "23.26.4.0.0", EJDK.JDK17),
 
   @IsBOM
   OTEL_BOM ("io.opentelemetry", "opentelemetry-bom", "1.69.0", EJDK.JDK17),
@@ -309,18 +328,18 @@ public enum EExternalDependency
 
   PICOCLI ("info.picocli", "picocli", "4.7.7", EJDK.JDK8),
 
-  POI ("org.apache.poi", "poi", "6.0.1", EJDK.JDK8),
+  POI ("org.apache.poi", "poi", "6.0.1", EJDK.JDK17),
   POI_OOXML ("org.apache.poi", "poi-ooxml", POI),
   POI_SCRATCHPAD ("org.apache.poi", "poi-scratchpad", POI),
 
   POSTGRESQL ("org.postgresql", "postgresql", "42.7.15", EJDK.JDK8),
 
-  QUARTZ ("org.quartz-scheduler", "quartz", "2.5.2", EJDK.JDK8),
+  QUARTZ ("org.quartz-scheduler", "quartz", "2.5.2", EJDK.JDK11),
 
   @Deprecated (forRemoval = true)
   RATELIMITJ_INMEMORY ("es.moki.ratelimitj", "ratelimitj-inmemory", "0.7.0", EJDK.JDK8),
 
-  SAXON_12 ("net.sf.saxon", "Saxon-HE", "13.1", EJDK.JDK11),
+  SAXON_13 ("net.sf.saxon", "Saxon-HE", "13.1", EJDK.JDK17),
 
   SCHXSLT ("name.dmaus.schxslt", "schxslt", "1.10.1", EJDK.JDK8),
   SCHXSLT2 ("name.dmaus.schxslt", "schxslt2", "1.11.4", EJDK.JDK8),
@@ -335,7 +354,8 @@ public enum EExternalDependency
   JUL_TO_SLF4J ("org.slf4j", "jul-to-slf4j", SLF4J_API),
   JCL_OVER_SLF4J ("org.slf4j", "jcl-over-slf4j", SLF4J_API),
   LOG4J2_OVER_SLF4J ("org.slf4j", "log4j-over-slf4j", SLF4J_API),
-  SLF4J_JDK_PLATFORM_LOGGING ("org.slf4j", "slf4j-jdk-platform-logging", SLF4J_API),
+
+  SLF4J_JDK_PLATFORM_LOGGING ("org.slf4j", "slf4j-jdk-platform-logging", "2.0.20", EJDK.JDK11),
 
   SNAPPY ("org.iq80.snappy", "snappy", "0.5", EJDK.JDK8),
 
@@ -346,7 +366,7 @@ public enum EExternalDependency
   SPRING7_FRAMEWORK_BOM ("org.springframework", "spring-framework-bom", "7.1.0", EJDK.JDK17),
 
   @IsBOM
-  SPRING_BOOT4_DEPENDENCIES ("org.springframework.boot", "spring-boot-dependencies", "4.2.0", EJDK.JDK11),
+  SPRING_BOOT4_DEPENDENCIES ("org.springframework.boot", "spring-boot-dependencies", "4.2.0", EJDK.JDK17),
   SPRING_BOOT4_STARTER ("org.springframework.boot", "spring-boot-starter", SPRING_BOOT4_DEPENDENCIES),
   SPRING_BOOT4_STARTER_ACTUATOR ("org.springframework.boot", "spring-boot-starter-actuator", SPRING_BOOT4_DEPENDENCIES),
   SPRING_BOOT4_STARTER_TEST ("org.springframework.boot", "spring-boot-starter-test", SPRING_BOOT4_DEPENDENCIES),
@@ -357,7 +377,7 @@ public enum EExternalDependency
 
   SSHD_SFTP ("org.apache.sshd", "sshd-sftp", "2.20.1", EJDK.JDK11),
 
-  STAX_EX ("org.jvnet.staxex", "stax-ex", "2.1.0", EJDK.JDK8),
+  STAX_EX ("org.jvnet.staxex", "stax-ex", "2.1.0", EJDK.JDK11),
 
   SPRINGDOC_OPENAPI ("org.springdoc", "springdoc-openapi-starter-webmvc-api", "3.3.0", EJDK.JDK17),
   SWAGGER_ANNOTATIONS ("io.swagger.core.v3", "swagger-annotations-jakarta", "2.2.56", EJDK.JDK17),
@@ -385,7 +405,7 @@ public enum EExternalDependency
   ZXING_JAVASE ("com.google.zxing", "javase", ZXING_CORE),
 
   // parent POM dependencies
-  PARENT_POM_0 ("com.mycila", "license-maven-plugin", "5.1.2", EJDK.JDK8),
+  PARENT_POM_0 ("com.mycila", "license-maven-plugin", "5.1.2", EJDK.JDK11),
   PARENT_POM_1 ("org.apache.felix", "maven-bundle-plugin", "6.2.0", EJDK.JDK8),
   PARENT_POM_2 ("org.apache.maven.plugins", "maven-acr-plugin", "3.2.0", EJDK.JDK8),
   PARENT_POM_3 ("org.apache.maven.plugins", "maven-antrun-plugin", "3.2.0", EJDK.JDK8),
@@ -419,14 +439,14 @@ public enum EExternalDependency
   PARENT_POM_31 ("org.apache.maven.plugins", "maven-failsafe-plugin", "3.7.0", EJDK.JDK8),
   PARENT_POM_32 ("org.apache.maven.plugins", "maven-war-plugin", "3.5.1", EJDK.JDK8),
   PARENT_POM_33 ("org.codehaus.mojo", "clirr-maven-plugin", "2.9", EJDK.JDK8),
-  PARENT_POM_34 ("com.github.spotbugs", "spotbugs-maven-plugin", "4.10.5.0", EJDK.JDK8),
+  PARENT_POM_34 ("com.github.spotbugs", "spotbugs-maven-plugin", "4.10.5.0", EJDK.JDK11),
   PARENT_POM_35 ("org.codehaus.mojo", "jdepend-maven-plugin", "2.3.0", EJDK.JDK8),
   PARENT_POM_36 ("org.codehaus.mojo", "taglist-maven-plugin", "3.3.1", EJDK.JDK8),
   PARENT_POM_37 ("org.sonatype.central", "central-publishing-maven-plugin", "0.12.0", EJDK.JDK8),
   JACOCO ("org.jacoco", "jacoco-maven-plugin", "0.8.16", EJDK.JDK8),
   JAXB4_MAVEN_PLUGIN ("org.jvnet.jaxb", "jaxb-maven-plugin", "4.0.16", EJDK.JDK11),
   MAVEN_PLUGIN_PLUGIN ("org.apache.maven.plugins", "maven-plugin-plugin", "3.16.0", EJDK.JDK8),
-  OWASP_DEPENDENCY_CHECK ("org.owasp", "dependency-check-maven", "13.1.0", EJDK.JDK8),
+  OWASP_DEPENDENCY_CHECK ("org.owasp", "dependency-check-maven", "13.1.0", EJDK.JDK11),
   VERSIONS_MAVEN_PLUGIN ("org.codehaus.mojo", "versions-maven-plugin", "2.26.0", EJDK.JDK8);
 
   private final String m_sGroupID;
@@ -437,6 +457,7 @@ public enum EExternalDependency
   private final boolean m_bIsBOM;
   private final boolean m_bIsLegacy;
   private final VersionMaxExcl m_aVersionMax;
+  private final ICommonsList <ProjectTail> m_aTails;
 
   EExternalDependency (@NonNull @Nonempty final String sGroupID,
                        @NonNull @Nonempty final String sArticfactID,
@@ -446,15 +467,32 @@ public enum EExternalDependency
           sArticfactID,
           eBase.getLastPublishedVersionString (),
           eBase.getMinimumJDKVersion (),
-          eBase.getVersionMaxExcl ());
+          eBase.getVersionMaxExcl (),
+          eBase.getAllTails ());
   }
 
+  /**
+   * Constructor
+   *
+   * @param sGroupID
+   *        Maven group ID
+   * @param sArticfactID
+   *        Maven artifact ID
+   * @param sVersion
+   *        The last published version (the tip)
+   * @param eMinJDK
+   *        The minimum JDK version required by the tip
+   * @param aTails
+   *        The tail trains of this dependency: older versions that still work with an older JDK
+   *        than the tip. Dependencies based on this one inherit these tails.
+   */
   EExternalDependency (@NonNull @Nonempty final String sGroupID,
                        @NonNull @Nonempty final String sArticfactID,
                        @NonNull @Nonempty final String sVersion,
-                       @NonNull final EJDK eMinJDK)
+                       @NonNull final EJDK eMinJDK,
+                       @NonNull final ProjectTail... aTails)
   {
-    this (sGroupID, sArticfactID, sVersion, eMinJDK, null);
+    this (sGroupID, sArticfactID, sVersion, eMinJDK, null, new CommonsArrayList <> (aTails));
   }
 
   @Nullable
@@ -467,7 +505,8 @@ public enum EExternalDependency
                        @NonNull @Nonempty final String sArticfactID,
                        @NonNull @Nonempty final String sVersion,
                        @NonNull final EJDK eMinJDK,
-                       @Nullable final VersionMaxExcl aVersionMaxParent)
+                       @Nullable final VersionMaxExcl aVersionMaxParent,
+                       @NonNull final List <ProjectTail> aTails)
   {
     m_sGroupID = sGroupID;
     m_sArticfactID = sArticfactID;
@@ -485,6 +524,14 @@ public enum EExternalDependency
     {
       throw new IllegalStateException (ex);
     }
+    m_aTails = new CommonsArrayList <> (aTails);
+    for (final ProjectTail aTail : m_aTails)
+      if (!aTail.getLastPublishedVersion ().isLT (m_aVersion))
+        throw new IllegalStateException (name () +
+                                         ": tail version " +
+                                         aTail.lastPublishedVersionString () +
+                                         " must be lower than the tip version " +
+                                         sVersion);
   }
 
   @NonNull
@@ -554,6 +601,69 @@ public enum EExternalDependency
   public EJDK getMinimumJDKVersion ()
   {
     return m_eMinJDK;
+  }
+
+  /**
+   * @return All tail trains of this dependency, in the order in which they were declared. Never
+   *         <code>null</code> but maybe empty.
+   * @see ProjectTail
+   */
+  @NonNull
+  @ReturnsMutableCopy
+  public ICommonsList <ProjectTail> getAllTails ()
+  {
+    return m_aTails.getClone ();
+  }
+
+  /**
+   * @return <code>true</code> if this dependency has at least one tail train, <code>false</code> if
+   *         not.
+   */
+  public boolean hasTails ()
+  {
+    return m_aTails.isNotEmpty ();
+  }
+
+  /**
+   * Get the newest version of this dependency that can be used with the provided JDK. That is the
+   * last published version (the tip) if its JDK requirement is fulfilled, otherwise the newest
+   * compatible tail train.
+   *
+   * @param eForJDK
+   *        The JDK version of the using project. May not be <code>null</code>.
+   * @return <code>null</code> if neither the tip nor any tail train can be used with the provided
+   *         JDK.
+   */
+  @Nullable
+  public String getLatestVersionStringForJDK (@NonNull final EJDK eForJDK)
+  {
+    ValueEnforcer.notNull (eForJDK, "ForJDK");
+
+    if (m_eMinJDK.isCompatibleToRuntimeVersion (eForJDK))
+      return m_sVersion;
+
+    ProjectTail aBest = null;
+    for (final ProjectTail aTail : m_aTails)
+      if (aTail.minimumJDKVersion ().isCompatibleToRuntimeVersion (eForJDK) &&
+          (aBest == null || aBest.getLastPublishedVersion ().isLT (aTail.getLastPublishedVersion ())))
+        aBest = aTail;
+    return aBest == null ? null : aBest.lastPublishedVersionString ();
+  }
+
+  /**
+   * Get the newest version of this dependency that can be used with the provided JDK.
+   *
+   * @param eForJDK
+   *        The JDK version of the using project. May not be <code>null</code>.
+   * @return <code>null</code> if neither the tip nor any tail train can be used with the provided
+   *         JDK.
+   * @see #getLatestVersionStringForJDK(EJDK)
+   */
+  @Nullable
+  public Version getLatestVersionForJDK (@NonNull final EJDK eForJDK)
+  {
+    final String ret = getLatestVersionStringForJDK (eForJDK);
+    return ret == null ? null : Version.parse (ret);
   }
 
   @Nullable

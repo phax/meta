@@ -517,12 +517,18 @@ public final class MainCheckPOMArtifactVersions extends AbstractProjectMain
               // Check for known external deps
               final List <EExternalDependency> aExternalDeps = EExternalDependency.findAll (sGroupID, sArtifactID);
 
-              final String sSuffix = aExternalDeps.size () <= 1 ? "" : " for " + eProjectJDK.getDisplayName ();
+              // Mention the JDK if the version depends on it
+              final boolean bJDKSpecific = aExternalDeps.size () > 1 ||
+                                           (aExternalDeps.size () == 1 && aExternalDeps.get (0).hasTails ());
+              final String sSuffix = bJDKSpecific ? " for " + eProjectJDK.getDisplayName () : "";
 
               for (final EExternalDependency eExternalDep : aExternalDeps)
               {
+                // The latest version usable with the project's JDK - either the tip or a tail
+                final String sKnownVersion = eExternalDep.getLatestVersionStringForJDK (eProjectJDK);
+
                 // Avoid warnings for components that require a later JDK
-                if (!eExternalDep.getMinimumJDKVersion ().isCompatibleToRuntimeVersion (eProjectJDK))
+                if (sKnownVersion == null)
                 {
                   if (DEBUG_LOG)
                     _info (aProject, "Incompatible artifact " + sGroupID + "::" + sArtifactID + "::" + sVersion);
@@ -547,7 +553,8 @@ public final class MainCheckPOMArtifactVersions extends AbstractProjectMain
 
                   // Referenced project published at least once
                   final Version aVersionInFile = Version.parse (sVersion);
-                  if (aVersionInFile.isLT (eExternalDep.getLastPublishedVersion ()))
+                  final Version aKnownVersion = Version.parse (sKnownVersion);
+                  if (aVersionInFile.isLT (aKnownVersion))
                   {
                     // Version in file lower than known
                     _warn (aProject,
@@ -555,11 +562,11 @@ public final class MainCheckPOMArtifactVersions extends AbstractProjectMain
                                      ": " +
                                      sVersion +
                                      " is out of date. The latest version is " +
-                                     eExternalDep.getLastPublishedVersionString () +
+                                     sKnownVersion +
                                      sSuffix);
                   }
                   else
-                    if (aVersionInFile.isGT (eExternalDep.getLastPublishedVersion ()))
+                    if (aVersionInFile.isGT (aKnownVersion))
                     {
                       // Version in file greater than in referenced project
                       _warn (aProject,
@@ -568,7 +575,7 @@ public final class MainCheckPOMArtifactVersions extends AbstractProjectMain
                                        " of '" +
                                        eExternalDep.getDisplayName () +
                                        "' is newer than the latest known version " +
-                                       eExternalDep.getLastPublishedVersionString () +
+                                       sKnownVersion +
                                        sSuffix);
                     }
                 }
