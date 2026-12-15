@@ -119,13 +119,13 @@ Current list of all released projects (as of 2026-12-15):
  * [peppol-ap-support/peppol-reporting-support](https://github.com/phax/peppol-ap-support) - Version 2.5.0 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol/peppol-reporting-support)](https://img.shields.io/maven-central/v/com.helger.peppol/peppol-reporting-support) 
- * [peppol-bis-to-zugferd](https://github.com/phax/peppol-bis-to-zugferd) - Version 1.0.0 - JDK 21
+ * [peppol-bis-to-zugferd](https://github.com/phax/peppol-bis-to-zugferd) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol2zugferd/peppol-bis-to-zugferd-parent-pom)](https://img.shields.io/maven-central/v/com.helger.peppol2zugferd/peppol-bis-to-zugferd-parent-pom) 
- * [peppol-bis-to-zugferd/peppol-bis-to-zugferd-cli](https://github.com/phax/peppol-bis-to-zugferd) - Version 1.0.0 - JDK 21
+ * [peppol-bis-to-zugferd/peppol-bis-to-zugferd-cli](https://github.com/phax/peppol-bis-to-zugferd) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol2zugferd/peppol-bis-to-zugferd-cli)](https://img.shields.io/maven-central/v/com.helger.peppol2zugferd/peppol-bis-to-zugferd-cli) 
- * [peppol-bis-to-zugferd/peppol-bis-to-zugferd-lib](https://github.com/phax/peppol-bis-to-zugferd) - Version 1.0.0 - JDK 21
+ * [peppol-bis-to-zugferd/peppol-bis-to-zugferd-lib](https://github.com/phax/peppol-bis-to-zugferd) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.peppol2zugferd/peppol-bis-to-zugferd-lib)](https://img.shields.io/maven-central/v/com.helger.peppol2zugferd/peppol-bis-to-zugferd-lib) 
  * [peppol-commons](https://github.com/phax/peppol-commons) - Version 13.4.1 - JDK 17
@@ -839,67 +839,67 @@ Current list of all released projects (as of 2026-12-15):
  * [ph-schedule/ph-schedule-bom](https://github.com/phax/ph-schedule) - Version 6.2.2 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schedule/ph-schedule-bom)](https://img.shields.io/maven-central/v/com.helger.schedule/ph-schedule-bom) 
- * [ph-schematron](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-parent-pom)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-parent-pom) 
- * [ph-schematron/ph-schematron-ant-task](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-ant-task](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-ant-task)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-ant-task) 
- * [ph-schematron/ph-schematron-api](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-api](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-api)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-api) 
- * [ph-schematron/ph-schematron-benchmarks](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-benchmarks](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-benchmarks)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-benchmarks) 
- * [ph-schematron/ph-schematron-bom](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-bom](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-bom)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-bom) 
- * [ph-schematron/ph-schematron-cli](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-cli](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-cli)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-cli) 
- * [ph-schematron/ph-schematron-engine-factory](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-engine-factory](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-engine-factory)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-engine-factory) 
- * [ph-schematron/ph-schematron-isosch](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-isosch](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-isosch)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-isosch) 
- * [ph-schematron/ph-schematron-it](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-it](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-it)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-it) 
- * [ph-schematron/ph-schematron-maven-plugin](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-maven-plugin](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.maven/ph-schematron-maven-plugin)](https://img.shields.io/maven-central/v/com.helger.maven/ph-schematron-maven-plugin) 
- * [ph-schematron/ph-schematron-model](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-model](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-model)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-model) 
- * [ph-schematron/ph-schematron-phoxtrot](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-phoxtrot](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-phoxtrot)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-phoxtrot) 
- * [ph-schematron/ph-schematron-pure-xpath](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-pure-xpath](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-pure)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-pure) 
- * [ph-schematron/ph-schematron-pure-xslt](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-pure-xslt](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-pure-xslt)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-pure-xslt) 
- * [ph-schematron/ph-schematron-saxon](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-saxon](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-saxon)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-saxon) 
- * [ph-schematron/ph-schematron-schxslt](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-schxslt](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-schxslt)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-schxslt) 
- * [ph-schematron/ph-schematron-schxslt2](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-schxslt2](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-schxslt2)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-schxslt2) 
- * [ph-schematron/ph-schematron-streamability](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-streamability](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-streamability)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-streamability) 
- * [ph-schematron/ph-schematron-testfiles](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-testfiles](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-testfiles)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-testfiles) 
- * [ph-schematron/ph-schematron-validator](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-validator](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-validator)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-validator) 
- * [ph-schematron/ph-schematron-xslt](https://github.com/phax/ph-schematron) - Version 11.2.1 - JDK 21
+ * [ph-schematron/ph-schematron-xslt](https://github.com/phax/ph-schematron) - Version 11.2.2 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-xslt)](https://img.shields.io/maven-central/v/com.helger.schematron/ph-schematron-xslt) 
  * [ph-scuba](https://github.com/phax/ph-scuba) - Version 2.0.0 - JDK 21
