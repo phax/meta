@@ -700,7 +700,7 @@ public enum EProject implements IProject
                             EProjectType.MAVEN_POM,
                             EHasPages.TRUE,
                             EHasWiki.TRUE,
-                            "11.2.1",
+                            "11.2.2",
                             EJDK.JDK21, // Branch "v10"
                             ProjectTail.builder ().lastPublishedVersion ("10.3.6").minJDK (EJDK.JDK17).build ()),
   PH_SCHEMATRON_BOM (PH_SCHEMATRON_PARENT_POM, "ph-schematron-bom", EProjectType.MAVEN_POM),
@@ -1089,7 +1089,7 @@ public enum EProject implements IProject
                                     EProjectType.MAVEN_POM,
                                     EHasPages.FALSE,
                                     EHasWiki.FALSE,
-                                    "1.0.0",
+                                    "2.0.0",
                                     EJDK.JDK21),
   PEPPOL_BIS_TO_ZUGFERD_LIB (PEPPOL_BIS_TO_ZUGFERD_PARENT_POM, "peppol-bis-to-zugferd-lib", EProjectType.JAVA_LIBRARY),
   PEPPOL_BIS_TO_ZUGFERD_CLI (PEPPOL_BIS_TO_ZUGFERD_PARENT_POM,
@@ -1159,8 +1159,8 @@ public enum EProject implements IProject
                                EProjectType.MAVEN_POM,
                                EHasPages.FALSE,
                                EHasWiki.FALSE,
-                               "1.1.0",
-                               EJDK.JDK17),
+                               "2.0.0",
+                               EJDK.JDK21),
   EN16931_PURIFIER (EN16931_PURIFIER_PARENT_POM, "en16931-purifier", EProjectType.JAVA_LIBRARY),
   EN16931_PURIFIER_CLI (EN16931_PURIFIER_PARENT_POM, "en16931-purifier-cli", EProjectType.JAVA_APPLICATION),
 

@@ -3,7 +3,7 @@
 A meta project for easy management of my other projects :)
 This project is not meant to be released but only helps me internally to get all of them aligned.
 
-Current list of all released projects (as of 2026-12-14):
+Current list of all released projects (as of 2026-12-15):
 
  * [ebinterface-ubl-mapping](https://github.com/austriapro/ebinterface-ubl-mapping) - Version 6.1.4 - JDK 17
 
@@ -41,13 +41,13 @@ Current list of all released projects (as of 2026-12-14):
  * [en16931-cii2ubl/en16931-cii2ubl-cli](https://github.com/phax/en16931-cii2ubl) - Version 4.0.3 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/en16931-cii2ubl-cli)](https://img.shields.io/maven-central/v/com.helger/en16931-cii2ubl-cli) 
- * [en16931-purifier](https://github.com/phax/en16931-purifier) - Version 1.1.0 - JDK 17
+ * [en16931-purifier](https://github.com/phax/en16931-purifier) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/en16931-purifier-parent-pom)](https://img.shields.io/maven-central/v/com.helger/en16931-purifier-parent-pom) 
- * [en16931-purifier/en16931-purifier](https://github.com/phax/en16931-purifier) - Version 1.1.0 - JDK 17
+ * [en16931-purifier/en16931-purifier](https://github.com/phax/en16931-purifier) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/en16931-purifier)](https://img.shields.io/maven-central/v/com.helger/en16931-purifier) 
- * [en16931-purifier/en16931-purifier-cli](https://github.com/phax/en16931-purifier) - Version 1.1.0 - JDK 17
+ * [en16931-purifier/en16931-purifier-cli](https://github.com/phax/en16931-purifier) - Version 2.0.0 - JDK 21
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/en16931-purifier-cli)](https://img.shields.io/maven-central/v/com.helger/en16931-purifier-cli) 
  * [en16931-ubl2cii](https://github.com/phax/en16931-ubl2cii) - Version 3.0.1 - JDK 17
