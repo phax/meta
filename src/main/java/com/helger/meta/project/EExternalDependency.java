@@ -110,11 +110,7 @@ public enum EExternalDependency
                        "org.eclipse.jdt.core",
                        "3.48.0",
                        EJDK.JDK25,
-                       ProjectTail.builder ()
-                                  .lastPublishedVersion ("3.47.0")
-                                  .minJDK (EJDK.JDK17)
-                                  .maintained (false)
-                                  .build ()),
+                       ProjectTail.builder ().lastPublishedVersion ("3.47.0").minJDK (EJDK.JDK17).maintained (false).build ()),
 
   ECLIPSE_CORE_CONTENTTYPE2 ("org.eclipse.platform", "org.eclipse.core.contenttype", "3.9.1000", EJDK.JDK17),
   ECLIPSE_CORE_JOBS2 ("org.eclipse.platform", "org.eclipse.core.jobs", "3.15.900", EJDK.JDK17),
@@ -354,7 +350,7 @@ public enum EExternalDependency
   JUL_TO_SLF4J ("org.slf4j", "jul-to-slf4j", SLF4J_API),
   JCL_OVER_SLF4J ("org.slf4j", "jcl-over-slf4j", SLF4J_API),
   LOG4J2_OVER_SLF4J ("org.slf4j", "log4j-over-slf4j", SLF4J_API),
-
+  
   SLF4J_JDK_PLATFORM_LOGGING ("org.slf4j", "slf4j-jdk-platform-logging", "2.0.20", EJDK.JDK11),
 
   SNAPPY ("org.iq80.snappy", "snappy", "0.5", EJDK.JDK8),
