@@ -28,7 +28,17 @@ collection. We use the **MADR** (Markdown Any Decision Record) template — see
 2. Fill in context, options and the decision. Keep it short — one decision per file.
 3. Set `status: accepted` (or `proposed` while under discussion).
 4. Add a row to the index below.
-5. Never edit the decision of a merged ADR. To change it, write a new ADR and set the
+5. Add a section `## NNNN - <title>` to [`compliance-checks.md`](compliance-checks.md) that
+   says how to check a project against the new ADR (greps, files to inspect, when it is
+   N/A). The `adr-check` and `adr-audit` skills find ADRs by listing the `NNNN-*.md` files
+   here and take the check rules from that file, so a new ADR is covered automatically.
+   This command lists ADRs without a check section (and sections without an ADR); its
+   output must be empty:
+   ```sh
+   comm -3 <(ls | sed -nE 's/^([0-9]{4})-.*\.md$/\1/p' | sort) \
+           <(sed -nE 's/^## ([0-9]{4}) - .*/\1/p' compliance-checks.md | sort)
+   ```
+6. Never edit the decision of a merged ADR. To change it, write a new ADR and set the
    old one's status to `superseded by ADR-NNNN`.
 
 ## Index
@@ -68,6 +78,8 @@ collection. We use the **MADR** (Markdown Any Decision Record) template — see
 | [0030](0030-audited-tenant-scoped-business-objects.md) | Audited, tenant-scoped business-object base model | Accepted |
 | [0031](0031-self-typed-fluent-mutators.md) | Self-typed fluent mutators via `IGenericImplTrait<IMPLTYPE>` | Accepted |
 | [0032](0032-no-cdi-explicit-wiring.md) | No CDI / dependency-injection container — explicit wiring | Accepted |
+| [0033](0033-database-tables-always-have-a-primary-key.md) | Every database table has a primary key | Accepted |
+| [0034](0034-mysql-tables-declare-utf8mb4-charset.md) | MySQL / MariaDB tables always declare the `utf8mb4` charset | Accepted |
 
 ## Project-specific decisions (recorded elsewhere)
 
