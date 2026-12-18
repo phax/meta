@@ -28,7 +28,7 @@ contract explicit:
 * `@ReturnsMutableCopy` — a fresh copy; mutating it does not affect the owner (the
   default, and the safe choice).
 * `@ReturnsMutableObject` — the internal object is returned directly (only for a
-  deliberate reason, documented in the annotation).
+  deliberate exception; a reason string in the annotation is optional).
 * `@ReturnsImmutableObject` — an unmodifiable view is returned (e.g.
   `Collections.unmodifiableList`; not applicable to arrays).
 

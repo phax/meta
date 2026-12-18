@@ -65,9 +65,9 @@ project-specific decisions, not copies of cross-cutting ones.
 
 ## 0006 - Return copies of collections
 - Public methods returning collections or arrays carry `@ReturnsMutableCopy`,
-  `@ReturnsMutableObject` (with reason) or `@ReturnsImmutableObject`.
+  `@ReturnsMutableObject` or `@ReturnsImmutableObject`.
   Grep the `ICommons...`/array-returning public methods and check the preceding lines.
-- `@ReturnsMutableObject` must state a reason string.
+- A reason string on `@ReturnsMutableObject` is optional; its absence is not a deviation.
 
 ## 0007 - SLF4J logging with inline string concatenation
 - Logger: `private static final Logger LOGGER = LoggerFactory.getLogger (X.class);`
