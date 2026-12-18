@@ -112,9 +112,17 @@ project-specific decisions, not copies of cross-cutting ones.
 - Root `LICENSE` file is Apache 2.0; POM `<licenses>` says Apache 2.0.
 
 ## 0013 - Enforce API hygiene with forbidden-apis
-- The `de.thetaphi:forbiddenapis` plugin runs (inherited from `com.helger:parent-pom`):
-  check that the root POM's parent is `parent-pom` and that no module skips the plugin
-  (`grep -rn 'forbiddenapis\|forbiddenapis.skip' $(find . -name pom.xml -not -path '*/target/*')`).
+- The `de.thetaphi:forbiddenapis` plugin runs. `com.helger:parent-pom` only configures it in
+  `<pluginManagement>` (version, bundled signatures, `check` and `testCheck` executions), so the
+  project must activate it in `<build><plugins>` of its root POM (or of every module with Java
+  code), usually with the `ph-forbidden-apis` signatures artifact as in ph-commons and ph-web.
+  A parent of `parent-pom` alone is **not** enough. Check that the root POM's parent is
+  `parent-pom`, that a `<plugin>` with `forbiddenapis` exists outside `<pluginManagement>`, and
+  that no module skips it
+  (`grep -rn 'forbiddenapis\|forbiddenapis.skip' $(find . -name pom.xml -not -path '*/target/*')`;
+  in zsh use `find ... -exec grep -n ... {} +`, because `$(...)` is not word-split).
+- Class `<excludes>` in the plugin configuration need a comment with the reason (e.g.
+  `java.security.Provider extends java.util.Properties`); list them.
 - Local suppressions (`@SuppressForbidden`) need a reason; list them.
 
 ## 0014 - Do not declare serialVersionUID
@@ -154,7 +162,14 @@ project-specific decisions, not copies of cross-cutting ones.
 
 ## 0020 - Builder pattern with IBuilder<T>
 - Classes named `*Builder` implement `IBuilder<T>` and have a `build ()` method:
-  `grep -rnE 'class [A-Za-z]*Builder' | grep -v 'IBuilder'`.
+  `grep -rnE 'class [A-Za-z0-9_]*Builder' | grep -v 'IBuilder'`. Include digits in the class
+  name pattern (`Bootstrap5DateTimePickerFormatBuilder`), and check multi-line declarations
+  and nested `static class Builder` by reading the hit.
+- Exception: a builder with several derived results via specific getters instead of one
+  `build ()` (e.g. `IDateFormatBuilder` implementations) is compliant without `IBuilder`.
+- Deviation: a mutable object that is itself the result (fluent setters, no separate product,
+  e.g. a CSS class provider) but is named `*Builder`. Deprecated `*Builder` subclasses that
+  only keep an old name alive are reported as deprecated, not as violations.
 - N/A when the project has no builders.
 
 ## 0021 - Value equality via EqualsHelper / HashCodeGenerator

@@ -662,7 +662,7 @@ public enum EProject implements IProject
                                  EProjectType.MAVEN_POM,
                                  EHasPages.FALSE,
                                  EHasWiki.FALSE,
-                                 "1.0.5",
+                                 "1.1.0",
                                  EJDK.JDK17),
   PH_OTON_BOOTSTRAP5_BOM (PH_OTON_BOOTSTRAP5_PARENT_POM, "ph-oton-bootstrap5-bom", EProjectType.MAVEN_POM),
   PH_OTON_BOOTSTRAP5 (PH_OTON_BOOTSTRAP5_PARENT_POM, "ph-oton-bootstrap5", EProjectType.JAVA_LIBRARY),
@@ -1200,6 +1200,8 @@ public enum EProject implements IProject
   PHASE4_SERVER_WEBAPP (PHASE4_PARENT_POM, "phase4-server-webapp", EProjectType.JAVA_WEB_APPLICATION),
   PHASE4_TEST (PHASE4_PARENT_POM, "phase4-test", EProjectType.JAVA_WEB_APPLICATION),
   PHASE4_DYNAMIC_DISCOVERY (PHASE4_PARENT_POM, "phase4-dynamic-discovery", EProjectType.JAVA_LIBRARY),
+  // Not yet published - new in phase4 5.0.0
+  PHASE4_MULTIHOP (PHASE4_PARENT_POM, "phase4-multihop", EProjectType.JAVA_LIBRARY, null),
   PHASE4_BDEW_CLIENT (PHASE4_PARENT_POM, "phase4-bdew-client", EProjectType.JAVA_LIBRARY),
   PHASE4_CEF_CLIENT (PHASE4_PARENT_POM, "phase4-cef-client", EProjectType.JAVA_LIBRARY),
   PHASE4_DBNALLIANCE_CLIENT (PHASE4_PARENT_POM, "phase4-dbnalliance-client", EProjectType.JAVA_LIBRARY),

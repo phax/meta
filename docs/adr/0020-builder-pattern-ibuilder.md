@@ -27,6 +27,12 @@ interface gives every builder the same `build()` terminal method, fluent `withX(
 configuration reads clearly and keeps optional parameters self-documenting, and building
 into an immutable result avoids half-configured objects escaping.
 
+Exception: a class that accumulates input and offers several derived results through
+specific getters, instead of one `build()` result, may keep the `*Builder` name without
+implementing `IBuilder<T>` (e.g. the `IDateFormatBuilder` implementations, which yield a
+Java pattern, a JavaScript pattern and parsed date/time values from the same token list).
+A mutable object that *is* the result itself is not a builder and is not named `*Builder`.
+
 ### Consequences
 
 * Good, because construction of parameter-heavy objects is readable, discoverable
@@ -41,5 +47,16 @@ into an immutable result avoids half-configured objects escaping.
 * ph-commons module `ph-base`: `com.helger.base.builder.IBuilder`.
 * Examples: `ph-cache` `com.helger.cache.impl.CacheBuilder`; `ph-url`
   `com.helger.url.URLBuilder`.
+* Exception (multi-result builders): ph-oton module `ph-oton-uicore`
+  `com.helger.photon.uicore.datetime.IDateFormatBuilder` (`getJavaFormatString ()`,
+  `getJSCalendarFormatString ()`, `getDateFormatted (...)`) with its implementations
+  `com.helger.photon.uicore.datetime.DateFormatBuilder`, ph-oton-bootstrap4-uictrls
+  `com.helger.photon.bootstrap4.uictrls.datetimepicker.Bootstrap4DateTimePickerFormatBuilder`
+  and ph-oton-bootstrap5-uictrls
+  `com.helger.photon.bootstrap5.uictrls.datetimepicker.Bootstrap5DateTimePickerFormatBuilder`.
+* Counter-example (not a builder, renamed): ph-oton-bootstrap5 1.1.0 renamed the mutable CSS
+  class providers `BootstrapDisplayBuilder`, `BootstrapSpacingBuilder` and
+  `BootstrapBorderBuilder` to `com.helger.photon.bootstrap5.utils.BootstrapDisplaySpec`,
+  `BootstrapSpacingSpec` and `BootstrapBorderSpec` (old names kept as deprecated subclasses).
 * Related: [ADR-0031](0031-self-typed-fluent-mutators.md) — the in-place fluent-mutator
   alternative for long-lived mutable objects (vs. this immutable-result builder).
