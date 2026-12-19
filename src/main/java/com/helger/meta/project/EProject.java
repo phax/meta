@@ -1219,6 +1219,7 @@ public enum EProject implements IProject
   PHASE4_PEPPOL_SERVLET (PHASE4_PARENT_POM, "phase4-peppol-servlet", EProjectType.JAVA_LIBRARY),
   PHASE4_PEPPOL_SERVER_WEBAPP (PHASE4_PARENT_POM, "phase4-peppol-server-webapp", EProjectType.JAVA_WEB_APPLICATION),
 
+  // Part 17, Part 21
   PEPPOL_SHARED_UI_PARENT_POM (null,
                                EProjectOwner.PROJECT_OWNER_PHAX,
                                "peppol-shared-ui-parent-pom",
@@ -1226,7 +1227,7 @@ public enum EProject implements IProject
                                EProjectType.MAVEN_POM,
                                EHasPages.FALSE,
                                EHasWiki.FALSE,
-                               "0.12.0",
+                               "0.12.1",
                                EJDK.JDK21),
   PEPPOL_SHARED_UI_BOM (PEPPOL_SHARED_UI_PARENT_POM, "peppol-shared-ui-bom", EProjectType.MAVEN_POM),
   PEPPOL_UI_TYPES (PEPPOL_SHARED_UI_PARENT_POM, "peppol-ui-types", EProjectType.JAVA_LIBRARY),
