@@ -77,7 +77,8 @@ How to choose the annotation follows the definitions of *Java Concurrency in Pra
 * [`CodingStyleguide.md`](../../CodingStyleguide.md), "General conventions" and "JDK 8
   specialties".
 * Related: [ADR-0005](0005-jspecify-nullability-annotations.md) (annotation policy),
-  [ADR-0006](0006-return-copies-of-collections.md).
+  [ADR-0006](0006-return-copies-of-collections.md), [ADR-0052](0052-long-lived-holders-reference-classes-weakly.md)
+  (weak references in registries and caches).
 * Refinement (2026-12-19): a lazily cached hash code does not prevent `@Immutable`. The pattern is a
   non-final `int m_nHashCode = IHashCodeGenerator.ILLEGAL_HASHCODE` computed on first use (a
   benign race like `String.hashCode`; ph-commons `ph-base` `com.helger.base.type.ObjectType`,

@@ -464,3 +464,16 @@ project-specific decisions, not copies of cross-cutting ones.
   `ClassPathResource`s (with class loader) and root `QName`; reading without schema
   (`setUseSchema (false)`) needs a reason.
 - N/A without JAXB.
+
+## 0052 - Long-lived holders reference caller classes and class loaders weakly
+- `grep -rnE 'static .*Map <Class|ThreadLocal <|private (final )?(Class <[^>]*>|ClassLoader) m_a'`
+  in main code. For each hit, decide whether the holder is long-lived (static field, global
+  registry or cache, singleton, `ThreadLocal`) and whether the class comes from the caller:
+  - maps keyed by caller classes must be weak-keyed (`CommonsWeakHashMap`);
+  - single `Class`/`ClassLoader` values in such holders and all `ThreadLocal` values holding a
+    class must be `WeakReference`s;
+  - values in a weak map must not capture the key class strongly.
+- Ordinary instance fields with a strong `Class <?>` are fine; classes of the library itself or
+  the JDK may be held strongly.
+- N/A when the project keeps no classes or class loaders in static fields, registries, caches,
+  singletons or `ThreadLocal`s.

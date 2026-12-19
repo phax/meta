@@ -98,6 +98,7 @@ collection. We use the **MADR** (Markdown Any Decision Record) template — see
 | [0049](0049-stream-ownership-annotations.md) | Stream ownership is declared with `@WillClose` / `@WillNotClose` | Accepted |
 | [0050](0050-junit4-and-test-helpers.md) | Tests use JUnit 4 with the ph-commons test helpers | Accepted |
 | [0051](0051-jaxb-via-generic-jaxb-marshaller.md) | JAXB documents are read and written via a `GenericJAXBMarshaller` subclass | Accepted |
+| [0052](0052-long-lived-holders-reference-classes-weakly.md) | Long-lived holders reference caller classes and class loaders weakly | Accepted |
 
 ## Project-specific decisions (recorded elsewhere)
 
