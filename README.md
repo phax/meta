@@ -1610,7 +1610,7 @@ Current list of all released projects (as of 2026-12-19):
 
 Current list of all unreleased projects:
 
- * [meta](https://github.com/phax/meta) - JDK 17
+ * [meta](https://github.com/phax/meta) - JDK 25
 
  * [peppol-practical](https://github.com/phax/peppol-practical) - JDK 21
 

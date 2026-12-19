@@ -220,7 +220,7 @@ public enum EProject implements IProject
         EHasPages.FALSE,
         EHasWiki.FALSE,
         null,
-        EJDK.JDK17),
+        EJDK.JDK25),
   PGCC (null,
         EProjectOwner.PROJECT_OWNER_PHAX,
         "parser-generator-cc",
