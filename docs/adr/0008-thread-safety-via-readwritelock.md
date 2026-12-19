@@ -32,6 +32,37 @@ Thread-safety is additionally **declared** on domain classes with FindBugs annot
 `@Immutable`, `@ThreadSafe` or `@NotThreadSafe`, so the contract is explicit and
 statically checkable.
 
+How to choose the annotation follows the definitions of *Java Concurrency in Practice*
+(Goetz et al., JCIP), which is the reference for all concurrency questions in the ecosystem:
+
+* `@Immutable` (JCIP 3.4) if the object's state cannot be modified after construction, all its
+  fields are `final` and it is properly constructed (`this` does not escape the constructor).
+  The state includes the superclass and the objects the class owns; a non-final static field
+  is mutable state too. An immutable class may use mutable objects internally (JCIP's
+  `ThreeStooges` example holds a `HashSet`) as long as no caller can reach them: they are
+  created or copied in the constructor, never modified afterwards and never handed out - a
+  returned copy must not share mutable elements (a shallow copy of a list of mutable JAXB beans
+  is not enough). Members typed by an interface that is used as a collaborator (strategy,
+  provider, resolver, delegate, callback, logger) are not owned state and do not prevent
+  `@Immutable` (same practice as in ph-commons, e.g. `ReadableResourceProviderChain`).
+  Effectively immutable objects (JCIP 3.5.4 - not modified after publication, but without the
+  guarantees above) are not `@Immutable`.
+* `@ThreadSafe` (JCIP appendix A) if no sequence of accesses - reads and writes of fields,
+  method calls - can put the object into an invalid state, regardless of the interleaving by the
+  runtime and without additional synchronisation by the caller (locks with `@GuardedBy`, atomics,
+  concurrent collections, members that are themselves thread-safe). `@Immutable` implies
+  thread-safe; use the stronger `@Immutable` where it applies.
+* `@NotThreadSafe` otherwise (setters without locking, builders, mutable superclass, mutable
+  objects that are handed in or out without a copy).
+* When the reason for the chosen annotation is not obvious - e.g. all fields are `final`, but
+  mutable members are shared with callers (`@NotThreadSafe`), or which lock guards which state
+  (`@ThreadSafe`) - state it in the optional annotation value (`@NotThreadSafe ("...")`,
+  `@ThreadSafe ("...")`, `@Immutable ("...")`, ph-annotations 12.9.4+) or in the class Javadoc.
+  A reason string is optional; its absence is not a deviation.
+* A subclass that adds no state keeps the contract of its superclass.
+* Exception classes are not annotated. Exceptions are created and thrown by one thread and are
+  not shared state, which is also the practice in ph-commons.
+
 ### Consequences
 
 * Good, because read-heavy components scale better than under a single mutex.
@@ -47,3 +78,12 @@ statically checkable.
   specialties".
 * Related: [ADR-0005](0005-jspecify-nullability-annotations.md) (annotation policy),
   [ADR-0006](0006-return-copies-of-collections.md).
+* Refinement (2026-12-19): a lazily cached hash code does not prevent `@Immutable`. The pattern is a
+  non-final `int m_nHashCode = IHashCodeGenerator.ILLEGAL_HASHCODE` computed on first use (a
+  benign race like `String.hashCode`; ph-commons `ph-base` `com.helger.base.type.ObjectType`,
+  "The mutable m_aHashCode does not contradict thread safety"). Any other lazily initialised
+  field still makes a class mutable.
+* Refinement (2026-12-19): private helpers that expect a lock to be held are annotated
+  `@MustBeLocked (ELockType.READ / WRITE)`, and methods that acquire it themselves `@IsLocked`
+  (ph-commons `ph-annotations` `com.helger.annotation.concurrent`; 49 and 36 uses in ph-commons
+  main code).

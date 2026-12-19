@@ -48,3 +48,5 @@ subtypes of value-semantic contracts (e.g. readable resources) provide proper eq
   (e.g. on `ph-io` `com.helger.io.resource.IReadableResource`).
 * Pluggable equality/hashCode for third-party types is also registrable via SPI
   (see [ADR-0019](0019-spi-serviceloader-extensibility.md)).
+* `toString` follows [ADR-0044](0044-tostring-via-tostringgenerator.md); the contracts are
+  tested with `TestHelper`, see [ADR-0050](0050-junit4-and-test-helpers.md).

@@ -38,6 +38,9 @@ project-specific decisions, not copies of cross-cutting ones.
   `Collection<` instead of `ICommonsList`/`ICommonsSet`/`ICommonsMap`/`ICommons...`.
   Grep e.g. `public [A-Za-z<> ,]*(List|Set|Map|Collection) ?<` and filter out `ICommons`.
 - Parameter types `List`/`Map`/`Iterable` are correct, not a violation.
+- Not deviations: modules below `ph-collection` (`ph-annotations`, `ph-base`,
+  `ph-unittest-property`), JDK overrides (`subList`, `keySet`, ...) and elements annotated
+  `@CodingStyleguideUnaware`.
 - `new ArrayList`, `new HashMap`, `new HashSet` in production code are minor deviations
   (prefer `CommonsArrayList` etc.).
 
@@ -51,6 +54,8 @@ project-specific decisions, not copies of cross-cutting ones.
 - Private methods start with `_` and are not `final`:
   `grep -rnE 'private (static )?[A-Za-z<>\[\], ]+ [a-zA-Z][A-Za-z0-9]* ?\(' | grep -v ' _'`
   (filter constructors), and `private (static )?final [^=]*_[a-zA-Z]+ ?\(`.
+- Not deviations: `equals (final Object o)`, catch variables `ex` / `ex2`, short lambda
+  parameters (`x`), and local variables in ported third-party code (fields must be converted).
 - Type names: interfaces `I...`, enums `E...`, abstract classes `Abstract...`:
   `grep -rnE 'interface [^I][A-Za-z]*|enum [^E][A-Za-z]*|abstract class [^A]'`.
 
@@ -76,6 +81,9 @@ project-specific decisions, not copies of cross-cutting ones.
 - Placeholders: `grep -rnE 'LOGGER\.(trace|debug|info|warn|error) *\(.*\{\}'`.
 - Class literal matches the enclosing class (copy-paste errors).
 - `String.format` in log calls is a deviation too.
+- Every `LOGGER.debug` is inside `if (LOGGER.isDebugEnabled ())`: compare
+  `grep -rn 'LOGGER.debug' | wc -l` with the guarded ones (check the preceding line for
+  `isDebugEnabled`); any unguarded call is a deviation.
 
 ## 0008 - Thread-safety via ReadWriteLock
 - Shared mutable state uses `SimpleReadWriteLock` (`m_aRWLock`) with `readLockedGet` /
@@ -85,12 +93,31 @@ project-specific decisions, not copies of cross-cutting ones.
   (`com.helger.annotation.concurrent` or older `javax.annotation.concurrent`). Count public
   classes without any of them; report as MOSTLY when only some lack it.
 - Fields guarded by the lock carry `@GuardedBy ("m_aRWLock")` where used.
+- Exception classes are not annotated and are not counted as missing.
+- The annotations follow the definitions of *Java Concurrency in Practice* (see the ADR).
+  Sample the `@Immutable` classes with fields: every field is `final`, there is no non-final
+  static field, and every member of a mutable type (collections, arrays, JAXB beans,
+  `KeyStore`, `Provider`, objects annotated `@NotThreadSafe` or `@ThreadSafe`) is created or
+  copied in the constructor, never modified and never handed out - also not through a shallow
+  copy whose elements are mutable. Otherwise it is a deviation (should be `@ThreadSafe` or
+  `@NotThreadSafe`). Interface-typed collaborators (delegates, providers, resolvers, callbacks,
+  loggers) are fine. A non-final field assigned outside the constructor (lazy initialisation)
+  makes the class mutable - except a lazily cached hash code initialised to
+  `IHashCodeGenerator.ILLEGAL_HASHCODE` (see the ADR's More Information).
+- Conversely, a class annotated `@ThreadSafe` or `@NotThreadSafe` that meets the `@Immutable`
+  definition is a minor deviation (the stronger contract is not declared).
 
 ## 0009 - JDK 17 baseline with a multi-JDK CI matrix
-- Libraries: `java.version` / `maven.compiler.release` is 17 (or inherited from the parent
-  POM). Applications may use a newer LTS - check the project type first.
-- `.github/workflows/*.yml`: matrix over Java 17, 21, 25 on `ubuntu-latest`; only the 17 job
-  deploys (`-P release-snapshot`), the others run `mvn install`.
+- `java.version` / `maven.compiler.release` of every module is 17 (or inherited from the
+  parent POM) or a later LTS (21, 25); a non-LTS version or anything below 17 is a deviation.
+  Applies to libraries and applications alike.
+- A module never has a lower baseline than a module of the same project it depends on
+  (compare the `java.version` of each module with those of its in-project dependencies).
+- `.github/workflows/*.yml`: matrix over Java 17, 21, 25 on `ubuntu-latest`, starting at the
+  highest baseline of the project's modules (e.g. 21, 25 when one module needs 21); only the
+  job of the lowest matrix version deploys (`-P release-snapshot`), the others run
+  `mvn install`. A deploy job on a JDK below a module's baseline is VIOLATES (the build cannot
+  compile that module).
 - Compare with the project's `EProject` entry in meta (JDK level).
 
 ## 0010 - Sibling-repo layout with meta as single source of truth
@@ -114,8 +141,9 @@ project-specific decisions, not copies of cross-cutting ones.
 ## 0013 - Enforce API hygiene with forbidden-apis
 - The `de.thetaphi:forbiddenapis` plugin runs. `com.helger:parent-pom` only configures it in
   `<pluginManagement>` (version, bundled signatures, `check` and `testCheck` executions), so the
-  project must activate it in `<build><plugins>` of its root POM (or of every module with Java
-  code), usually with the `ph-forbidden-apis` signatures artifact as in ph-commons and ph-web.
+  project (every project with a `com.helger*` group ID) must activate it in `<build><plugins>`
+  of its **root POM** - activation only in single modules is a deviation - with the
+  `ph-forbidden-apis` signatures artifact as in ph-commons and ph-web.
   A parent of `parent-pom` alone is **not** enough. Check that the root POM's parent is
   `parent-pom`, that a `<plugin>` with `forbiddenapis` exists outside `<pluginManagement>`, and
   that no module skips it
@@ -124,6 +152,8 @@ project-specific decisions, not copies of cross-cutting ones.
 - Class `<excludes>` in the plugin configuration need a comment with the reason (e.g.
   `java.security.Provider extends java.util.Properties`); list them.
 - Local suppressions (`@SuppressForbidden`) need a reason; list them.
+- `jdk-system-out` is active through the parent POM: `System.out` / `System.err` in main or
+  test code fails the build where the plugin runs.
 
 ## 0014 - Do not declare serialVersionUID
 - `grep -rn 'serialVersionUID' --include='*.java'` - every hit is a deviation (also in tests).
@@ -177,11 +207,14 @@ project-specific decisions, not copies of cross-cutting ones.
   floating point; `hashCode` uses `new HashCodeGenerator (this).append (...).getHashCode ()`.
   Flag `Objects.equals`, `Objects.hash`, `Arrays.equals`, hand-written `31 *` hash code:
   `grep -rn 'Objects.hash\|Objects.equals\|31 \*'`.
-- `toString` uses `ToStringGenerator` (convention, minor).
+- `toString` is covered by ADR-0044.
 
 ## 0022 - In-process extensibility via callbacks
 - Listener/observer hooks extend `ICallback` and are held in a `CallbackList`, not in a
   hand-written `List<Listener>`: `grep -rnE 'List ?<I?[A-Za-z]*(Listener|Callback|Handler)>'`.
+- `ICallback` is required only for types whose sole purpose is to be a callback (typically
+  named `*Callback`, `*Listener`, `*Handler` and invoked by the component); a type with other
+  roles as well is not a deviation.
 
 ## 0023 - Scopes and scoped singletons
 - Application-wide singletons in web/scope-aware projects extend `AbstractGlobalSingleton` /
@@ -216,9 +249,10 @@ project-specific decisions, not copies of cross-cutting ones.
 - Domain-specific defaults live in a `HttpClientSettings` subclass.
 
 ## 0028 - Read-only / mutable interface split
-- Interfaces containing setters/mutators are named `IMutable...` (or extend the read-only
-  `I...`): list interfaces declaring `set[A-Z]`/`add`/`remove` methods whose name does not
-  start with `IMutable`.
+- Data and value type interfaces containing setters/mutators are named `IMutable...` (or extend
+  the read-only `I...`): list interfaces declaring `set[A-Z]`/`add`/`remove` methods whose name
+  does not start with `IMutable`. Managers, registries, DAOs and services are exempt - their
+  purpose is to modify, and they have no read-only counterpart.
 - Mutators on the mutable variant return `EChange`/`ESuccess` (ADR-0016).
 
 ## 0029 - BigDecimal for money and exact decimals
@@ -277,3 +311,156 @@ project-specific decisions, not copies of cross-cutting ones.
 - Documentation (README, wiki at `../<project>.wiki`) recommends
   `CREATE DATABASE ... DEFAULT CHARACTER SET utf8mb4`.
 - N/A without MySQL/MariaDB support.
+
+## 0035 - Every library exposes its own version at runtime
+- Find a filtered `<artifactId>-version.properties` containing `version=${project.version}` and
+  `timestamp=${maven.build.timestamp}` in `src/main/resources` of the lowest module
+  (`find . -name '*-version.properties' -not -path '*/target/*'`).
+- That module's POM filters `**/*.properties` only, with a second unfiltered `<resource>`.
+- A class `C<Project>Version` with `public static final String BUILD_VERSION` and
+  `BUILD_TIMESTAMP`, filled via `BuildVersionInfo.readFromClassPath` (or plain `Properties`
+  without ph-base); old getters / other constant names are `@Deprecated (forRemoval = true)`.
+- A unit test asserts both constants are neither `"undefined"` nor contain `${`.
+- Multi-module projects without a common base module: one class and one properties file per JAR
+  module with Java code.
+- N/A for Maven plugins, parent POMs, `meta`, `ph-forbidden-apis`, BOM and test-only modules.
+
+## 0036 - Escape values controlled by a remote party before logging them
+- Only relevant for code that receives data over the network (servers, servlets, HTTP/AS4/SMP
+  clients that log responses). N/A for libraries without network input.
+- `grep -rn 'LogEscapeHelper'` to see whether the project uses it at all.
+- Sample the log calls in request handling, response parsing and error paths
+  (`grep -rnE 'LOGGER\.(info|warn|error|debug) *\(' ` in those packages): every concatenated value
+  that comes from the remote side (headers, IDs, received texts, exception messages carrying them)
+  is wrapped in `LogEscapeHelper.getEscaped (...)`. MANUAL when the origin of a value is unclear.
+- Values sent on the wire, stored or passed to SPIs must **not** be escaped: an escaped value
+  outside a log call is a deviation.
+
+## 0037 - Tracing and metrics via ph-telemetry
+- N/A if the project emits no telemetry (`grep -rln 'com.helger.telemetry\|io.opentelemetry'`
+  finds nothing).
+- No direct OpenTelemetry API use in library modules (`grep -rn 'io.opentelemetry'`); only
+  application modules may depend on `ph-telemetry-otel` / register a backend
+  (`META-INF/services/com.helger.telemetry.*` only in applications).
+- Span / attribute / instrument names are constants in one class; instruments created in one
+  place.
+- Participant or personal identifiers are never set as span or metric attributes; metric
+  attributes carry no high-cardinality values (message IDs, document types, hosts). Read the
+  attribute-setting call sites.
+
+## 0038 - Deprecation and breaking-change policy
+- `grep -rn '@Deprecated'`: public API meant to go away uses `forRemoval = true` and `since`;
+  the Javadoc has `@deprecated` with the replacement.
+- Nothing deprecated for removal is removed in a minor or patch version: compare the removed
+  public types/members between the last release tag and `HEAD` against the version numbers
+  (MANUAL).
+- In a major version under development: every breaking change in the release notes is also on
+  the migration page (wiki `Migrations` or the README migration section) with what the user has to
+  do.
+- Planned next-major changes carry `@ChangeNextMajorRelease`.
+
+## 0039 - Release notes in "News and noteworthy"
+- The wiki `../<project>.wiki/News-and-noteworthy.md` exists, or the `README.md` has a
+  `News and noteworthy` section.
+- The top entry for a `-SNAPSHOT` version is `vX.Y.Z - work in progress` with X.Y.Z matching the
+  POM version; released entries have a date.
+- Recent library changes (`git log` since the last release tag) are reflected by bullets (MANUAL
+  sample).
+
+## 0040 - Every Maven multi-module project has a BOM module
+- N/A for single-module projects and parent POMs.
+- A `*-bom` module with packaging `pom` exists and is listed in the root `<modules>`.
+- Every published library module (packaging `jar` / `bundle`, not test-only, examples or webapps)
+  appears in the BOM's `<dependencyManagement>`: compare the module list with the BOM entries.
+
+## 0041 - Project-local ADRs live in `docs/adr/` and never deactivate a global ADR
+- N/A if the project has no local ADRs. Look for ADR-like folders elsewhere
+  (`find . -type d -iname adr -not -path '*/target/*'`): a folder other than `docs/adr/` (e.g.
+  `doc/adr`) is a deviation.
+- `docs/adr/README.md` exists and lists every `NNNN-*.md` file of the folder with its status.
+- Each local ADR has the MADR front matter (`status:`) and refers to global ADRs as
+  "meta ADR-NNNN".
+- Read the Decision Outcome of each local ADR: one that disables, weakens or makes an exception to
+  a global ADR is VIOLATES (the exception belongs in the global ADR).
+
+## 0042 - Every module verifies its SPI consistency with an `SPITest`
+- List the modules with Java code (`find . -name pom.xml -not -path '*/target/*'`, then those with
+  `src/main/java`) and the `SPITest` classes (`find . -name SPITest.java -not -path '*/target/*'`).
+  Every module with Java code needs one, also without `META-INF/services` files.
+- Exempt: modules that `ph-unittest-support-ext` depends on (check with
+  `mvn dependency:tree -pl ph-unittest-support-ext`; in ph-commons `ph-annotations`, `ph-base`,
+  `ph-collection`, `ph-typeconvert`, `ph-io`, `ph-datetime`, `ph-cache`, `ph-statistics`,
+  `ph-unittest-support`), `ph-unittest-property`, and BOM, parent and test-only modules.
+- The test calls `SPITestHelper.testIfAllSPIImplementationsAreValid ()` (strict, the default)
+  and is not `@Ignore`d; `testIfAllSPIImplementationsAreValid (true)` (only logs errors) is a
+  deviation.
+- A module without `SPITest` that ships a `META-INF/services` file is the severe case.
+
+## 0043 - Replace banned JDK APIs with the ph-commons equivalents
+- Mostly enforced by forbidden-apis (ADR-0013); where the plugin is not active, grep main code:
+  `new ByteArray(Input|Output)Stream|new String(Reader|Writer)|new Buffered(Input|Output)Stream|new Buffered(Reader|Writer)|new Pushback|new Properties *\(|\.split *\(|\.replaceAll *\(|\.replaceFirst *\(|new (Integer|Long|Boolean|Double|Float|Short|Byte) *\(|new BigDecimal *\( *[0-9.]+[dD]? *\)`.
+- Every hit outside a class listed in the forbidden-apis `<excludes>` (with reason) is a deviation.
+
+## 0044 - `toString` is built with `ToStringGenerator`
+- Compare the files that declare `public String toString` with those that use
+  `ToStringGenerator` (`grep -rl 'public String toString' | xargs grep -L ToStringGenerator`).
+- Not deviations: classes whose `toString` is a contract (writers returning content, wrapped JDK
+  collections, date/time types with an ISO format, `Enum`).
+- Secrets (passwords, keys, tokens) are added with `appendPassword`/`appendPasswordIf`:
+  `grep -rnE 'append \("[A-Za-z]*(Password|Secret|Token|Key)"'` is a deviation.
+
+## 0045 - XML processing is secure by default
+- `grep -rnE 'DocumentBuilderFactory.newInstance|SAXParserFactory.newInstance|TransformerFactory.newInstance|XMLInputFactory.newInstance|SchemaFactory.newInstance'`
+  outside ph-xml: each hit must apply the ph-xml hardening (`XMLFactory`) or be a documented
+  exception for trusted input.
+- Calls that relax it - `setAllowedRemoteSchemes`, `setLoadExternalDtds (true)`, disabling
+  `DISALLOW_DOCTYPE_DECL` / `FEATURE_SECURE_PROCESSING`, enabling external entities - need a
+  comment why the input is trusted. MANUAL.
+- N/A without XML processing.
+
+## 0046 - Typed error model
+- Code that validates input or collects several problems returns or fills an `IErrorList` /
+  `ErrorList`, not `List<String>` or a project-specific error class:
+  `grep -rnE 'List ?<String> ?[a-zA-Z]*(Error|Warning|Message)s'` and project classes named
+  `*ValidationResult*` / `*Error` that duplicate `IError`. MANUAL judgement.
+- N/A without validation code.
+
+## 0047 - Read and parse APIs return `null` and report via exception callbacks
+- Public read/parse methods of the project (`read*`, `parse*` returning a document/object) are
+  `@Nullable` and pass exceptions to `IExceptionCallback`s (or return `ESuccess`/an error
+  object), not swallow them: `grep -rnE 'catch \(final [A-Za-z]*Exception [a-z]+\) *\{ *\}'` and
+  catch blocks that only `return null;` without logging or callback.
+- Throwing APIs are not a deviation where the caller cannot continue anyway (e.g. builders,
+  configuration errors). MANUAL.
+
+## 0048 - Settings objects with documented defaults
+- Components with more than a few options take an `I…Settings` parameter; classes named
+  `*Settings` implement an `I*Settings` interface and `ICloneable`, and expose `DEFAULT_*`
+  constants for their default values (`grep -rn 'class [A-Za-z]*Settings'` and check each).
+- Mutable process-wide defaults live in a `*DefaultSettings` class guarded by a lock.
+- N/A without configurable components.
+
+## 0049 - Stream ownership annotations
+- Public/protected methods with `InputStream`, `OutputStream`, `Reader` or `Writer` parameters
+  annotate them with `@WillClose`, `@WillNotClose` or `@WillCloseWhenClosed`:
+  `grep -rnE '(public|protected) [^=]*\((.*, *)?(final )?(InputStream|OutputStream|Reader|Writer) a'`
+  and check the parameter annotations (also on the preceding line). Overrides of JDK methods are
+  exempt.
+
+## 0050 - Tests use JUnit 4 with the ph-commons test helpers
+- `grep -rln 'org.junit.jupiter' --include='*.java'` and `junit-jupiter` in the POMs: a
+  deviation, except in Spring Boot applications.
+- Value types (with `equals`/`hashCode`) have a test calling
+  `TestHelper.testDefaultImplementationWith*ContentObject` (sample); cloneable and serialisable
+  types `testGetClone` / `testDefaultSerialization`.
+- Property-based tests use `PropertyChecker`; jqwik / junit-quickcheck / quicktheories in a POM
+  is a deviation.
+
+## 0051 - JAXB documents via a `GenericJAXBMarshaller` subclass
+- `grep -rnE 'JAXBContext.newInstance|createMarshaller|createUnmarshaller|JAXB.unmarshal|JAXB.marshal'`
+  in main code outside ph-jaxb: each hit is a deviation unless it is a tool that cannot depend
+  on ph-jaxb.
+- Each document type has one `extends GenericJAXBMarshaller` class passing its XSD
+  `ClassPathResource`s (with class loader) and root `QName`; reading without schema
+  (`setUseSchema (false)`) needs a reason.
+- N/A without JAXB.

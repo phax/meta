@@ -56,3 +56,5 @@ philosophy ([ADR-0010](0010-sibling-repo-layout-meta-single-source.md)).
 * Related: [ADR-0011](0011-prefer-xml-over-json.md),
   [ADR-0024](0024-micro-dom-xml-model.md),
   [ADR-0026](0026-schematron-semantic-validation.md).
+* The generated JAXB classes are read and written via a `GenericJAXBMarshaller` subclass, see
+  [ADR-0051](0051-jaxb-via-generic-jaxb-marshaller.md).

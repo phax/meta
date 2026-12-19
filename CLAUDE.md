@@ -43,7 +43,7 @@ All tools are runnable `Main*` classes (with `public static void main`), not tes
 
 ### Architecture Decision Records: `docs/adr/`
 
-Cross-cutting ADRs of the whole ecosystem, one MADR file `NNNN-kebab-title.md` per decision, indexed in `docs/adr/README.md`. `docs/adr/compliance-checks.md` has one section `## NNNN - <title>` per ADR saying how to check a project against it. The global skills `adr-check` (read-only compliance check) and `adr-audit` (check plus discovery of new ADRs) list the ADR files at run time and take their check rules from that file, so every new ADR needs its index row **and** its check section in the same change. The `comm` command in `docs/adr/README.md` lists ADRs without a check section; its output must be empty.
+Cross-cutting ADRs of the whole ecosystem, one MADR file `NNNN-kebab-title.md` per decision, indexed in `docs/adr/README.md`. `docs/adr/compliance-checks.md` has one section `## NNNN - <title>` per ADR saying how to check a project against it. The global skills `adr-check` (read-only compliance check) and `adr-audit` (check plus discovery of new ADRs) list the ADR files at run time and take their check rules from that file, so every new ADR needs its index row **and** its check section in the same change. The `comm` command in `docs/adr/README.md` lists ADRs without a check section; its output must be empty. Project-local ADRs live in each project's own `docs/adr/` and can never deactivate a global ADR (ADR-0041).
 
 ### Key dependencies
 

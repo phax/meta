@@ -32,6 +32,13 @@ signature state precisely how much power it grants: returning `IPrice` guarantee
 caller cannot mutate, while `IMutablePrice` opts into modification. Mutating methods on the
 mutable variant return `EChange`/`ESuccess` rather than `void`/`boolean`.
 
+The `IMutable…` naming is not mandated for interfaces whose purpose is to modify
+something else, such as managers, registries, DAOs and services (e.g. an
+`ISMLConfigurationManager` with `create…`/`update…`/`remove…` methods). The split is about
+data and value types that are handed out read-only; such an interface has no read-only
+counterpart to protect. Its mutators still return `EChange`/`ESuccess`
+([ADR-0016](0016-semantic-state-enums-as-return-types.md)).
+
 ### Consequences
 
 * Good, because read-only exposure is enforced by the type system — no defensive copying

@@ -46,3 +46,10 @@ call a method.
   types (which should be as narrow as possible)."
 * Related: [ADR-0006](0006-return-copies-of-collections.md) (return copies, annotated
   `@ReturnsMutableCopy`).
+* Refinement (2026-12-19): modules below `ph-collection` in the dependency graph (`ph-annotations`,
+  `ph-base`, `ph-unittest-property`) cannot use the extended types and return JDK collections.
+  Elsewhere, a deliberate deviation (e.g. `CollectionHelper.makeUnmodifiable*`, or a JDK type
+  required by an external API) is marked `@CodingStyleguideUnaware` from ph-commons
+  `ph-annotations` `com.helger.annotation.style.CodingStyleguideUnaware`, optionally with a
+  reason (84 uses in ph-commons main code; used in about 30 sibling repos). Overrides of JDK
+  collection methods (`subList`, `keySet`, ...) keep their JDK return types.

@@ -53,3 +53,5 @@ This is a *default preference*, not a prohibition — JSON is still supported (e
 * Full comparison and rationale: [`XmlVsJson.md`](../../XmlVsJson.md) (this ADR is the
   formal record; that document holds the detailed feature-by-feature analysis and
   sources).
+* The XML security risks named in the Consequences are handled centrally, see
+  [ADR-0045](0045-secure-by-default-xml-processing.md).

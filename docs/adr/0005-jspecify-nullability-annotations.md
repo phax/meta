@@ -50,3 +50,8 @@ runtime impact.
   `com.helger.annotation.concurrent.*` (no longer the FindBugs/JSR-305 originals).
 * The JSR-305 (`javax.annotation`) → JSpecify migration was completed with
   [ph-commons-parent-pom-12.1.0](https://github.com/phax/ph-commons/releases/tag/ph-commons-parent-pom-12.1.0).
+* Refinement (2026-12-19): only nullness comes from JSpecify. The other former JSR-305 annotations
+  live in ph-commons `ph-annotations` `com.helger.annotation` since ph-commons 12.0.0
+  (`@Nonnegative`, `@Nonempty`, `@CheckReturnValue`, `@CheckForSigned`, `@WillClose`, ...);
+  `@Nonnegative (zeroAllowed = false)` marks values that must be > 0. Stream parameters carry
+  ownership annotations, see [ADR-0049](0049-stream-ownership-annotations.md).

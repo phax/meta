@@ -3,7 +3,7 @@
 A meta project for easy management of my other projects :)
 This project is not meant to be released but only helps me internally to get all of them aligned.
 
-Current list of all released projects (as of 2026-12-18):
+Current list of all released projects (as of 2026-12-19):
 
  * [ebinterface-ubl-mapping](https://github.com/austriapro/ebinterface-ubl-mapping) - Version 6.1.4 - JDK 17
 
@@ -590,7 +590,7 @@ Current list of all released projects (as of 2026-12-18):
  * [ph-fonts/ph-fonts-test](https://github.com/phax/ph-fonts) - Version 6.1.1 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.font/ph-fonts-test)](https://img.shields.io/maven-central/v/com.helger.font/ph-fonts-test) 
- * [ph-forbidden-apis](https://github.com/phax/ph-forbidden-apis) - Version 1.1.1 - JDK 1.8
+ * [ph-forbidden-apis](https://github.com/phax/ph-forbidden-apis) - Version 1.1.2 - JDK 1.8
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ph-forbidden-apis)](https://img.shields.io/maven-central/v/com.helger/ph-forbidden-apis) 
  * [ph-genericode](https://github.com/phax/ph-genericode) - Version 8.1.0 - JDK 17

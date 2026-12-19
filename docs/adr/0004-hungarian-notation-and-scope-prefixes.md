@@ -49,3 +49,9 @@ The consistency itself is the value: it is applied everywhere and enforced by to
 
 * [`CodingStyleguide.md`](../../CodingStyleguide.md), "Naming conventions".
 * Enforced in part by `com.helger.meta.tools.codingstyleguide` (ASM-based checks).
+* Refinement (2026-12-19): established exceptions to the type prefix rule - the parameter of
+  `equals (final Object o)` is `o` (209 of 209 overrides in ph-commons), caught exceptions are
+  `ex` (`ex2` when nested), and lambda parameters may be short (`x -> ...`). Code ported from
+  third parties (e.g. ThreeTen-Extra `OffsetDate`, Jama `Matrix` in ph-commons) is converted:
+  its fields follow the scope and type prefixes, its origin and author stay in the Javadoc, and it
+  is registered as a third-party module. Local variables of ported code may still deviate.

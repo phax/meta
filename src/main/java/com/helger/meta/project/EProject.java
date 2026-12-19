@@ -55,7 +55,7 @@ public enum EProject implements IProject
                      EProjectType.RESOURCES_ONLY,
                      EHasPages.FALSE,
                      EHasWiki.FALSE,
-                     "1.1.1",
+                     "1.1.2",
                      EJDK.JDK8),
 
   PH_ISORELAX (null,

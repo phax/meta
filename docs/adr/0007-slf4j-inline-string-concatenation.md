@@ -26,13 +26,18 @@ in the output), avoids placeholder/argument-count mismatches, and the micro-cost
 eagerly building the string is acceptable for this code. The logger is declared as
 `private static final Logger LOGGER` (occasionally `protected`).
 
+Every `LOGGER.debug (...)` call is guarded with `if (LOGGER.isDebugEnabled ())`, without
+exception and not only on hot paths, so that the message string is never built when debug
+logging is off and nobody has to judge the cost per call site.
+
 ### Consequences
 
 * Good, because log statements are unambiguous and easy to read and maintain — no
   counting placeholders against arguments.
 * Bad, because the message string is built even when the log level is disabled; hot-path
   or high-volume logs at `debug`/`trace` must be guarded with `if (LOGGER.isDebugEnabled ())`
-  where the cost matters.
+  where the cost matters. For `debug` this is mandatory everywhere (see Decision Outcome).
+* Bad, because the mandatory guard adds two lines to every debug log call.
 * Bad, because it diverges from mainstream SLF4J guidance, so external tooling and
   contributors may expect placeholders.
 

@@ -5,7 +5,8 @@ across the whole phax open-source ecosystem (all sibling projects governed by th
 `meta` project — see [`EProject`](../../src/main/java/com/helger/meta/project/EProject.java)).
 
 Decisions that are local to a single library (e.g. an internal design choice inside
-`ph-json`) belong in that project's own repository. Everything recorded here is meant
+`ph-json`) belong in that project's own repository, in its `docs/adr/` folder, and can never
+deactivate a global ADR (see [ADR-0041](0041-project-local-adrs.md)). Everything recorded here is meant
 to be true for **all** projects at once.
 
 ## What is an ADR?
@@ -80,6 +81,23 @@ collection. We use the **MADR** (Markdown Any Decision Record) template — see
 | [0032](0032-no-cdi-explicit-wiring.md) | No CDI / dependency-injection container — explicit wiring | Accepted |
 | [0033](0033-database-tables-always-have-a-primary-key.md) | Every database table has a primary key | Accepted |
 | [0034](0034-mysql-tables-declare-utf8mb4-charset.md) | MySQL / MariaDB tables always declare the `utf8mb4` charset | Accepted |
+| [0035](0035-runtime-version-constant.md) | Every library exposes its own version at runtime (`C<Project>Version`) | Accepted |
+| [0036](0036-escape-remote-values-in-logs.md) | Escape values controlled by a remote party before logging them | Accepted |
+| [0037](0037-telemetry-via-ph-telemetry.md) | Tracing and metrics via ph-telemetry, never with a backend in a library | Accepted |
+| [0038](0038-deprecation-and-breaking-change-policy.md) | Deprecation and breaking-change policy | Accepted |
+| [0039](0039-release-notes-news-and-noteworthy.md) | Release notes in "News and noteworthy", maintained with every change | Accepted |
+| [0040](0040-bom-module-for-multi-module-projects.md) | Every Maven multi-module project has a BOM module | Accepted |
+| [0041](0041-project-local-adrs.md) | Project-local ADRs live in `docs/adr/` and never deactivate a global ADR | Accepted |
+| [0042](0042-spi-consistency-test-per-module.md) | Every module verifies its SPI consistency with an `SPITest` | Accepted |
+| [0043](0043-replacements-for-banned-jdk-apis.md) | Replace banned JDK APIs with the ph-commons equivalents | Accepted |
+| [0044](0044-tostring-via-tostringgenerator.md) | `toString` is built with `ToStringGenerator` | Accepted |
+| [0045](0045-secure-by-default-xml-processing.md) | XML processing is secure by default | Accepted |
+| [0046](0046-typed-error-model.md) | Typed error model (`IError` / `ErrorList` / `EErrorLevel`) | Accepted |
+| [0047](0047-read-apis-return-null-and-report-via-callbacks.md) | Read and parse APIs return `null` and report via exception callbacks | Accepted |
+| [0048](0048-settings-objects.md) | Settings objects with documented defaults | Accepted |
+| [0049](0049-stream-ownership-annotations.md) | Stream ownership is declared with `@WillClose` / `@WillNotClose` | Accepted |
+| [0050](0050-junit4-and-test-helpers.md) | Tests use JUnit 4 with the ph-commons test helpers | Accepted |
+| [0051](0051-jaxb-via-generic-jaxb-marshaller.md) | JAXB documents are read and written via a `GenericJAXBMarshaller` subclass | Accepted |
 
 ## Project-specific decisions (recorded elsewhere)
 
@@ -95,7 +113,13 @@ listed as candidates only:
   discovery (`ISMLInfo`, `ISMPURLProvider`); layered Peppol PKI trust stores and mandatory
   certificate revocation checking; SBDH reading with injected identifier factory;
   versioned Directory business-card marshallers; caching SMP client with TTL.
-* **ph-commons** — the DAO/WAL persistence model (`ph-dao`); hierarchy visitor traversal
+* **phase4** — recorded in phase4's own `docs/adr/`: logger creation via
+  `Phase4LoggerFactory`, streaming of incoming payloads, size-limited reading of HTTP responses,
+  strict defaults for new security settings, the profile module layout, configuration via
+  ph-config in `AS4Configuration`, the exception hierarchy and AS4 HTTP retries in one layer.
+* **ph-commons** — the DAO/WAL persistence model (`ph-dao`; note: as of 2026-12-19 seven sibling
+  repos subclass the WAL DAOs - phoss-smp, phase4, phoss-directory, ph-oton, peppol-practical,
+  peppol-shared-ui, bozoo - so it may be cross-cutting after all); hierarchy visitor traversal
   control enums (`ph-collection`); the `IExpirable` time-based lifecycle (`ph-datetime`).
 * **ph-masterdata** — VAT/tax modelling (`IVATItem`: country-scoped, temporally-bounded,
   UN/ECE tax categories); the accounting-area organizational-scope layer

@@ -48,5 +48,7 @@ conversion, equals/hashCode, and cleanup.
 * Downstream example: peppol-commons
   `com.helger.peppolid.peppol.validator.IParticipantIdentifierValidatorSPI`
   (per-issuing-agency participant-ID validation).
+* Each module verifies its services files with an `SPITest`, see
+  [ADR-0042](0042-spi-consistency-test-per-module.md).
 * Related: [ADR-0021](0021-value-equality-contract.md),
-  [ADR-0024](0024-micro-dom-xml-model.md).
+  [ADR-0024](0024-micro-dom-xml-model.md), [ADR-0042](0042-spi-consistency-test-per-module.md).

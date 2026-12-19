@@ -29,6 +29,11 @@ same registration/iteration/thread-safety semantics for free, while typed sub-in
 keep each hook's signature explicit. This is the runtime-registration complement to
 compile-time SPI discovery.
 
+Extending `ICallback` is required only for a type whose sole purpose is to be a callback
+(a listener, observer or hook that is invoked by the component). Interfaces that are
+callbacks among other roles, or functional parameter types such as strategies, need not
+extend it.
+
 ### Consequences
 
 * Good, because all extension points share one consistent, thread-safe registration
@@ -43,3 +48,5 @@ compile-time SPI discovery.
 * ph-commons `ph-base`: `com.helger.base.callback.ICallback`,
   `com.helger.base.callback.CallbackList`, `com.helger.base.callback.IChangeCallback`.
 * Example downstream callback: `ph-dao` `com.helger.dao.IDAOReadExceptionCallback`.
+* Refinement (2026-12-19): exception callbacks (`IExceptionCallback`) are part of the read API
+  contract of ph-commons, see [ADR-0047](0047-read-apis-return-null-and-report-via-callbacks.md).

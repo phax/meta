@@ -31,8 +31,15 @@ Central via `-P release-snapshot`); the 21 and 25 jobs run `mvn install` for
 verification only. This keeps artifacts compiled against the baseline while still gating
 merges on newer runtimes.
 
-Some specific application projects may select newer Java LTS releases as their baseline,
-but library projects must stick to the common JDK baseline version.
+Libraries require at least Java 17. A library (or a single module of it) may require a
+later LTS release (21, 25) instead, e.g. when a dependency needs it; non-LTS releases
+are never a baseline. Applications may select a newer LTS release as their baseline in
+the same way. For a project or module with a later baseline:
+
+* every module that depends on it has at least the same baseline, because javac rejects
+  class files of a newer release;
+* the CI matrix starts at the highest baseline of its modules (e.g. 21 and 25 for a project
+  with a Java 21 module), and the job of that lowest matrix version publishes.
 
 ### Consequences
 
@@ -40,7 +47,10 @@ but library projects must stick to the common JDK baseline version.
   JDKs are caught before release.
 * Good, because publishing from a single (baseline) job avoids ambiguity about which JDK
   produced the released bytecode.
-* Bad, because language/API features newer than 17 cannot be used in main code.
+* Bad, because language/API features newer than 17 cannot be used in main code of
+  libraries on the 17 baseline.
+* Bad, because a library on a later LTS baseline excludes consumers still on JDK 17, and
+  forces the same baseline on every module and project that depends on it.
 * Bad, because the matrix multiplies CI time and must be updated as JDK versions age out
   and new ones appear.
 
