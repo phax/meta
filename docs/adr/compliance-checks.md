@@ -135,6 +135,10 @@ project-specific decisions, not copies of cross-cutting ones.
 - Every `.java` file (main and test) starts with the Apache 2.0 header naming Philip Helger:
   `grep -rL 'Licensed under the Apache License, Version 2.0' --include='*.java' .` (exclude
   `target/`); and `grep -rL 'Philip Helger' --include='*.java'`.
+- `Philip Helger & <partner>` (e.g. `& ecosio` in ph-diver) is allowed for projects developed
+  with a partner organisation (see the exception in the ADR); any other or additional holder
+  is a deviation. Different header variants between the modules of one project (e.g. with and
+  without `(www.helger.com)`) are minor.
 - The year range ends in the current year (tooling keeps it current; an old end year is minor).
 - Root `LICENSE` file is Apache 2.0; POM `<licenses>` says Apache 2.0.
 
@@ -215,6 +219,9 @@ project-specific decisions, not copies of cross-cutting ones.
 - `ICallback` is required only for types whose sole purpose is to be a callback (typically
   named `*Callback`, `*Listener`, `*Handler` and invoked by the component); a type with other
   roles as well is not a deviation.
+- A component with a single callback slot (`setXxx`/`getXxx`) whose callbacks are combined by a
+  composite (e.g. `and (...)` returning a forwarding implementation) is not a deviation; the rule
+  targets hand-written listener *lists*.
 
 ## 0023 - Scopes and scoped singletons
 - Application-wide singletons in web/scope-aware projects extend `AbstractGlobalSingleton` /

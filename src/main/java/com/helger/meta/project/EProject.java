@@ -781,6 +781,7 @@ public enum EProject implements IProject
   PH_DIVER_BOM (PH_DIVER_PARENT_POM, "ph-diver-bom", EProjectType.MAVEN_POM),
   PH_DIVER_API (PH_DIVER_PARENT_POM, "ph-diver-api", EProjectType.JAVA_LIBRARY),
   PH_DIVER_REPO (PH_DIVER_PARENT_POM, "ph-diver-repo", EProjectType.JAVA_LIBRARY),
+  PH_DIVER_REPO_CONFIG (PH_DIVER_PARENT_POM, "ph-diver-repo-config", EProjectType.JAVA_LIBRARY),
   PH_DIVER_REPO_HTTP (PH_DIVER_PARENT_POM, "ph-diver-repo-http", EProjectType.JAVA_LIBRARY),
   PH_DIVER_REPO_S3 (PH_DIVER_PARENT_POM, "ph-diver-repo-s3", EProjectType.JAVA_LIBRARY),
 

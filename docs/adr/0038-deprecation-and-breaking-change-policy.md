@@ -57,4 +57,8 @@ still allowing the API to be cleaned up.
 * ph-commons `ph-annotations` `com.helger.annotation.misc.ChangeNextMajorRelease`, used in 17
   projects (e.g. ph-commons, ph-oton, ph-httpclient, phoss-smp).
 * Migration guides: wiki page `Migrations` of phase4, phoss-ap, phoss-smp and ph-schematron.
+* New methods on a public interface are added as `default` methods in minor versions, because
+  users may implement the interface directly instead of extending the library's abstract base
+  class. Counter-example: ph-diver 4.5.0 added the abstract `IRepoStorageBase.readHashValue`,
+  which broke the direct implementation `PendingArtefactsOverlayStorage` in phorm-uploader.
 * Related: [ADR-0039](0039-release-notes-news-and-noteworthy.md).

@@ -39,8 +39,11 @@ collection. We use the **MADR** (Markdown Any Decision Record) template — see
    comm -3 <(ls | sed -nE 's/^([0-9]{4})-.*\.md$/\1/p' | sort) \
            <(sed -nE 's/^## ([0-9]{4}) - .*/\1/p' compliance-checks.md | sort)
    ```
-6. Never edit the decision of a merged ADR. To change it, write a new ADR and set the
-   old one's status to `superseded by ADR-NNNN`.
+6. Never change or reverse the decision of a merged ADR. To change it, write a new ADR and
+   set the old one's status to `superseded by ADR-NNNN`. The one allowed edit is adding a
+   narrowly scoped exception to its Decision Outcome (start the paragraph with
+   "Exception:", name the project or case it covers, and update the ADR's section in
+   [`compliance-checks.md`](compliance-checks.md) to match), as in ADR-0012 and ADR-0020.
 
 ## Index
 

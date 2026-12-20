@@ -28,6 +28,12 @@ government-friendly), includes an explicit patent grant (which MIT/BSD lack), an
 single copyright holder keeps relicensing and provenance simple. The header year range is
 kept current across the whole ecosystem by tooling.
 
+Exception: a project developed in collaboration with a partner organisation may name that
+partner as a second copyright holder in its headers, in the form `Philip Helger & <partner>`
+(e.g. `Copyright (C) 2023-2026 Philip Helger & ecosio` in ph-diver, which is developed
+together with ecosio). The licence stays Apache 2.0, and Philip Helger stays the first
+holder. Projects without such a collaboration keep Philip Helger as the only holder.
+
 ### Consequences
 
 * Good, because consumers (including commercial/government) can adopt the libraries with
@@ -37,6 +43,8 @@ kept current across the whole ecosystem by tooling.
   to roll the copyright year.
 * Bad/consequential, because accepting external contributions must preserve the
   single-holder model (e.g. contributors licensing their work under the same terms).
+* Neutral, because co-developed projects (e.g. ph-diver with ecosio) have two holders, so
+  relicensing them needs the partner's consent.
 
 ## More Information
 
