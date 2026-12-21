@@ -62,3 +62,9 @@ still allowing the API to be cleaned up.
   class. Counter-example: ph-diver 4.5.0 added the abstract `IRepoStorageBase.readHashValue`,
   which broke the direct implementation `PendingArtefactsOverlayStorage` in phorm-uploader.
 * Related: [ADR-0039](0039-release-notes-news-and-noteworthy.md).
+* Refinement (2026-12-20): `@Deprecated (forRemoval = false)` together with `@UsedViaReflection` on the
+  public no-argument constructor of an SPI implementation means "only to be called by the
+  `ServiceLoader`". It is not a deprecation in the sense of this ADR: it needs neither `since` nor a
+  Javadoc `@deprecated`, and the constructor is not removed. Examples: phive `phive-xml`
+  `com.helger.phive.xml.schematron.LocationBeautifierSPI`, `phive-api`
+  `com.helger.phive.api.config.PhivePseudoVersionRegistrarSPIImpl`.

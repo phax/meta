@@ -58,3 +58,10 @@ counterpart to protect. Its mutators still return `EChange`/`ESuccess`
   `IMutableCurrencyValue`.
 * Related: [ADR-0016](0016-semantic-state-enums-as-return-types.md),
   [ADR-0018](0018-trait-interfaces.md).
+* Refinement (2026-12-20): the mutable sub-interface may also be named `I…Mutable` (`IFooMutable
+  extends IFoo`) instead of `IMutable…`; what counts is that it extends the read-only interface.
+  Mutators of the mutable interface may return the mutable interface itself (`return this`) for
+  fluent chaining instead of `EChange`/`ESuccess`, when the call always succeeds and the change
+  state is of no interest to the caller (it throws on invalid input). Example: phive `phive-api`
+  `com.helger.phive.api.executorset.IValidationExecutorSetMutable` (`addExecutor`,
+  `setValidationExecutorDoCache`), whose `removeAllExecutors` returns `EChange`.

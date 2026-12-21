@@ -52,3 +52,11 @@ what a caller gets without thinking about it, and only a central place can keep 
   `com.helger.xml.transform.DefaultTransformURIResolver`.
 * Related: [ADR-0011](0011-prefer-xml-over-json.md), [ADR-0024](0024-micro-dom-xml-model.md),
   [ADR-0036](0036-escape-remote-values-in-logs.md).
+* Refinement (2026-12-20): a module that deliberately does not depend on ph-xml (to keep its dependencies
+  small) may set up a JDK parser factory itself, if it hardens it explicitly in one central helper:
+  `FEATURE_SECURE_PROCESSING` on, external general and parameter entities off, loading of external
+  DTDs off, `ACCESS_EXTERNAL_DTD` / `ACCESS_EXTERNAL_SCHEMA` empty, and an entity resolver that
+  resolves nothing (set on the `XMLReader` directly, because `SAXParser.parse (…, DefaultHandler)`
+  replaces it with the handler). The reason for not using ph-xml is documented. Example: phive
+  `phive-binary` `com.helger.phive.binary.validator.SecureSAXParserHelper` (phive-binary depends only
+  on ph-commons base modules).

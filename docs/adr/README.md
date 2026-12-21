@@ -58,7 +58,7 @@ collection. We use the **MADR** (Markdown Any Decision Record) template — see
 | [0006](0006-return-copies-of-collections.md) | Return copies of collections and arrays | Accepted |
 | [0007](0007-slf4j-inline-string-concatenation.md) | SLF4J logging with inline string concatenation | Accepted |
 | [0008](0008-thread-safety-via-readwritelock.md) | Thread-safety via `ReadWriteLock` and FindBugs annotations | Accepted |
-| [0009](0009-jdk-17-baseline-multi-jdk-ci.md) | JDK 17 baseline with a multi-JDK CI matrix | Accepted |
+| [0009](0009-jdk-17-baseline-multi-jdk-ci.md) | JDK 17 or later LTS baseline with a multi-JDK CI matrix | Accepted |
 | [0010](0010-sibling-repo-layout-meta-single-source.md) | Sibling-repo layout with `meta` as single source of truth | Accepted |
 | [0011](0011-prefer-xml-over-json.md) | Prefer XML over JSON for data formats | Accepted |
 | [0012](0012-apache-2-license-single-copyright.md) | Apache 2.0 license under a single copyright holder | Accepted |
@@ -102,6 +102,7 @@ collection. We use the **MADR** (Markdown Any Decision Record) template — see
 | [0050](0050-junit4-and-test-helpers.md) | Tests use JUnit 4 with the ph-commons test helpers | Accepted |
 | [0051](0051-jaxb-via-generic-jaxb-marshaller.md) | JAXB documents are read and written via a `GenericJAXBMarshaller` subclass | Accepted |
 | [0052](0052-long-lived-holders-reference-classes-weakly.md) | Long-lived holders reference caller classes and class loaders weakly | Accepted |
+| [0053](0053-never-use-lombok.md) | Never use Lombok | Accepted |
 
 ## Project-specific decisions (recorded elsewhere)
 

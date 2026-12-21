@@ -88,3 +88,24 @@ How to choose the annotation follows the definitions of *Java Concurrency in Pra
   `@MustBeLocked (ELockType.READ / WRITE)`, and methods that acquire it themselves `@IsLocked`
   (ph-commons `ph-annotations` `com.helger.annotation.concurrent`; 49 and 36 uses in ph-commons
   main code).
+* Refinement (2026-12-20): which types need the annotation.
+  * Records are annotated like classes. A record whose components are all immutable (strings,
+    numbers, enums, `java.time` types, `@Immutable` classes) is `@Immutable`. A record with a
+    component of a collection type (`List`, `Map`, `Set`, `ICommons…`), an array or another
+    mutable type is `@NotThreadSafe`, also when the compact constructor copies it: the accessor
+    hands out the component itself, and callers usually treat a returned collection as mutable
+    (phive `phive-result` `com.helger.phive.result.model.PhiveResult` with its `List` component).
+  * Builders are not annotated. A builder is `@NotThreadSafe` by definition: it is filled and used
+    by one thread, and only the object it builds is shared.
+  * An SPI implementation class (`@IsSPIImplementation`) follows the contract of the SPI interface
+    it implements ([ADR-0019](0019-spi-serviceloader-extensibility.md)): if the interface requires
+    thread-safe implementations, the class is `@ThreadSafe` or `@Immutable`, otherwise it is
+    annotated by the rules above. The SPI interface declares that contract with
+    `@IsSPIInterface (threadSafety = ESPIThreadSafety.REQUIRED / NOT_REQUIRED)` (default
+    `UNSPECIFIED`; ph-commons `ph-annotations` 12.9.5+). `SPITestHelper` (`ph-unittest-support-ext`)
+    warns about an implementation of a `REQUIRED` interface that is not declared `@ThreadSafe` or
+    `@Immutable`; the nearest annotated superclass counts. For this, `@Immutable`, `@ThreadSafe` and
+    `@NotThreadSafe` have runtime retention since 12.9.5.
+  * Replacing `synchronized` for lazy initialisation: read the field under the read lock, and only if
+    it is not set, take the write lock and check again before creating the value (phive
+    `phive-ves-engine` `com.helger.phive.ves.engine.load.LoadedVES.createVES`).

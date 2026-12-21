@@ -4,7 +4,7 @@ date: current as of 2025; JDK baseline is raised periodically
 decision-makers: Philip Helger
 ---
 
-# JDK 17 baseline with a multi-JDK CI matrix
+# JDK 17 or later LTS baseline with a multi-JDK CI matrix
 
 ## Context and Problem Statement
 
@@ -21,7 +21,8 @@ than the baseline.
 
 ## Decision Outcome
 
-Chosen option: **JDK 17 as the active development baseline**, with CI matrix builds on
+Chosen option: **at least JDK 17, or a later LTS release, as the active development baseline**,
+with CI matrix builds on
 Java 17, 21 and 25 on `ubuntu-latest`, because 17 is a widely-adopted LTS that most
 consumers can meet, while building on 21 and 25 proves forward-compatibility on the
 runtimes users are moving to.
@@ -61,3 +62,7 @@ the same way. For a project or module with a later baseline:
 * CI version pins are kept aligned across all repos by `MainCheckGitHubActionVersions`.
 * This baseline is expected to be raised over time; supersede this ADR with a new one
   when it moves.
+* Refinement (2026-12-20): the baseline is "at least 17 or a later LTS release". The ecosystem is in
+  the transition to a Java 21 baseline; projects already on it (e.g. phive, ph-schematron 11)
+  comply with this ADR as long as their CI matrix and publishing job follow the rules above for a
+  later baseline.

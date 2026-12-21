@@ -50,6 +50,7 @@ public final class MainUpdateLicenseTemplateYear extends AbstractProjectMain
     final String sSearch2 = sPrevYear;
     final String sReplace2 = sPrevYear + "-" + sThisYear;
 
+    int nChanges = 0;
     for (final IProject aProject : ProjectList.getAllProjects (p -> p.getBaseDir ().exists () && !p.isDeprecated ()))
     {
       final File f = new File (aProject.getBaseDir (), "src/etc/license-template.txt");
@@ -78,10 +79,11 @@ public final class MainUpdateLicenseTemplateYear extends AbstractProjectMain
 
       if (bChange)
       {
+        ++nChanges;
         SimpleFileIO.writeFile (f, sNew, StandardCharsets.UTF_8);
         System.out.println ("  changed");
       }
     }
-    LOGGER.info ("Done - run mvn license:format on all projects");
+    LOGGER.info ("Done - run mvn license:format on all projects - " + nChanges + " changes");
   }
 }

@@ -34,6 +34,13 @@ when the release happens.
 * Bullets are written for users: what changed and what it means for them, with issue links.
   Breaking changes are also listed in the migration guide (see
   [ADR-0038](0038-deprecation-and-breaking-change-policy.md)).
+* Every sentence of a bullet starts on a new line, with the continuation lines indented to the
+  bullet text.
+  GitHub renders a single line break as a space, so the output is unchanged, and diffs show the
+  changed sentences.
+  Abbreviations (`e.g.`, `incl.`, `resp.`), version numbers and code do not end a sentence.
+  Table rows, headings and links stay on one line, and no line may start with Markdown block syntax
+  (`#`, `>`, `-`, `*`, `+`, `1.`, `|`).
 
 ### Consequences
 

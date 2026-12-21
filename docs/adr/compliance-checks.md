@@ -94,6 +94,14 @@ project-specific decisions, not copies of cross-cutting ones.
   classes without any of them; report as MOSTLY when only some lack it.
 - Fields guarded by the lock carry `@GuardedBy ("m_aRWLock")` where used.
 - Exception classes are not annotated and are not counted as missing.
+- Builders are not annotated and are not counted as missing. Records are counted like classes: a
+  record with a collection, array or other mutable component must be `@NotThreadSafe` (also when
+  the compact constructor copies it); `@Immutable` on such a record is a deviation.
+- SPI implementation classes (`@IsSPIImplementation`) are judged by the contract of their SPI
+  interface: an interface with `@IsSPIInterface (threadSafety = ESPIThreadSafety.REQUIRED)` (or a
+  Javadoc saying so) needs `@ThreadSafe` / `@Immutable` on the class or its nearest annotated
+  superclass. With ph-commons 12.9.5+ the `SPITest` output shows these as warnings
+  (`should have the @ThreadSafe or @Immutable annotation`).
 - The annotations follow the definitions of *Java Concurrency in Practice* (see the ADR).
   Sample the `@Immutable` classes with fields: every field is `final`, there is no non-final
   static field, and every member of a mutable type (collections, arrays, JAXB beans,
@@ -107,7 +115,7 @@ project-specific decisions, not copies of cross-cutting ones.
 - Conversely, a class annotated `@ThreadSafe` or `@NotThreadSafe` that meets the `@Immutable`
   definition is a minor deviation (the stronger contract is not declared).
 
-## 0009 - JDK 17 baseline with a multi-JDK CI matrix
+## 0009 - JDK 17 or later LTS baseline with a multi-JDK CI matrix
 - `java.version` / `maven.compiler.release` of every module is 17 (or inherited from the
   parent POM) or a later LTS (21, 25); a non-LTS version or anything below 17 is a deviation.
   Applies to libraries and applications alike.
@@ -258,9 +266,12 @@ project-specific decisions, not copies of cross-cutting ones.
 ## 0028 - Read-only / mutable interface split
 - Data and value type interfaces containing setters/mutators are named `IMutable...` (or extend
   the read-only `I...`): list interfaces declaring `set[A-Z]`/`add`/`remove` methods whose name
-  does not start with `IMutable`. Managers, registries, DAOs and services are exempt - their
+  does not start with `IMutable` and that do not end with `Mutable` while extending the read-only
+  `I...` (both namings are fine). Managers, registries, DAOs and services are exempt - their
   purpose is to modify, and they have no read-only counterpart.
-- Mutators on the mutable variant return `EChange`/`ESuccess` (ADR-0016).
+- Mutators on the mutable variant return `EChange`/`ESuccess` (ADR-0016), or the mutable
+  interface itself for fluent chaining when the call cannot fail without an exception (see the
+  ADR's More Information).
 
 ## 0029 - BigDecimal for money and exact decimals
 - No `float`/`double` for amounts, prices, rates, percentages, tax:
@@ -365,6 +376,8 @@ project-specific decisions, not copies of cross-cutting ones.
   the migration page (wiki `Migrations` or the README migration section) with what the user has to
   do.
 - Planned next-major changes carry `@ChangeNextMajorRelease`.
+- `@Deprecated (forRemoval = false)` with `@UsedViaReflection` on the no-argument constructor of an
+  SPI implementation ("ServiceLoader only") is not a deviation and needs no `since` / `@deprecated`.
 
 ## 0039 - Release notes in "News and noteworthy"
 - The wiki `../<project>.wiki/News-and-noteworthy.md` exists, or the `README.md` has a
@@ -373,6 +386,8 @@ project-specific decisions, not copies of cross-cutting ones.
   POM version; released entries have a date.
 - Recent library changes (`git log` since the last release tag) are reflected by bullets (MANUAL
   sample).
+- In the entries of the work in progress version, every sentence of a bullet starts on a new line
+  (MANUAL sample; abbreviations like `e.g.`, version numbers and code do not end a sentence).
 
 ## 0040 - Every Maven multi-module project has a BOM module
 - N/A for single-module projects and parent POMs.
@@ -419,7 +434,10 @@ project-specific decisions, not copies of cross-cutting ones.
 ## 0045 - XML processing is secure by default
 - `grep -rnE 'DocumentBuilderFactory.newInstance|SAXParserFactory.newInstance|TransformerFactory.newInstance|XMLInputFactory.newInstance|SchemaFactory.newInstance'`
   outside ph-xml: each hit must apply the ph-xml hardening (`XMLFactory`) or be a documented
-  exception for trusted input.
+  exception for trusted input. A module without a ph-xml dependency on purpose may harden the JDK
+  factory itself in one central helper with all settings listed in the ADR's More Information
+  (secure processing, no external entities or DTDs, empty `ACCESS_EXTERNAL_*`, resolve-nothing
+  entity resolver); a missing setting there is a deviation.
 - Calls that relax it - `setAllowedRemoteSchemes`, `setLoadExternalDtds (true)`, disabling
   `DISALLOW_DOCTYPE_DECL` / `FEATURE_SECURE_PROCESSING`, enabling external entities - need a
   comment why the input is trusted. MANUAL.
@@ -484,3 +502,8 @@ project-specific decisions, not copies of cross-cutting ones.
   the JDK may be held strongly.
 - N/A when the project keeps no classes or class loaders in static fields, registries, caches,
   singletons or `ThreadLocal`s.
+
+## 0053 - Never use Lombok
+- `grep -rn 'lombok'` in all `pom.xml` / `build.gradle` files and `grep -rln 'import lombok' --include='*.java'`
+  (main and test code): every hit is VIOLATES. Also check for a `lombok.config` file.
+- N/A never applies - every project with Java code is checked.

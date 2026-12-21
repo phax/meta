@@ -136,6 +136,7 @@ public final class MainVerifyBOMs extends AbstractProjectMain
         if (("maven.deploy.skip".equals (sName) || "skipPublishing".equals (sName)) &&
             "true".equals (eElement.getTextContentTrimmed ()))
           return "<" + sName + ">true</" + sName + ">";
+
         if ("plugin".equals (sName) &&
             "maven-deploy-plugin".equals (MicroHelper.getChildTextContentTrimmed (eElement, "artifactId")))
           for (final IMicroNode aPluginNode : new MicroRecursiveIterator (eElement))
