@@ -92,7 +92,7 @@ project-specific decisions, not copies of cross-cutting ones.
 - Classes declare `@Immutable`, `@ThreadSafe` or `@NotThreadSafe`
   (`com.helger.annotation.concurrent` or older `javax.annotation.concurrent`). Count public
   classes without any of them; report as MOSTLY when only some lack it.
-- Fields guarded by the lock carry `@GuardedBy ("m_aRWLock")` where used.
+- Fields guarded by the lock carry `@GuardedBy ("m_aRWLock")`; checked in detail by ADR-0054.
 - Exception classes are not annotated and are not counted as missing.
 - Builders are not annotated and are not counted as missing. Records are counted like classes: a
   record with a collection, array or other mutable component must be `@NotThreadSafe` (also when
@@ -506,4 +506,30 @@ project-specific decisions, not copies of cross-cutting ones.
 ## 0053 - Never use Lombok
 - `grep -rn 'lombok'` in all `pom.xml` / `build.gradle` files and `grep -rln 'import lombok' --include='*.java'`
   (main and test code): every hit is VIOLATES. Also check for a `lombok.config` file.
+- N/A never applies - every project with Java code is checked.
+
+## 0054 - Members guarded by a SimpleReadWriteLock or SimpleLock carry @GuardedBy
+- Classes that create a lock: `grep -rlE 'new Simple(ReadWrite)?Lock' --include='*.java'` in main code;
+  those without any annotation: `... | xargs grep -L '@GuardedBy'`. Also subclasses using an
+  inherited `m_aRWLock` / `m_aLock` (`grep -rlE 'm_aRWLock|m_aLock'` without a declaration).
+- For each class, read the fields accessed inside `readLocked` / `writeLocked` / `locked` lambdas
+  (or between `readLock ()` / `writeLock ()` and `unlock`): every non-final field changed after
+  construction, and every `final` collection, map or array whose content is changed there, carries
+  `@GuardedBy ("<lock field name>")` with the exact field name.
+- Deviations: a missing annotation, a wrong lock name, `@GuardedBy` on a `final` immutable value
+  (minor), `@GuardedBy` on methods instead of `@MustBeLocked` (minor),
+  `import javax.annotation.concurrent.GuardedBy`.
+- Not deviations: the lock field itself, `volatile` / atomic / concurrent-collection fields, final
+  collaborators set in the constructor.
+- N/A when the project uses neither `SimpleReadWriteLock` nor `SimpleLock`.
+
+## 0055 - Branching decisions are never based on error message texts
+- `grep -rnE '(getMessage|getLocalizedMessage) \(\)\s*\.\s*(equals|equalsIgnoreCase|startsWith|endsWith|contains|indexOf|matches)' --include='*.java'`
+  in main code, plus `grep -rnE 'getMessage \(\)' --include='*.java'` hits passed into
+  `StringHelper`, `Pattern`/`RegExHelper` or a `switch`. Also look for constants holding message
+  fragments (`MSG_`, `_SUFFIX`, `_PREFIX`) used in such comparisons.
+- Every hit that decides on a code path is a deviation, unless it is the one dedicated classifier for
+  a third-party API outside the phax ecosystem with a Javadoc saying why no code is available.
+- Not deviations: test code, comparisons of codes (HTTP status, `getSQLState ()`, ebMS error codes),
+  building or logging messages.
 - N/A never applies - every project with Java code is checked.

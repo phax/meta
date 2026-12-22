@@ -109,3 +109,5 @@ How to choose the annotation follows the definitions of *Java Concurrency in Pra
   * Replacing `synchronized` for lazy initialisation: read the field under the read lock, and only if
     it is not set, take the write lock and check again before creating the value (phive
     `phive-ves-engine` `com.helger.phive.ves.engine.load.LoadedVES.createVES`).
+* Refinement (2026-12-21): the members guarded by a `SimpleReadWriteLock` or `SimpleLock` carry
+  `@GuardedBy ("<lock field>")`, see [ADR-0054](0054-guarded-members-carry-guardedby.md).
