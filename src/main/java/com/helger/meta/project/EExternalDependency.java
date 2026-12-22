@@ -55,7 +55,7 @@ public enum EExternalDependency
 
   AWS_LAMBDA_CORE ("com.amazonaws", "aws-lambda-java-core", "1.4.1", EJDK.JDK8),
 
-  AWS_S3 ("software.amazon.awssdk", "s3", "2.61.4", EJDK.JDK8),
+  AWS_S3 ("software.amazon.awssdk", "s3", "2.61.5", EJDK.JDK8),
   AWS_APACHE5_CLIENT ("software.amazon.awssdk", "apache5-client", AWS_S3),
   AWS_AUTH ("software.amazon.awssdk", "auth", AWS_S3),
   AWS_CLOUDFRONT ("software.amazon.awssdk", "cloudfront", AWS_S3),
@@ -152,7 +152,7 @@ public enum EExternalDependency
 
   GOOGLE_PROTOBUF ("com.google.protobuf", "protobuf-java", "4.37.1", EJDK.JDK8),
 
-  H2 ("com.h2database", "h2", "2.5.252", EJDK.JDK11),
+  H2 ("com.h2database", "h2", "2.6.260", EJDK.JDK11),
 
   @VersionMaxExcl ("3.0.0")
   HAMCREST_LIBRARY_2 ("org.hamcrest", "hamcrest-library", "2.2", EJDK.JDK8),
@@ -265,7 +265,7 @@ public enum EExternalDependency
   JUNIT6_VINTAGE_ENGINE ("org.junit.vintage", "junit-vintage-engine", JUNIT6),
   JUNIT6_PLATFORM_LAUNCHER ("org.junit.platform", "junit-platform-launcher", JUNIT6),
 
-  LITTLEPROXY ("io.github.littleproxy", "littleproxy", "2.12.0", EJDK.JDK11),
+  LITTLEPROXY ("io.github.littleproxy", "littleproxy", "2.13.0", EJDK.JDK11),
 
   LOGBACK1 ("ch.qos.logback", "logback-classic", "1.6.10", EJDK.JDK11),
 
@@ -301,7 +301,7 @@ public enum EExternalDependency
 
   OKHTTP ("com.squareup.okhttp3", "okhttp-jvm", "5.5.1", EJDK.JDK17),
 
-  OPENSEARCH_JAVA ("org.opensearch.client", "opensearch-java", "3.11.0", EJDK.JDK17),
+  OPENSEARCH_JAVA ("org.opensearch.client", "opensearch-java", "3.11.1", EJDK.JDK17),
 
   @IsBOM
   ORACLE_JDBC ("com.oracle.database.jdbc", "ojdbc-bom", "23.26.4.0.0", EJDK.JDK8),
@@ -340,7 +340,7 @@ public enum EExternalDependency
   SCHXSLT ("name.dmaus.schxslt", "schxslt", "1.10.1", EJDK.JDK8),
   SCHXSLT2 ("name.dmaus.schxslt", "schxslt2", "1.11.4", EJDK.JDK8),
 
-  SENTRY ("io.sentry", "sentry", "8.69.0", EJDK.JDK11),
+  SENTRY ("io.sentry", "sentry", "8.69.1", EJDK.JDK11),
   SENTRY_LOGBACK ("io.sentry", "sentry-logback", SENTRY),
 
   SIMPLE_ODF ("org.odftoolkit", "simple-odf", "0.9.0", EJDK.JDK8),
@@ -397,7 +397,7 @@ public enum EExternalDependency
   XMLSEC_4 ("org.apache.santuario", "xmlsec", "4.0.4", EJDK.JDK17),
 
   XSOM ("com.sun.xsom", "xsom", "20140925", EJDK.JDK8),
-  ZXING_CORE ("com.google.zxing", "core", "3.5.4", EJDK.JDK8),
+  ZXING_CORE ("com.google.zxing", "core", "3.6.0", EJDK.JDK8),
   ZXING_JAVASE ("com.google.zxing", "javase", ZXING_CORE),
 
   // parent POM dependencies

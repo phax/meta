@@ -3,7 +3,7 @@
 A meta project for easy management of my other projects :)
 This project is not meant to be released but only helps me internally to get all of them aligned.
 
-Current list of all released projects (as of 2026-12-20):
+Current list of all released projects (as of 2026-12-22):
 
  * [ebinterface-ubl-mapping](https://github.com/austriapro/ebinterface-ubl-mapping) - Version 6.1.4 - JDK 17
 
@@ -338,7 +338,7 @@ Current list of all released projects (as of 2026-12-20):
  * [ph-asic](https://github.com/phax/ph-asic) - Version 4.1.1 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger/ph-asic)](https://img.shields.io/maven-central/v/com.helger/ph-asic) 
- * [ph-buildinfo-maven-plugin](https://github.com/phax/ph-buildinfo-maven-plugin) - Version 5.0.2 - JDK 17
+ * [ph-buildinfo-maven-plugin](https://github.com/phax/ph-buildinfo-maven-plugin) - Version 5.0.3 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.maven/ph-buildinfo-maven-plugin)](https://img.shields.io/maven-central/v/com.helger.maven/ph-buildinfo-maven-plugin) 
  * [ph-cii](https://github.com/phax/ph-cii) - Version 4.1.4 - JDK 17
@@ -524,6 +524,9 @@ Current list of all released projects (as of 2026-12-20):
  * [ph-diver/ph-diver-repo](https://github.com/phax/ph-diver) - Version 4.6.0 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.diver/ph-diver-repo)](https://img.shields.io/maven-central/v/com.helger.diver/ph-diver-repo) 
+ * [ph-diver/ph-diver-repo-config](https://github.com/phax/ph-diver) - Version 4.6.0 - JDK 17
+
+   [![Maven Central](https://img.shields.io/maven-central/v/com.helger.diver/ph-diver-repo-config)](https://img.shields.io/maven-central/v/com.helger.diver/ph-diver-repo-config) 
  * [ph-diver/ph-diver-repo-http](https://github.com/phax/ph-diver) - Version 4.6.0 - JDK 17
 
    [![Maven Central](https://img.shields.io/maven-central/v/com.helger.diver/ph-diver-repo-http)](https://img.shields.io/maven-central/v/com.helger.diver/ph-diver-repo-http) 

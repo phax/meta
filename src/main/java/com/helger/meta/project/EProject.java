@@ -455,7 +455,7 @@ public enum EProject implements IProject
                              EProjectType.MAVEN_PLUGIN,
                              EHasPages.FALSE,
                              EHasWiki.FALSE,
-                             "5.0.2",
+                             "5.0.3",
                              EJDK.JDK17),
   PH_DIRINDEX_MAVEN_PLUGIN (null,
                             EProjectOwner.PROJECT_OWNER_PHAX,
