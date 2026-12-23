@@ -39,6 +39,14 @@ data and value types that are handed out read-only; such an interface has no rea
 counterpart to protect. Its mutators still return `EChange`/`ESuccess`
 ([ADR-0016](0016-semantic-state-enums-as-return-types.md)).
 
+The split is also not mandated for an object model that is mutable as a whole, i.e. where no
+type of the model is handed out read-only and none has a read-only variant (e.g. the CSS object
+model of ph-css, which is built by the parser and then changed in place by the caller). There the
+setters stay in the `I…` interface (e.g. ph-css `IHasCSSDeclarations` with `addDeclaration` /
+`removeDeclaration`, `ICSSSourceLocationAware` with `setSourceLocation`), because an
+`IMutable…` variant would be the only variant anybody uses. As soon as one type of such a model
+is meant to be handed out read-only, that type gets the split.
+
 ### Consequences
 
 * Good, because read-only exposure is enforced by the type system — no defensive copying
@@ -65,3 +73,5 @@ counterpart to protect. Its mutators still return `EChange`/`ESuccess`
   state is of no interest to the caller (it throws on invalid input). Example: phive `phive-api`
   `com.helger.phive.api.executorset.IValidationExecutorSetMutable` (`addExecutor`,
   `setValidationExecutorDoCache`), whose `removeAllExecutors` returns `EChange`.
+* Refinement (2026-12-23): object models that are mutable as a whole (ph-css CSS object model)
+  keep their setters in the `I…` interface; see the Decision Outcome.

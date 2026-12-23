@@ -32,6 +32,12 @@ lifetimes and to run cleanup/renewal hooks at the boundaries. `AbstractSingleton
 subclasses provide singleton semantics *within* a scope, so "one per session" or "one per
 request" is expressed declaratively rather than reinvented per component.
 
+* Application-wide state lives in a scoped singleton, not in a hand-written static `INSTANCE` with
+  lazy initialisation.
+* Exception: `@PresentForCodeCoverage private static final Foo INSTANCE = new Foo ();` in a utility
+  class with a private constructor is not a singleton. It only exists so that the constructor is
+  covered by tests and is never handed out, so it is accepted.
+
 ### Consequences
 
 * Good, because state lifetime and cleanup are explicit and consistent, independent of any

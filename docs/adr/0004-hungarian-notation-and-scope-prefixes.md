@@ -31,6 +31,23 @@ Chosen option: **Hungarian notation with scope prefixes**, applied uniformly:
   classes `Abstract…`.
 * Private methods start with `_` and are not declared `final` (they are implicitly
   final).
+* There is no exception for fields that a framework binds by their name. Both known cases have
+  a workaround that keeps the Hungarian field name:
+  * Maven plugin parameters (`@Parameter` from `maven-plugin-annotations`): the public
+    configuration name is given with `name = "sourceDirectory"` (plus `property = "..."` for the
+    user property), and the mojo has a public setter `setSourceDirectory (...)`. Maven injects a
+    configured value through a setter or a field of the parameter name, so with a `name` that
+    differs from the field name the setter is required. Read-only parameters filled from an
+    expression (e.g. `@Parameter (defaultValue = "${project}", readonly = true, required = true)
+    private MavenProject m_aProject;`) need neither, because nobody configures them by name.
+    `@Component` fields are injected by type and simply use the Hungarian name as well.
+    Mojos still declared with the legacy Javadoc tags (`@goal`, `@parameter`) are converted to
+    the annotations, because the tags cannot separate the parameter name from the field name.
+  * Picocli (`@Option`, `@Parameters`): options always declare their names explicitly
+    (`@Option (names = { "-v", "--verbose" }) boolean m_bVerbose;`), and positional parameters
+    declare a `paramLabel` (`@Parameters (paramLabel = "FILE") List <File> m_aFiles;`), because
+    the usage help otherwise shows the field name. `@Mixin`, `@Spec` and `@ParentCommand`
+    fields are never visible to the user (`m_aLogOptions`, `m_aSpec`).
 
 The consistency itself is the value: it is applied everywhere and enforced by tooling.
 
@@ -55,3 +72,7 @@ The consistency itself is the value: it is applied everywhere and enforced by to
   third parties (e.g. ThreeTen-Extra `OffsetDate`, Jama `Matrix` in ph-commons) is converted:
   its fields follow the scope and type prefixes, its origin and author stay in the Javadoc, and it
   is registered as a third-party module. Local variables of ported code may still deviate.
+* Refinement (2026-12-23): Maven plugin parameters and Picocli options are no exception (see the
+  Decision Outcome for the workarounds). Precedents: ph-schematron `SchematronPreprocessMojo`
+  (`@Parameter (name = "sourceFile", ...)` with `setSourceFile`) and `CliLogOptions`
+  (`m_bVerbose`), ph-css `CSSCompressMojo` (converted from the Javadoc tags in 8.4.2).

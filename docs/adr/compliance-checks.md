@@ -56,6 +56,11 @@ project-specific decisions, not copies of cross-cutting ones.
   (filter constructors), and `private (static )?final [^=]*_[a-zA-Z]+ ?\(`.
 - Not deviations: `equals (final Object o)`, catch variables `ex` / `ex2`, short lambda
   parameters (`x`), and local variables in ported third-party code (fields must be converted).
+- Maven mojos and Picocli commands are no exception
+  (`grep -rnE -A3 '@(Parameter|Option|Parameters) |@parameter '`): `@Parameter` fields have
+  Hungarian names, `name = "..."` and a public `set...` setter (read-only expression parameters
+  such as `${project}` need neither); legacy Javadoc `@goal` / `@parameter` tags are a deviation;
+  `@Option` declares `names` and `@Parameters` a `paramLabel`.
 - Type names: interfaces `I...`, enums `E...`, abstract classes `Abstract...`:
   `grep -rnE 'interface [^I][A-Za-z]*|enum [^E][A-Za-z]*|abstract class [^A]'`.
 
@@ -235,7 +240,12 @@ project-specific decisions, not copies of cross-cutting ones.
 - Application-wide singletons in web/scope-aware projects extend `AbstractGlobalSingleton` /
   `AbstractSessionSingleton` / `AbstractRequestSingleton`, not hand-written
   `private static Foo INSTANCE` with lazy init. N/A for plain libraries without scopes.
-  `grep -rn 'static .* s_aInstance\|static .* INSTANCE *='`.
+  `grep -rn -B1 'static .* s_aInstance\|static .* INSTANCE *='`.
+- Not a deviation: `@PresentForCodeCoverage private static final Foo INSTANCE = new Foo ();` in a
+  utility class with a private constructor (it only exists so that the constructor is covered by
+  tests and is never handed out), and public stateless strategy constants (e.g. a shared
+  `INSTANCE` of an immutable implementation). Drop hits whose preceding line is
+  `@PresentForCodeCoverage`.
 
 ## 0024 - Micro-DOM as the in-memory XML model
 - Hand-written XML reading/writing uses Micro-DOM (`IMicroDocument`, `MicroReader`,
@@ -269,6 +279,10 @@ project-specific decisions, not copies of cross-cutting ones.
   does not start with `IMutable` and that do not end with `Mutable` while extending the read-only
   `I...` (both namings are fine). Managers, registries, DAOs and services are exempt - their
   purpose is to modify, and they have no read-only counterpart.
+- Also exempt: the interfaces of an object model that is mutable as a whole - no type of it is
+  handed out read-only and none has a read-only variant (e.g. the ph-css CSS object model with
+  `IHasCSSDeclarations`, `ICSSSourceLocationAware`). Check that the project hands out none of
+  these types as read-only (no getter documented as "read-only", no copy made to protect it).
 - Mutators on the mutable variant return `EChange`/`ESuccess` (ADR-0016), or the mutable
   interface itself for fluent chaining when the call cannot fail without an exception (see the
   ADR's More Information).
@@ -332,15 +346,17 @@ project-specific decisions, not copies of cross-cutting ones.
 
 ## 0035 - Every library exposes its own version at runtime
 - Find a filtered `<artifactId>-version.properties` containing `version=${project.version}` and
-  `timestamp=${maven.build.timestamp}` in `src/main/resources` of the lowest module
+  `timestamp=${maven.build.timestamp}` in `src/main/resources` of the lowest module (without a
+  common base module: the main module)
   (`find . -name '*-version.properties' -not -path '*/target/*'`).
 - That module's POM filters `**/*.properties` only, with a second unfiltered `<resource>`.
 - A class `C<Project>Version` with `public static final String BUILD_VERSION` and
   `BUILD_TIMESTAMP`, filled via `BuildVersionInfo.readFromClassPath` (or plain `Properties`
   without ph-base); old getters / other constant names are `@Deprecated (forRemoval = true)`.
 - A unit test asserts both constants are neither `"undefined"` nor contain `${`.
-- Multi-module projects without a common base module: one class and one properties file per JAR
-  module with Java code.
+- Multi-module projects without a common base module: one class and one properties file in the main
+  module (the one representing the project, e.g. `ph-web` in ph-web) is enough; classes in further
+  modules are allowed, not required.
 - N/A for Maven plugins, parent POMs, `meta`, `ph-forbidden-apis`, BOM and test-only modules.
 
 ## 0036 - Escape values controlled by a remote party before logging them
@@ -420,8 +436,9 @@ project-specific decisions, not copies of cross-cutting ones.
 
 ## 0043 - Replace banned JDK APIs with the ph-commons equivalents
 - Mostly enforced by forbidden-apis (ADR-0013); where the plugin is not active, grep main code:
-  `new ByteArray(Input|Output)Stream|new String(Reader|Writer)|new Buffered(Input|Output)Stream|new Buffered(Reader|Writer)|new Pushback|new Properties *\(|\.split *\(|\.replaceAll *\(|\.replaceFirst *\(|new (Integer|Long|Boolean|Double|Float|Short|Byte) *\(|new BigDecimal *\( *[0-9.]+[dD]? *\)`.
+  `new ByteArray(Input|Output)Stream|new StringReader|new Buffered(Input|Output)Stream|new Buffered(Reader|Writer)|new Pushback|new Properties *\(|\.split *\(|\.replaceAll *\(|\.replaceFirst *\(|new (Integer|Long|Boolean|Double|Float|Short|Byte) *\(|new BigDecimal *\( *[0-9.]+[dD]? *\)`.
 - Every hit outside a class listed in the forbidden-apis `<excludes>` (with reason) is a deviation.
+  Not a hit: `StringReplace.replaceAll (` and other ph-commons methods with the same name.
 
 ## 0044 - `toString` is built with `ToStringGenerator`
 - Compare the files that declare `public String toString` with those that use
@@ -467,10 +484,18 @@ project-specific decisions, not copies of cross-cutting ones.
 
 ## 0049 - Stream ownership annotations
 - Public/protected methods with `InputStream`, `OutputStream`, `Reader` or `Writer` parameters
-  annotate them with `@WillClose`, `@WillNotClose` or `@WillCloseWhenClosed`:
-  `grep -rnE '(public|protected) [^=]*\((.*, *)?(final )?(InputStream|OutputStream|Reader|Writer) a'`
-  and check the parameter annotations (also on the preceding line). Overrides of JDK methods are
-  exempt.
+  annotate them with `@WillClose`, `@WillNotClose` or `@WillCloseWhenClosed`.
+- Signatures usually span several lines (one parameter per line), so a line-based grep misses most
+  of them. This lists every stream parameter of a public/protected method or constructor that has no
+  `@Will*` annotation, across line breaks and also for several stream parameters in one signature
+  (run in the project root; prints file and parameter):
+  ```sh
+  perl -0777 -ne 'while (/(?:public|protected)[^;{}=]*?\(([^)]*)\)/g) { my $p = $1; for my $x (split /,/, $p) { $x =~ s/\s+/ /g; print "$ARGV:$x\n" if $x =~ /\b(?:InputStream|OutputStream|Reader|Writer) \w+ ?$/ && $x !~ /\@Will/ } }' \
+    $(find . -path '*/src/main/*' -name '*.java' -not -path '*/target/*' -print0 | xargs -0 grep -lE '(InputStream|OutputStream|Reader|Writer) [a-z]')
+  ```
+  Every line is a deviation, except overrides of JDK or third-party methods (check the declaration).
+  Parameters of generic types containing a comma (e.g. `Map <String, Reader>`) can be split wrongly;
+  read those signatures.
 
 ## 0050 - Tests use JUnit 4 with the ph-commons test helpers
 - `grep -rln 'org.junit.jupiter' --include='*.java'` and `junit-jupiter` in the POMs: a
@@ -533,3 +558,17 @@ project-specific decisions, not copies of cross-cutting ones.
 - Not deviations: test code, comparisons of codes (HTTP status, `getSQLState ()`, ebMS error codes),
   building or logging messages.
 - N/A never applies - every project with Java code is checked.
+
+## 0056 - Methods that always throw `UnsupportedOperationException` carry `@UnsupportedOperation`
+- Find method and constructor bodies that consist only of the throw, also over several lines:
+  `rg -U -n --glob '*.java' --glob '!**/target/**' '\)\s*(throws [^{;]*)?\{\s*throw new UnsupportedOperationException\s*\([^;]*\);\s*\}' <module>/src/main`.
+- For each hit, look at the annotations above the declaration (`rg -U -B8` or read the lines); a hit without
+  `@UnsupportedOperation` (import `com.helger.annotation.style.UnsupportedOperation`) is a deviation.
+- Also review the other `throw new UnsupportedOperationException` hits in main code
+  (`grep -rn 'throw new UnsupportedOperationException'`): an unconditional throw after other statements
+  (e.g. logging first) needs the annotation too. A throw inside an `if`/`switch` branch or after a
+  check is a deviation of its own: a condition means the operation is supported, so it must be
+  `IllegalArgumentException` (invalid argument), `IllegalStateException` (invalid state or
+  configuration) or `IOException` / a parser exception (invalid input data).
+- Not deviations: test code.
+- N/A when main code has no `throw new UnsupportedOperationException`.
