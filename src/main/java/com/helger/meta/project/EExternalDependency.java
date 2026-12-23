@@ -55,7 +55,7 @@ public enum EExternalDependency
 
   AWS_LAMBDA_CORE ("com.amazonaws", "aws-lambda-java-core", "1.4.1", EJDK.JDK8),
 
-  AWS_S3 ("software.amazon.awssdk", "s3", "2.61.5", EJDK.JDK8),
+  AWS_S3 ("software.amazon.awssdk", "s3", "2.61.6", EJDK.JDK8),
   AWS_APACHE5_CLIENT ("software.amazon.awssdk", "apache5-client", AWS_S3),
   AWS_AUTH ("software.amazon.awssdk", "auth", AWS_S3),
   AWS_CLOUDFRONT ("software.amazon.awssdk", "cloudfront", AWS_S3),
@@ -429,7 +429,7 @@ public enum EExternalDependency
   PARENT_POM_25 ("org.apache.maven.plugins", "maven-resources-plugin", "3.5.0", EJDK.JDK8),
   PARENT_POM_26 ("org.apache.maven.plugins", "maven-shade-plugin", "3.6.2", EJDK.JDK8),
   PARENT_POM_27 ("org.apache.maven.plugins", "maven-site-plugin", "3.22.0", EJDK.JDK8),
-  PARENT_POM_28 ("org.apache.maven.plugins", "maven-source-plugin", "3.4.0", EJDK.JDK8),
+  PARENT_POM_28 ("org.apache.maven.plugins", "maven-source-plugin", "3.5.0", EJDK.JDK8),
   PARENT_POM_29 ("org.apache.maven.plugins", "maven-surefire-plugin", "3.7.0", EJDK.JDK8),
   PARENT_POM_30 ("org.apache.maven.plugins", "maven-surefire-report-plugin", "3.7.0", EJDK.JDK8),
   PARENT_POM_31 ("org.apache.maven.plugins", "maven-failsafe-plugin", "3.7.0", EJDK.JDK8),
