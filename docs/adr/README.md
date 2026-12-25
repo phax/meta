@@ -106,6 +106,7 @@ collection. We use the **MADR** (Markdown Any Decision Record) template — see
 | [0054](0054-guarded-members-carry-guardedby.md) | Members guarded by a `SimpleReadWriteLock` or `SimpleLock` carry `@GuardedBy` | Accepted |
 | [0055](0055-never-branch-on-error-message-texts.md) | Branching decisions are never based on error message texts | Accepted |
 | [0056](0056-unsupported-operations-carry-unsupportedoperation.md) | Methods that always throw `UnsupportedOperationException` carry `@UnsupportedOperation` | Accepted |
+| [0057](0057-builders-for-constructors-with-many-parameters.md) | Constructors with many parameters get a builder that is passed to the constructor | Accepted |
 
 ## Project-specific decisions (recorded elsewhere)
 

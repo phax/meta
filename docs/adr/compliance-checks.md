@@ -447,6 +447,8 @@ project-specific decisions, not copies of cross-cutting ones.
   collections, date/time types with an ISO format, `Enum`).
 - Secrets (passwords, keys, tokens) are added with `appendPassword`/`appendPasswordIf`:
   `grep -rnE 'append \("[A-Za-z]*(Password|Secret|Token|Key)"'` is a deviation.
+- Labels are field names without scope prefix: `grep -rnE 'append[A-Za-z]* \("[mMsS]_'` is a
+  deviation (e.g. `"m_aPending"` or `"M_aPending"` instead of `"Pending"`).
 
 ## 0045 - XML processing is secure by default
 - `grep -rnE 'DocumentBuilderFactory.newInstance|SAXParserFactory.newInstance|TransformerFactory.newInstance|XMLInputFactory.newInstance|SchemaFactory.newInstance'`
@@ -572,3 +574,19 @@ project-specific decisions, not copies of cross-cutting ones.
   configuration) or `IOException` / a parser exception (invalid input data).
 - Not deviations: test code.
 - N/A when main code has no `throw new UnsupportedOperationException`.
+
+## 0057 - Constructors with many parameters get a builder that is passed to the constructor
+- Find public constructors with 8 or more parameters in main code: read the constructor declarations
+  (`rg -n --glob '*.java' --glob '!**/target/**' '^\s+public [A-Z][A-Za-z0-9_]* \(' <module>/src/main`) and count the
+  parameters of each hit, which usually span several lines.
+  A hit that is not `@Deprecated`, in a value or configuration class, is a deviation (SHOULD).
+- Telescoping: several public, non-deprecated constructors of one class that differ only by added parameters are a deviation;
+  the newest one should have been a builder.
+- For each builder (`class *Builder implements IBuilder`), check that `build ()` is `return new Foo (this);` and that the
+  target class has a `private` or `protected` constructor taking the builder.
+  A builder that calls a constructor with positional parameters is a deviation; when that constructor is public, too.
+- Builder methods use bare property names: `rg -n --glob '*.java' --glob '!**/target/**' 'Builder[A-Za-z0-9_<>, ]* (with|set)[A-Z]\w* \('`.
+  Hits are deviations, except in ph-mini-quartz and `JDK8TriggerBuilder` of ph-schedule (Quartz API names).
+- Not deviations: deprecated constructors (they stay until removal, ADR-0038), private and package-private constructors,
+  exceptions, settings objects (ADR-0048), test code.
+- N/A when main code has no public constructor with 8 or more parameters and no builder.

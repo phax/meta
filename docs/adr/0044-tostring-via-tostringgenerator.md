@@ -24,6 +24,8 @@ Chosen option: **`ToStringGenerator`**, because it gives one format everywhere, 
 and arrays, and has explicit support for secrets.
 
 * `toString` is `return new ToStringGenerator (this).append ("Field", m_aField)...getToString ();`.
+* The label is the field name without scope and type prefix (`m_`, `s_`, Hungarian prefix):
+  `m_aPending` -> `"Pending"`, never `"m_aPending"` or `"M_aPending"`.
 * Subclasses extend the output of their superclass with
   `ToStringGenerator.getDerived (super.toString ()).append (...)`.
 * Secrets are added with `appendPassword` / `appendPasswordIf`, which print a mask instead of the
