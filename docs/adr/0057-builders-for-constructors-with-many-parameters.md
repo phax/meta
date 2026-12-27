@@ -63,5 +63,5 @@ Existing public constructors are not removed: a retrofit adds the builder and de
 ## More Information
 
 * Reference: ph-db 8.5.6 `ph-db-api` `com.helger.db.api.config.JdbcConfiguration` with the nested `JdbcConfigurationBuilder`.
-* Known deviation: ph-db `ph-db-flyway` `com.helger.db.flyway.FlywayConfiguration` has a builder with the bare-name methods, but also a public constructor with 10 positional parameters that the builder calls.
-* Related: [ADR-0020](0020-builder-pattern-ibuilder.md) (the builder contract; its mention of `withX (…)` methods is superseded by the naming rules above), [ADR-0031](0031-self-typed-fluent-mutators.md), [ADR-0038](0038-deprecation-and-breaking-change-policy.md), [ADR-0048](0048-settings-objects.md).
+* Retrofit: ph-db 8.5.6 `ph-db-flyway` `com.helger.db.flyway.FlywayConfiguration`, whose public constructor with 10 positional parameters was deprecated and now delegates via the builder.
+* Related: [ADR-0020](0020-builder-pattern-ibuilder.md) (the builder contract), [ADR-0031](0031-self-typed-fluent-mutators.md), [ADR-0038](0038-deprecation-and-breaking-change-policy.md), [ADR-0048](0048-settings-objects.md).

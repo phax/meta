@@ -23,9 +23,11 @@ fluent, discoverable construction idiom is needed across the ecosystem.
 ## Decision Outcome
 
 Chosen option: **Fluent builders implementing `IBuilder<T>`**, because the shared marker
-interface gives every builder the same `build()` terminal method, fluent `withX(…)`
-configuration reads clearly and keeps optional parameters self-documenting, and building
-into an immutable result avoids half-configured objects escaping.
+interface gives every builder the same `build()` terminal method, fluent configuration
+methods named like the property (`jdbcUrl(…)`, no `with` or `set` prefix, see
+[ADR-0057](0057-builders-for-constructors-with-many-parameters.md)) read clearly and keep
+optional parameters self-documenting, and building into an immutable result avoids
+half-configured objects escaping.
 
 Exception: a class that accumulates input and offers several derived results through
 specific getters, instead of one `build()` result, may keep the `*Builder` name without
@@ -36,7 +38,7 @@ A mutable object that *is* the result itself is not a builder and is not named `
 ### Consequences
 
 * Good, because construction of parameter-heavy objects is readable, discoverable
-  (IDE autocomplete on `with…`), and yields immutable results.
+  (IDE autocomplete on the property names), and yields immutable results.
 * Good, because the common `IBuilder<T>` contract lets generic code treat builders
   uniformly.
 * Bad, because each builder is extra code to write and keep in sync with its target
