@@ -30,11 +30,24 @@ Peppol `IIdentifier` hierarchy).
 Additionally, by using an explicit ID value, it is safe from unintended side effects when
 e.g. renaming an enum constant.
 
+**Internal IDs of new enums are always lowercase** (e.g. `credit-note`, not `CREDIT_NOTE` or
+`CreditNote`), so that an ID can never be mistaken for the constant name, and so that IDs read
+the same in configuration files, command lines, URLs and databases.
+Exceptions:
+* An ID that carries an external or standard code keeps that code exactly as the standard
+  defines it (e.g. ISO 4217 `EUR`, UNTDID codes, Incoterm abbreviations), because it has to
+  round-trip.
+* The IDs of released enums stay unchanged, because they may already be persisted or used in
+  configuration; changing them is a breaking change
+  ([ADR-0038](0038-deprecation-and-breaking-change-policy.md)).
+
 ### Consequences
 
 * Good, because generic registry/lookup/comparator utilities work against any identified
   type without per-type code.
 * Good, because it standardises `getID()` naming (and the `ID`-always-uppercase rule).
+* Good, because lowercase internal IDs are visibly different from the constant names, so
+  nobody is tempted to resolve them via `valueOf`.
 * Bad, because it is one more interface to implement; trivially cheap but non-zero.
 
 ## More Information

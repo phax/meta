@@ -55,7 +55,9 @@ project-specific decisions, not copies of cross-cutting ones.
   `grep -rnE 'private (static )?[A-Za-z<>\[\], ]+ [a-zA-Z][A-Za-z0-9]* ?\(' | grep -v ' _'`
   (filter constructors), and `private (static )?final [^=]*_[a-zA-Z]+ ?\(`.
 - Not deviations: `equals (final Object o)`, catch variables `ex` / `ex2`, short lambda
-  parameters (`x`), and local variables in ported third-party code (fields must be converted).
+  parameters (`x`), the local `ret` holding the value to be returned (any type), and local
+  variables in ported third-party code (fields must be converted).
+  A local named `ret` that is not the returned value is a deviation.
 - Maven mojos and Picocli commands are no exception
   (`grep -rnE -A3 '@(Parameter|Option|Parameters) |@parameter '`): `@Parameter` fields have
   Hungarian names, `name = "..."` and a public `set...` setter (read-only expression parameters
@@ -192,6 +194,10 @@ project-specific decisions, not copies of cross-cutting ones.
   `name ()` / `ordinal ()` are deviations: `grep -rn '\.name ()\|\.ordinal ()\|valueOf ('`
   in persistence/serialisation code.
 - Enums with ID provide a `getFromIDOrNull` / `getFromIDOrDefault` via `EnumHelper`.
+- Internal IDs of enums that are new (not in any release) are lowercase: look at the string
+  literals passed to the enum constructors, e.g. `grep -n '^  [A-Z_0-9]* ("' <Enum>.java`.
+  Uppercase or mixed-case IDs are fine only when they carry an external or standard code
+  (ISO 4217, UNTDID, Incoterm, ...) or when the enum was already released with them.
 
 ## 0018 - Fine-grained trait interfaces
 - Types expose capabilities through ph-commons traits (`IHasID`, `IHasName`,

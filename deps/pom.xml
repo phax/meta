@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.helger</groupId>
   <artifactId>external-dependencies</artifactId>
-  <version>1.0.0-20261223</version>
+  <version>1.0.0-20261230</version>
   <dependencies>
     <!--External dependencies:-->
     <dependency>
@@ -2050,12 +2050,12 @@
     </dependency>
     <dependency>
       <groupId>com.helger.web</groupId>
-      <artifactId>ph-useragent</artifactId>
+      <artifactId>ph-servlet</artifactId>
       <version>11.5.2</version>
     </dependency>
     <dependency>
       <groupId>com.helger.web</groupId>
-      <artifactId>ph-servlet</artifactId>
+      <artifactId>ph-useragent</artifactId>
       <version>11.5.2</version>
     </dependency>
     <dependency>

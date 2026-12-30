@@ -76,3 +76,7 @@ The consistency itself is the value: it is applied everywhere and enforced by to
   Decision Outcome for the workarounds). Precedents: ph-schematron `SchematronPreprocessMojo`
   (`@Parameter (name = "sourceFile", ...)` with `setSourceFile`) and `CliLogOptions`
   (`m_bVerbose`), ph-css `CSSCompressMojo` (converted from the Javadoc tags in 8.4.2).
+* Refinement (2026-12-28): a local variable that holds the value the method returns may be named
+  `ret` without a type prefix, whatever its type
+  (`final ICommonsList <File> ret = new CommonsArrayList <> ();` ... `return ret;`).
+  The name `ret` is used solely for that purpose, never for any other local variable.
