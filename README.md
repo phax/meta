@@ -3,7 +3,7 @@
 A meta project for easy management of my other projects :)
 This project is not meant to be released but only helps me internally to get all of them aligned.
 
-Current list of all released projects (as of 2026-12-23):
+Current list of all released projects (as of 2027-01-01):
 
  * [ebinterface-ubl-mapping](https://github.com/austriapro/ebinterface-ubl-mapping) - Version 6.1.4 - JDK 17
 
@@ -1616,6 +1616,20 @@ Current list of all unreleased projects:
  * [meta](https://github.com/phax/meta) - JDK 25
 
  * [peppol-practical](https://github.com/phax/peppol-practical) - JDK 21
+
+ * [ph-xml-parser](https://github.com/phax-sandbox/ph-xml-parser) - JDK 21
+
+ * [ph-xml-parser/ph-xml-parser-bom](https://github.com/phax-sandbox/ph-xml-parser) - JDK 21
+
+ * [ph-xml-parser/ph-xml-parser-conformance](https://github.com/phax-sandbox/ph-xml-parser) - JDK 21
+
+ * [ph-xml-parser/ph-xml-parser-core](https://github.com/phax-sandbox/ph-xml-parser) - JDK 21
+
+ * [ph-xml-parser/ph-xml-parser-dom](https://github.com/phax-sandbox/ph-xml-parser) - JDK 21
+
+ * [ph-xml-parser/ph-xml-parser-jaxp-services](https://github.com/phax-sandbox/ph-xml-parser) - JDK 21
+
+ * [ph-xml-parser/ph-xml-parser-stax](https://github.com/phax-sandbox/ph-xml-parser) - JDK 21
 
  * [phase4/phase4-multihop](https://github.com/phax/phase4) - JDK 17
 
