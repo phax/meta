@@ -111,3 +111,22 @@ How to choose the annotation follows the definitions of *Java Concurrency in Pra
     `phive-ves-engine` `com.helger.phive.ves.engine.load.LoadedVES.createVES`).
 * Refinement (2026-12-21): the members guarded by a `SimpleReadWriteLock` or `SimpleLock` carry
   `@GuardedBy ("<lock field>")`, see [ADR-0054](0054-guarded-members-carry-guardedby.md).
+* Refinement (2027-01-01): every class and record carries the annotation, whatever its visibility
+  (public, protected, package-private or private) and whether it is top-level or nested (static
+  nested classes, inner classes, nested records - a nested record is always static). A type that
+  is not public today may become public later, and the annotation documents its contract for the
+  maintainers of the enclosing code too.
+  * A nested class or record carries its own annotation, chosen by the rules above from its own
+    state. The annotation of the enclosing type does not carry over: a JCIP annotation describes
+    one class, and an enclosing class can be `@Immutable` while its nested result class hands out
+    a mutable object (ph-xml-parser `com.helger.xmlparser.io.XmlEncodingDetector` is `@Immutable`, its nested
+    `Result` hands out a `Reader` and is therefore `@NotThreadSafe`).
+  * A nested record follows the rule for records above (only immutable components: `@Immutable`,
+    otherwise `@NotThreadSafe`).
+  * An inner (non-static) class can read and write the fields of its enclosing instance: that state
+    counts as its own when choosing the annotation, so an inner class that uses the fields of a
+    mutable enclosing instance is at most `@NotThreadSafe` or `@ThreadSafe`, never `@Immutable`.
+  * Local classes are annotated like nested classes. Anonymous classes cannot carry a declaration
+    annotation and are exempt.
+  * The exceptions above apply to nested types too: nested builders and exception classes are not
+    annotated, a nested SPI implementation follows the contract of its SPI interface.

@@ -97,8 +97,12 @@ project-specific decisions, not copies of cross-cutting ones.
   `writeLocked...`, not `synchronized` blocks or raw `ReentrantReadWriteLock`:
   `grep -rn 'synchronized\|new ReentrantReadWriteLock\|new ReentrantLock'`.
 - Classes declare `@Immutable`, `@ThreadSafe` or `@NotThreadSafe`
-  (`com.helger.annotation.concurrent` or older `javax.annotation.concurrent`). Count public
-  classes without any of them; report as MOSTLY when only some lack it.
+  (`com.helger.annotation.concurrent` or older `javax.annotation.concurrent`). Count the classes
+  and records without any of them; report as MOSTLY when only some lack it.
+  Every visibility counts (public, protected, package-private, private), and so do nested and
+  local classes and records: each needs its own annotation (the enclosing type's does not carry
+  over). Only anonymous classes are not counted. An inner (non-static) class that uses the fields
+  of a mutable enclosing instance must not be `@Immutable`.
 - Fields guarded by the lock carry `@GuardedBy ("m_aRWLock")`; checked in detail by ADR-0054.
 - Exception classes are not annotated and are not counted as missing.
 - Builders are not annotated and are not counted as missing. Records are counted like classes: a
