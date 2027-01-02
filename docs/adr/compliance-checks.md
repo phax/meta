@@ -535,6 +535,8 @@ project-specific decisions, not copies of cross-cutting ones.
   - single `Class`/`ClassLoader` values in such holders and all `ThreadLocal` values holding a
     class must be `WeakReference`s;
   - values in a weak map must not capture the key class strongly.
+  - a `ClassValue` is compliant, also when its value references the class (e.g. enum constants);
+    a weak map whose values reference the key class is a deviation and should be a `ClassValue`.
 - Ordinary instance fields with a strong `Class <?>` are fine; classes of the library itself or
   the JDK may be held strongly.
 - N/A when the project keeps no classes or class loaders in static fields, registries, caches,

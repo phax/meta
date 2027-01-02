@@ -35,6 +35,12 @@ comes from, while ordinary objects keep the simple and safe strong reference.
   is wrapped in a `WeakReference`. A `null` from `WeakReference.get ()` is handled.
 * The value stored under a weak key must not reference the key class strongly (e.g. a lambda or
   object that captures the class), otherwise the weak key never becomes unreachable.
+* A cache whose value must reference the key class (e.g. the constants of an enum class) uses a
+  `java.lang.ClassValue` instead of a weak map. A `ClassValue` stores the value with the class
+  itself, so the class and its class loader stay collectable although the value references them,
+  and lookups need no lock. The value must not reference the `ClassValue` object itself. A
+  `ClassValue` cannot be cleared for all classes at once; to clear the cache, replace the
+  `ClassValue` instance (kept in a `volatile` field).
 * Ordinary instance fields hold classes strongly, e.g. the source class of a converter rule or the
   JAXB type of a marshaller: the class is part of the object's meaning, and a weak field could
   become `null` at any time.
@@ -66,5 +72,9 @@ comes from, while ordinary objects keep the simple and safe strong reference.
   * `ph-typeconvert` `com.helger.typeconvert.impl.TypeConverterRuleFixedSourceAnyDestination`
     (since 12.9.4: `ThreadLocal <WeakReference <Class <?>>>` for the destination class remembered
     between `canConvert` and `apply`)
+* Refinement (2027-01-02): `ClassValue` as the alternative to a weak map when the cached value
+  references the key class. Example: ph-commons `ph-base` `com.helger.base.lang.EnumHelper` (int
+  ID cache of `getFromIDOrDefault`, since 12.9.5; before, a strong `HashMap` keyed by the enum
+  class, whose `Object []` values with the enum constants would also have pinned a weak key).
 * Related: [ADR-0008](0008-thread-safety-via-readwritelock.md) (locking of the registries),
   [ADR-0023](0023-scopes-and-scoped-singletons.md) (singletons).
